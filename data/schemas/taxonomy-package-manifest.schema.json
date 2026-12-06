@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Taxonomy-First Dataset Package Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "packageId", "packageVersion", "createdAt", "registrySnapshotId", "components"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "packageId": { "type": "string", "pattern": "^pe:taxonomy-package:" },
+    "packageVersion": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "minLength": 20 },
+    "registrySnapshotId": { "type": "string", "pattern": "^pe:registry-snapshot:" },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "legacyTaxonomySchema": { "type": "string" },
+        "legacyHypothesisSchema": { "type": "string" },
+        "migrationNotes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "path", "schema", "sha256", "required"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "registry",
+              "classification_release",
+              "phylogeny_hypothesis",
+              "correspondence_set",
+              "taxonomic_enrichment",
+              "fossil_records",
+              "source_snapshot"
+            ]
+          },
+          "path": { "type": "string", "minLength": 1 },
+          "schema": { "type": "string", "minLength": 1 },
+          "schemaVersion": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "sizeBytes": { "type": "integer", "minimum": 0 },
+          "recordCount": { "type": ["integer", "null"], "minimum": 0 },
+          "required": { "type": "boolean" },
+          "missingReason": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sourceSnapshotManifests": {
+      "type": "object",
+      "description": "Pinned input snapshot IDs and manifest locations for multi-source packages.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["snapshotId", "manifestPath", "release"],
+        "properties": {
+          "snapshotId": { "type": "string", "pattern": "^pe:snapshot:" },
+          "manifestPath": { "type": "string", "minLength": 1 },
+          "release": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": { "type": "object" }
+  },
+  "additionalProperties": false
+}

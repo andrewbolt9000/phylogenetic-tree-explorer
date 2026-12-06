@@ -9,6 +9,7 @@ import assert from 'node:assert';
 import { GraphBuilder } from './PhyloGraph.js';
 import { TreeVisibilityState } from './TreeVisibilityState.js';
 import { TreeDisplayProjection } from './TreeDisplayProjection.js';
+import { ProgressiveTaxonomyGraph } from '../taxonomy/ProgressiveTaxonomyGraph.js';
 
 test('TreeDisplayProjection', async (t) => {
   // Build a small test graph using GraphBuilder
@@ -466,6 +467,36 @@ test('TreeDisplayProjection - Test-Hardening: Deep Intermediate Ancestors', asyn
     }
   });
 
+  test('sampled original-edge metadata works with progressive taxonomy graphs', () => {
+    const graph = new ProgressiveTaxonomyGraph({
+      componentId: 'root',
+      root: {
+        id: 'root',
+        parentId: null,
+        childCount: 1,
+        type: 'internal',
+      },
+    });
+    graph.addNodes([
+      { id: 'mid', parentId: 'root', childCount: 1, type: 'internal' },
+      { id: 'leaf', parentId: 'mid', childCount: 0, type: 'terminal' },
+    ]);
+    const visibility = new TreeVisibilityState(graph);
+    visibility.collapseNode('root');
+    visibility.collapsedNodeIds.add('mid');
+    const projection = new TreeDisplayProjection(graph, visibility);
+    projection.restoreActiveSamples([
+      { ancestorId: 'root', terminalIds: ['leaf'] },
+    ]);
+    const [link] = projection.getAbbreviatedLinks();
+    assert.deepStrictEqual(
+      link.compressedSegment.originalEdges.map(edge =>
+        `${edge.sourceId}|${edge.targetId}`
+      ),
+      ['root|mid', 'mid|leaf']
+    );
+  });
+
   await t.test('Original graph topology unchanged after sampling', () => {
     const projection = new TreeDisplayProjection(graph, visibilityState, { maxSampledSpecies: 10 });
 
@@ -484,6 +515,83 @@ test('TreeDisplayProjection - Test-Hardening: Deep Intermediate Ancestors', asyn
 
     const ancestorChildren = graph.getChildren('ancestor');
     assert.deepStrictEqual(ancestorChildren, ['internal1'], 'ancestor children unchanged');
+  });
+
+  await t.test('sampled links retain the exact original edge count', () => {
+    const projection = new TreeDisplayProjection(graph, visibilityState, {
+      maxSampledSpecies: 1,
+    });
+    visibilityState.resetToAllVisible();
+    visibilityState.collapseNode('ancestor');
+    projection.generateSample('ancestor');
+
+    const [link] = projection.getAbbreviatedLinks();
+    assert.ok(link);
+    assert.equal(link.type, 'abbreviated');
+    assert.deepStrictEqual(
+      link.compressedSegment.originalNodeIds,
+      ['ancestor', 'internal1', 'internal2', link.targetId]
+    );
+    assert.equal(link.compressedSegment.originalEdges.length, 3);
+  });
+
+  await t.test('single original links remain uncounted while samples change', () => {
+    const singleStepGraph = new GraphBuilder('single-step', 'root');
+    singleStepGraph
+      .addNode({
+        id: 'root',
+        type: 'internal',
+        parentId: null,
+        children: ['terminal'],
+      })
+      .addNode({
+        id: 'terminal',
+        type: 'terminal',
+        parentId: 'root',
+        children: [],
+      });
+    const graph = singleStepGraph.build({});
+    const visibility = new TreeVisibilityState(graph);
+    const projection = new TreeDisplayProjection(graph, visibility);
+    projection.restoreActiveSamples([
+      { ancestorId: 'root', terminalIds: ['terminal'] },
+    ]);
+    assert.equal(projection.getAbbreviatedLinks().length, 0);
+
+    visibility.resetToAllVisible();
+    visibility.collapseNode('root');
+    projection.restoreActiveSamples([
+      { ancestorId: 'root', terminalIds: ['terminal'] },
+    ]);
+    const [link] = projection.getAbbreviatedLinks();
+    assert.ok(link);
+    assert.equal(link.compressedSegment.originalEdges.length, 1);
+  });
+
+  await t.test('reshuffling and expansion recompute counts from topology', () => {
+    const projection = new TreeDisplayProjection(graph, visibilityState, {
+      maxSampledSpecies: 2,
+    });
+    visibilityState.resetToAllVisible();
+    visibilityState.collapseNode('ancestor');
+    projection.generateSample('ancestor');
+    const countsBefore = projection.getAbbreviatedLinks().map(link => ({
+      targetId: link.targetId,
+      count: link.compressedSegment.originalEdges.length,
+    }));
+    assert.ok(countsBefore.every(item => item.count === 3));
+
+    projection.reshuffleSample('ancestor');
+    projection.getAbbreviatedLinks().forEach(link => {
+      assert.equal(link.compressedSegment.originalEdges.length, 3);
+    });
+
+    visibilityState.expandNodeOneLevel('ancestor');
+    projection.regenerate();
+    projection.getAbbreviatedLinks().forEach(link => {
+      assert.equal(link.compressedSegment.originalEdges.length, 2);
+      assert.equal(link.sourceId, 'internal1');
+    });
   });
 });
 

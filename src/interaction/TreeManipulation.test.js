@@ -43,10 +43,42 @@ function createSimpleTestGraph() {
   for (const node of hypothesis.nodes) {
     builder.addNode(node);
   }
+
   const graph = builder.build(taxonomy);
 
   return { graph, taxonomy, hypothesis };
 }
+
+test('revealNodePath materializes one authoritative ancestor path for landing', () => {
+  const { graph } = createSimpleTestGraph();
+  const visibility = new TreeVisibilityState(graph);
+  const updates = [];
+  const manipulation = new TreeManipulation(
+    graph,
+    visibility,
+    {
+      updateVisibility(...args) {
+        updates.push(args);
+      },
+    },
+    [...graph.getNodes().values()],
+    [...graph.getNodes().values()].flatMap(node =>
+      graph.getChildren(node.id).map(targetId => ({
+        sourceId: node.id,
+        targetId,
+      }))
+    )
+  );
+  visibility.collapseToRoot();
+  assert.equal(manipulation.revealNodePath('t1'), true);
+  for (const id of ['root', 'n1', 't1']) {
+    assert.equal(visibility.isNodeVisible(id), true);
+  }
+  assert.equal(visibility.isNodeCollapsed('root'), false);
+  assert.equal(visibility.isNodeCollapsed('n1'), false);
+  assert.ok(updates.length > 0);
+  assert.equal(manipulation.revealNodePath('missing'), false);
+});
 
 /**
  * Helper to create a multifurcating test graph
@@ -99,6 +131,30 @@ function createMockVizNode(nodeId, isInternal = true) {
   };
 }
 
+test('command operation is reusable without re-running another action', () => {
+  const { graph } = createSimpleTestGraph();
+  const visibility = new TreeVisibilityState(graph);
+  visibility.collapseToRoot();
+  let updates = 0;
+  const visualization = {
+    updateVisibility() { updates++; },
+    setVisibilityChangeHandler() {},
+  };
+  const nodes = Array.from(graph.getNodes().values()).map(node => ({ ...node }));
+  const links = [];
+  const manipulation = new TreeManipulation(
+    graph,
+    visibility,
+    visualization,
+    nodes,
+    links
+  );
+
+  manipulation.handleCommandClick({ id: 'root' });
+  assert.equal(updates, 1);
+  assert.equal(visibility.isNodeVisible('n1'), true);
+});
+
 /**
  * Helper to create mock click event
  */
@@ -112,6 +168,140 @@ function createMockClickEvent(shiftKey = false, altKey = false, metaKey = false,
     stopPropagation: () => {}
   };
 }
+
+test('compressed endpoint interactions materialize canonical path and keep revealed leaves linked', async (t) => {
+  const nodes = [
+    { id: 'root', type: 'internal', parentId: null, children: ['u1'] },
+    { id: 'u1', type: 'internal', parentId: 'root', children: ['u2'] },
+    { id: 'u2', type: 'internal', parentId: 'u1', children: ['branch'] },
+    { id: 'branch', type: 'internal', parentId: 'u2', children: ['leaf-a', 'leaf-b'] },
+    { id: 'leaf-a', type: 'terminal', parentId: 'branch', children: [] },
+    { id: 'leaf-b', type: 'terminal', parentId: 'branch', children: [] },
+  ];
+  const links = [
+    ['root', 'u1'],
+    ['u1', 'u2'],
+    ['u2', 'branch'],
+    ['branch', 'leaf-a'],
+    ['branch', 'leaf-b'],
+  ].map(([sourceId, targetId]) => ({ sourceId, targetId }));
+  const builder = new GraphBuilder('compressed-endpoint', 'root');
+  nodes.forEach(node => builder.addNode(node));
+  const graph = builder.build({});
+  const segment = {
+    startId: 'root',
+    destinationId: 'branch',
+    originalNodeIds: ['root', 'u1', 'u2', 'branch'],
+  };
+
+  const makeSubject = () => {
+    const visibility = new TreeVisibilityState(graph);
+    visibility.collapseToRoot();
+    visibility.expandNodeOneLevel('root');
+    const updates = [];
+    const visualization = {
+      getCompressedSegmentForDestination(nodeId) {
+        return nodeId === 'branch' ? segment : null;
+      },
+      updateVisibility(visibleNodeIds, allNodes, allLinks, abbreviatedLinks) {
+        updates.push({
+          visibleNodeIds: new Set(visibleNodeIds),
+          allLinks,
+          abbreviatedLinks,
+        });
+      },
+    };
+    const manipulation = new TreeManipulation(
+      graph,
+      visibility,
+      visualization,
+      nodes,
+      links,
+      { maxSampledSpecies: 2 }
+    );
+    return { visibility, manipulation, updates };
+  };
+
+  await t.test('Cmd-click expands the materialized endpoint and retains incoming leaf edges', () => {
+    const { visibility, manipulation, updates } = makeSubject();
+    manipulation.handleNodeClick(
+      { id: 'branch' },
+      createMockClickEvent(false, false, true)
+    );
+
+    assert.deepStrictEqual(
+      [...visibility.getVisibleNodeIds()].sort(),
+      ['branch', 'leaf-a', 'leaf-b', 'root', 'u1', 'u2']
+    );
+    assert(visibility.isVisibleTopologyValid());
+    const last = updates.at(-1);
+    assert(last);
+    for (const leafId of ['leaf-a', 'leaf-b']) {
+      assert(last.allLinks.some(link =>
+        link.sourceId === 'branch' && link.targetId === leafId
+      ), `${leafId} has its canonical incoming edge`);
+    }
+  });
+
+  await t.test('Alt-click samples a materialized endpoint without disconnecting leaves', () => {
+    const { visibility, manipulation, updates } = makeSubject();
+    manipulation.handleNodeClick(
+      { id: 'branch' },
+      createMockClickEvent(false, true)
+    );
+
+    const last = updates.at(-1);
+    assert(last);
+    const visibleLeafIds = ['leaf-a', 'leaf-b'].filter(id =>
+      visibility.isNodeVisible(id)
+    );
+    assert.deepStrictEqual(visibleLeafIds, ['leaf-a', 'leaf-b']);
+    assert.equal(last.abbreviatedLinks.length, 2);
+    for (const leafId of visibleLeafIds) {
+      assert(last.allLinks.some(link =>
+        link.sourceId === 'branch' && link.targetId === leafId
+      ) || last.abbreviatedLinks.some(link =>
+        link.sourceId === 'branch' && link.targetId === leafId
+      ), `${leafId} has an incoming display edge`);
+    }
+  });
+});
+
+test('visibility callback reports displayed reduced nodes rather than only canonical projection nodes', () => {
+  const { graph } = createSimpleTestGraph();
+  const visibility = new TreeVisibilityState(graph);
+  const displayedCallbacks = [];
+  let registeredCallback = null;
+  const allNodes = [...graph.getNodes().values()].map(node => ({
+    ...node,
+    id: node.id,
+  }));
+  const visualization = {
+    nodes: [],
+    setVisibilityChangeHandler(callback) {
+      registeredCallback = callback;
+    },
+    updateVisibility(visibleNodeIds, nodes) {
+      this.nodes = nodes.filter(node =>
+        visibleNodeIds.has(node.id) || node.id === 't1'
+      );
+      registeredCallback?.(new Set(this.nodes.map(node => node.id)));
+    },
+  };
+  const manipulation = new TreeManipulation(
+    graph,
+    visibility,
+    visualization,
+    allNodes,
+    [],
+    { onVisibilityChange: ids => displayedCallbacks.push(new Set(ids)) }
+  );
+
+  manipulation._refreshVisualization();
+
+  assert(displayedCallbacks.length > 0);
+  assert(displayedCallbacks.at(-1).has('t1'));
+});
 
 test('TreeManipulation - Normal Click (No Manipulation)', async (t) => {
   await t.test('Normal click on collapsed node does not expand', () => {
@@ -2081,4 +2271,34 @@ test('TreeManipulation - Shift-click on a minimized node leaves no orphaned samp
   const { visibleNodeIds, abbreviatedLinks } = manipulation.projection.getProjection();
   assert.deepStrictEqual([...visibleNodeIds].sort(), ['n1', 'n2', 'root']);
   assert.strictEqual(abbreviatedLinks.length, 0);
+});
+
+test('Shift-click toggles at multiple depths after root-only initialization', () => {
+  const { graph } = createSimpleTestGraph();
+  const visibility = new TreeVisibilityState(graph);
+  visibility.collapseToRoot();
+  const manipulation = new TreeManipulation(graph, visibility, null);
+  assert.deepStrictEqual([...visibility.getVisibleNodeIds()], ['root']);
+
+  manipulation.handleNodeClick({ id: 'root' }, createMockClickEvent(false, false, true));
+  assert.deepStrictEqual([...visibility.getVisibleNodeIds()].sort(), ['n1', 'n2', 'root']);
+  manipulation.handleNodeClick({ id: 'n1' }, createMockClickEvent(true));
+  assert(visibility.isNodeVisible('t1'));
+  manipulation.handleNodeClick({ id: 'n1' }, createMockClickEvent(true));
+  assert(!visibility.isNodeVisible('t1'));
+  manipulation.handleNodeClick({ id: 'root' }, createMockClickEvent(true));
+  assert.deepStrictEqual([...visibility.getVisibleNodeIds()], ['root']);
+  manipulation.handleNodeClick({ id: 'root' }, createMockClickEvent(true));
+  assert(visibility.isNodeVisible('t1'));
+});
+
+test('Shift-click on an ancestor removes nested samples while preserving unrelated branches', () => {
+  const { graph } = createSimpleTestGraph();
+  const visibility = new TreeVisibilityState(graph);
+  const manipulation = new TreeManipulation(graph, visibility, null);
+  manipulation.handleNodeClick({ id: 'n1' }, createMockClickEvent(false, true));
+  assert(manipulation.projection.getSampleForAncestor('n1'));
+  manipulation.handleNodeClick({ id: 'root' }, createMockClickEvent(true));
+  assert.deepStrictEqual([...manipulation.projection.getVisibleNodeIds()], ['root']);
+  assert.equal(manipulation.projection.getSampleForAncestor('n1'), null);
 });

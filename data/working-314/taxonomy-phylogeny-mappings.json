@@ -1,0 +1,2518 @@
+{
+  "status": "unreviewed_display_bindings",
+  "note": "Kept separate from topology; no accepted concept-to-clade mappings are asserted.",
+  "mappings": [
+    {
+      "candidate_id": "1",
+      "display_taxon_id": "tax_working_1",
+      "phylogeny_node_id": "tax_working_1",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "2",
+      "display_taxon_id": "tax_working_2",
+      "phylogeny_node_id": "tax_working_2",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "4",
+      "display_taxon_id": "tax_working_4",
+      "phylogeny_node_id": "tax_working_4",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "6",
+      "display_taxon_id": "tax_working_6",
+      "phylogeny_node_id": "tax_working_6",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "8",
+      "display_taxon_id": "tax_working_8",
+      "phylogeny_node_id": "tax_working_8",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "10",
+      "display_taxon_id": "tax_working_10",
+      "phylogeny_node_id": "tax_working_10",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "11",
+      "display_taxon_id": "tax_working_11",
+      "phylogeny_node_id": "tax_working_11",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "14",
+      "display_taxon_id": "tax_working_14",
+      "phylogeny_node_id": "tax_working_14",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "15",
+      "display_taxon_id": "tax_working_15",
+      "phylogeny_node_id": "tax_working_15",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "18",
+      "display_taxon_id": "tax_working_18",
+      "phylogeny_node_id": "tax_working_18",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "19",
+      "display_taxon_id": "tax_working_19",
+      "phylogeny_node_id": "tax_working_19",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "20",
+      "display_taxon_id": "tax_working_20",
+      "phylogeny_node_id": "tax_working_20",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "21",
+      "display_taxon_id": "tax_working_21",
+      "phylogeny_node_id": "tax_working_21",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "22",
+      "display_taxon_id": "tax_working_22",
+      "phylogeny_node_id": "tax_working_22",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "23",
+      "display_taxon_id": "tax_working_23",
+      "phylogeny_node_id": "tax_working_23",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "24",
+      "display_taxon_id": "tax_working_24",
+      "phylogeny_node_id": "tax_working_24",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "26",
+      "display_taxon_id": "tax_working_26",
+      "phylogeny_node_id": "tax_working_26",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "27",
+      "display_taxon_id": "tax_working_27",
+      "phylogeny_node_id": "tax_working_27",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "28",
+      "display_taxon_id": "tax_working_28",
+      "phylogeny_node_id": "tax_working_28",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "29",
+      "display_taxon_id": "tax_working_29",
+      "phylogeny_node_id": "tax_working_29",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "30",
+      "display_taxon_id": "tax_working_30",
+      "phylogeny_node_id": "tax_working_30",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "31",
+      "display_taxon_id": "tax_working_31",
+      "phylogeny_node_id": "tax_working_31",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "32",
+      "display_taxon_id": "tax_working_32",
+      "phylogeny_node_id": "tax_working_32",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "33",
+      "display_taxon_id": "tax_working_33",
+      "phylogeny_node_id": "tax_working_33",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "34",
+      "display_taxon_id": "tax_working_34",
+      "phylogeny_node_id": "tax_working_34",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "39",
+      "display_taxon_id": "tax_working_39",
+      "phylogeny_node_id": "tax_working_39",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "40",
+      "display_taxon_id": "tax_working_40",
+      "phylogeny_node_id": "tax_working_40",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "41",
+      "display_taxon_id": "tax_working_41",
+      "phylogeny_node_id": "tax_working_41",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "42",
+      "display_taxon_id": "tax_working_42",
+      "phylogeny_node_id": "tax_working_42",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "43",
+      "display_taxon_id": "tax_working_43",
+      "phylogeny_node_id": "tax_working_43",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "45",
+      "display_taxon_id": "tax_working_45",
+      "phylogeny_node_id": "tax_working_45",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "46",
+      "display_taxon_id": "tax_working_46",
+      "phylogeny_node_id": "tax_working_46",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "47",
+      "display_taxon_id": "tax_working_47",
+      "phylogeny_node_id": "tax_working_47",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "48",
+      "display_taxon_id": "tax_working_48",
+      "phylogeny_node_id": "tax_working_48",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "49",
+      "display_taxon_id": "tax_working_49",
+      "phylogeny_node_id": "tax_working_49",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "50",
+      "display_taxon_id": "tax_working_50",
+      "phylogeny_node_id": "tax_working_50",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "51",
+      "display_taxon_id": "tax_working_51",
+      "phylogeny_node_id": "tax_working_51",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "52",
+      "display_taxon_id": "tax_working_52",
+      "phylogeny_node_id": "tax_working_52",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "53",
+      "display_taxon_id": "tax_working_53",
+      "phylogeny_node_id": "tax_working_53",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "54",
+      "display_taxon_id": "tax_working_54",
+      "phylogeny_node_id": "tax_working_54",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "55",
+      "display_taxon_id": "tax_working_55",
+      "phylogeny_node_id": "tax_working_55",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "56",
+      "display_taxon_id": "tax_working_56",
+      "phylogeny_node_id": "tax_working_56",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "57",
+      "display_taxon_id": "tax_working_57",
+      "phylogeny_node_id": "tax_working_57",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "58",
+      "display_taxon_id": "tax_working_58",
+      "phylogeny_node_id": "tax_working_58",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "59",
+      "display_taxon_id": "tax_working_59",
+      "phylogeny_node_id": "tax_working_59",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "60",
+      "display_taxon_id": "tax_working_60",
+      "phylogeny_node_id": "tax_working_60",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "61",
+      "display_taxon_id": "tax_working_61",
+      "phylogeny_node_id": "tax_working_61",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "62",
+      "display_taxon_id": "tax_working_62",
+      "phylogeny_node_id": "tax_working_62",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "63",
+      "display_taxon_id": "tax_working_63",
+      "phylogeny_node_id": "tax_working_63",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "66",
+      "display_taxon_id": "tax_working_66",
+      "phylogeny_node_id": "tax_working_66",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "67",
+      "display_taxon_id": "tax_working_67",
+      "phylogeny_node_id": "tax_working_67",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "68",
+      "display_taxon_id": "tax_working_68",
+      "phylogeny_node_id": "tax_working_68",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "69",
+      "display_taxon_id": "tax_working_69",
+      "phylogeny_node_id": "tax_working_69",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "70",
+      "display_taxon_id": "tax_working_70",
+      "phylogeny_node_id": "tax_working_70",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "71",
+      "display_taxon_id": "tax_working_71",
+      "phylogeny_node_id": "tax_working_71",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "72",
+      "display_taxon_id": "tax_working_72",
+      "phylogeny_node_id": "tax_working_72",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "73",
+      "display_taxon_id": "tax_working_73",
+      "phylogeny_node_id": "tax_working_73",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "75",
+      "display_taxon_id": "tax_working_75",
+      "phylogeny_node_id": "tax_working_75",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "77",
+      "display_taxon_id": "tax_working_77",
+      "phylogeny_node_id": "tax_working_77",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "78",
+      "display_taxon_id": "tax_working_78",
+      "phylogeny_node_id": "tax_working_78",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "79",
+      "display_taxon_id": "tax_working_79",
+      "phylogeny_node_id": "tax_working_79",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "80",
+      "display_taxon_id": "tax_working_80",
+      "phylogeny_node_id": "tax_working_80",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "81",
+      "display_taxon_id": "tax_working_81",
+      "phylogeny_node_id": "tax_working_81",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "82",
+      "display_taxon_id": "tax_working_82",
+      "phylogeny_node_id": "tax_working_82",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "83",
+      "display_taxon_id": "tax_working_83",
+      "phylogeny_node_id": "tax_working_83",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "85",
+      "display_taxon_id": "tax_working_85",
+      "phylogeny_node_id": "tax_working_85",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "86",
+      "display_taxon_id": "tax_working_86",
+      "phylogeny_node_id": "tax_working_86",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "88",
+      "display_taxon_id": "tax_working_88",
+      "phylogeny_node_id": "tax_working_88",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "90",
+      "display_taxon_id": "tax_working_90",
+      "phylogeny_node_id": "tax_working_90",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "92",
+      "display_taxon_id": "tax_working_92",
+      "phylogeny_node_id": "tax_working_92",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "93",
+      "display_taxon_id": "tax_working_93",
+      "phylogeny_node_id": "tax_working_93",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "94",
+      "display_taxon_id": "tax_working_94",
+      "phylogeny_node_id": "tax_working_94",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "95",
+      "display_taxon_id": "tax_working_95",
+      "phylogeny_node_id": "tax_working_95",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "96",
+      "display_taxon_id": "tax_working_96",
+      "phylogeny_node_id": "tax_working_96",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "97",
+      "display_taxon_id": "tax_working_97",
+      "phylogeny_node_id": "tax_working_97",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "98",
+      "display_taxon_id": "tax_working_98",
+      "phylogeny_node_id": "tax_working_98",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "101",
+      "display_taxon_id": "tax_working_101",
+      "phylogeny_node_id": "tax_working_101",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "102",
+      "display_taxon_id": "tax_working_102",
+      "phylogeny_node_id": "tax_working_102",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "103",
+      "display_taxon_id": "tax_working_103",
+      "phylogeny_node_id": "tax_working_103",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "104",
+      "display_taxon_id": "tax_working_104",
+      "phylogeny_node_id": "tax_working_104",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "105",
+      "display_taxon_id": "tax_working_105",
+      "phylogeny_node_id": "tax_working_105",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "106",
+      "display_taxon_id": "tax_working_106",
+      "phylogeny_node_id": "tax_working_106",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "109",
+      "display_taxon_id": "tax_working_109",
+      "phylogeny_node_id": "tax_working_109",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "111",
+      "display_taxon_id": "tax_working_111",
+      "phylogeny_node_id": "tax_working_111",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "112",
+      "display_taxon_id": "tax_working_112",
+      "phylogeny_node_id": "tax_working_112",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "113",
+      "display_taxon_id": "tax_working_113",
+      "phylogeny_node_id": "tax_working_113",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "114",
+      "display_taxon_id": "tax_working_114",
+      "phylogeny_node_id": "tax_working_114",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "116",
+      "display_taxon_id": "tax_working_116",
+      "phylogeny_node_id": "tax_working_116",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "117",
+      "display_taxon_id": "tax_working_117",
+      "phylogeny_node_id": "tax_working_117",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "118",
+      "display_taxon_id": "tax_working_118",
+      "phylogeny_node_id": "tax_working_118",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "121",
+      "display_taxon_id": "tax_working_121",
+      "phylogeny_node_id": "tax_working_121",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "122",
+      "display_taxon_id": "tax_working_122",
+      "phylogeny_node_id": "tax_working_122",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "123",
+      "display_taxon_id": "tax_working_123",
+      "phylogeny_node_id": "tax_working_123",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "124",
+      "display_taxon_id": "tax_working_124",
+      "phylogeny_node_id": "tax_working_124",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "125",
+      "display_taxon_id": "tax_working_125",
+      "phylogeny_node_id": "tax_working_125",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "126",
+      "display_taxon_id": "tax_working_126",
+      "phylogeny_node_id": "tax_working_126",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "127",
+      "display_taxon_id": "tax_working_127",
+      "phylogeny_node_id": "tax_working_127",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "128",
+      "display_taxon_id": "tax_working_128",
+      "phylogeny_node_id": "tax_working_128",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "134",
+      "display_taxon_id": "tax_working_134",
+      "phylogeny_node_id": "tax_working_134",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "135",
+      "display_taxon_id": "tax_working_135",
+      "phylogeny_node_id": "tax_working_135",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "136",
+      "display_taxon_id": "tax_working_136",
+      "phylogeny_node_id": "tax_working_136",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "139",
+      "display_taxon_id": "tax_working_139",
+      "phylogeny_node_id": "tax_working_139",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "140",
+      "display_taxon_id": "tax_working_140",
+      "phylogeny_node_id": "tax_working_140",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "141",
+      "display_taxon_id": "tax_working_141",
+      "phylogeny_node_id": "tax_working_141",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "142",
+      "display_taxon_id": "tax_working_142",
+      "phylogeny_node_id": "tax_working_142",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "143",
+      "display_taxon_id": "tax_working_143",
+      "phylogeny_node_id": "tax_working_143",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "146",
+      "display_taxon_id": "tax_working_146",
+      "phylogeny_node_id": "tax_working_146",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "148",
+      "display_taxon_id": "tax_working_148",
+      "phylogeny_node_id": "tax_working_148",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "149",
+      "display_taxon_id": "tax_working_149",
+      "phylogeny_node_id": "tax_working_149",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "150",
+      "display_taxon_id": "tax_working_150",
+      "phylogeny_node_id": "tax_working_150",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "151",
+      "display_taxon_id": "tax_working_151",
+      "phylogeny_node_id": "tax_working_151",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "152",
+      "display_taxon_id": "tax_working_152",
+      "phylogeny_node_id": "tax_working_152",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "153",
+      "display_taxon_id": "tax_working_153",
+      "phylogeny_node_id": "tax_working_153",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "154",
+      "display_taxon_id": "tax_working_154",
+      "phylogeny_node_id": "tax_working_154",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "155",
+      "display_taxon_id": "tax_working_155",
+      "phylogeny_node_id": "tax_working_155",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "156",
+      "display_taxon_id": "tax_working_156",
+      "phylogeny_node_id": "tax_working_156",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "158",
+      "display_taxon_id": "tax_working_158",
+      "phylogeny_node_id": "tax_working_158",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "159",
+      "display_taxon_id": "tax_working_159",
+      "phylogeny_node_id": "tax_working_159",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "160",
+      "display_taxon_id": "tax_working_160",
+      "phylogeny_node_id": "tax_working_160",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "161",
+      "display_taxon_id": "tax_working_161",
+      "phylogeny_node_id": "tax_working_161",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "162",
+      "display_taxon_id": "tax_working_162",
+      "phylogeny_node_id": "tax_working_162",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "163",
+      "display_taxon_id": "tax_working_163",
+      "phylogeny_node_id": "tax_working_163",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "164",
+      "display_taxon_id": "tax_working_164",
+      "phylogeny_node_id": "tax_working_164",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "165",
+      "display_taxon_id": "tax_working_165",
+      "phylogeny_node_id": "tax_working_165",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "166",
+      "display_taxon_id": "tax_working_166",
+      "phylogeny_node_id": "tax_working_166",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "167",
+      "display_taxon_id": "tax_working_167",
+      "phylogeny_node_id": "tax_working_167",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "168",
+      "display_taxon_id": "tax_working_168",
+      "phylogeny_node_id": "tax_working_168",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "169",
+      "display_taxon_id": "tax_working_169",
+      "phylogeny_node_id": "tax_working_169",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "170",
+      "display_taxon_id": "tax_working_170",
+      "phylogeny_node_id": "tax_working_170",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "171",
+      "display_taxon_id": "tax_working_171",
+      "phylogeny_node_id": "tax_working_171",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "173",
+      "display_taxon_id": "tax_working_173",
+      "phylogeny_node_id": "tax_working_173",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "174",
+      "display_taxon_id": "tax_working_174",
+      "phylogeny_node_id": "tax_working_174",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "175",
+      "display_taxon_id": "tax_working_175",
+      "phylogeny_node_id": "tax_working_175",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "176",
+      "display_taxon_id": "tax_working_176",
+      "phylogeny_node_id": "tax_working_176",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "177",
+      "display_taxon_id": "tax_working_177",
+      "phylogeny_node_id": "tax_working_177",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "178",
+      "display_taxon_id": "tax_working_178",
+      "phylogeny_node_id": "tax_working_178",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "179",
+      "display_taxon_id": "tax_working_179",
+      "phylogeny_node_id": "tax_working_179",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "181",
+      "display_taxon_id": "tax_working_181",
+      "phylogeny_node_id": "tax_working_181",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "182",
+      "display_taxon_id": "tax_working_182",
+      "phylogeny_node_id": "tax_working_182",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "184",
+      "display_taxon_id": "tax_working_184",
+      "phylogeny_node_id": "tax_working_184",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "185",
+      "display_taxon_id": "tax_working_185",
+      "phylogeny_node_id": "tax_working_185",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "186",
+      "display_taxon_id": "tax_working_186",
+      "phylogeny_node_id": "tax_working_186",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "187",
+      "display_taxon_id": "tax_working_187",
+      "phylogeny_node_id": "tax_working_187",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "188",
+      "display_taxon_id": "tax_working_188",
+      "phylogeny_node_id": "tax_working_188",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "190",
+      "display_taxon_id": "tax_working_190",
+      "phylogeny_node_id": "tax_working_190",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "193",
+      "display_taxon_id": "tax_working_193",
+      "phylogeny_node_id": "tax_working_193",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "194",
+      "display_taxon_id": "tax_working_194",
+      "phylogeny_node_id": "tax_working_194",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "197",
+      "display_taxon_id": "tax_working_197",
+      "phylogeny_node_id": "tax_working_197",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "199",
+      "display_taxon_id": "tax_working_199",
+      "phylogeny_node_id": "tax_working_199",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "201",
+      "display_taxon_id": "tax_working_201",
+      "phylogeny_node_id": "tax_working_201",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "202",
+      "display_taxon_id": "tax_working_202",
+      "phylogeny_node_id": "tax_working_202",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "203",
+      "display_taxon_id": "tax_working_203",
+      "phylogeny_node_id": "tax_working_203",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "204",
+      "display_taxon_id": "tax_working_204",
+      "phylogeny_node_id": "tax_working_204",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "205",
+      "display_taxon_id": "tax_working_205",
+      "phylogeny_node_id": "tax_working_205",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "206",
+      "display_taxon_id": "tax_working_206",
+      "phylogeny_node_id": "tax_working_206",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "207",
+      "display_taxon_id": "tax_working_207",
+      "phylogeny_node_id": "tax_working_207",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "208",
+      "display_taxon_id": "tax_working_208",
+      "phylogeny_node_id": "tax_working_208",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "209",
+      "display_taxon_id": "tax_working_209",
+      "phylogeny_node_id": "tax_working_209",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "210",
+      "display_taxon_id": "tax_working_210",
+      "phylogeny_node_id": "tax_working_210",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "211",
+      "display_taxon_id": "tax_working_211",
+      "phylogeny_node_id": "tax_working_211",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "212",
+      "display_taxon_id": "tax_working_212",
+      "phylogeny_node_id": "tax_working_212",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "213",
+      "display_taxon_id": "tax_working_213",
+      "phylogeny_node_id": "tax_working_213",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "214",
+      "display_taxon_id": "tax_working_214",
+      "phylogeny_node_id": "tax_working_214",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "215",
+      "display_taxon_id": "tax_working_215",
+      "phylogeny_node_id": "tax_working_215",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "217",
+      "display_taxon_id": "tax_working_217",
+      "phylogeny_node_id": "tax_working_217",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "218",
+      "display_taxon_id": "tax_working_218",
+      "phylogeny_node_id": "tax_working_218",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "220",
+      "display_taxon_id": "tax_working_220",
+      "phylogeny_node_id": "tax_working_220",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "221",
+      "display_taxon_id": "tax_working_221",
+      "phylogeny_node_id": "tax_working_221",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "222",
+      "display_taxon_id": "tax_working_222",
+      "phylogeny_node_id": "tax_working_222",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "223",
+      "display_taxon_id": "tax_working_223",
+      "phylogeny_node_id": "tax_working_223",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "225",
+      "display_taxon_id": "tax_working_225",
+      "phylogeny_node_id": "tax_working_225",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "226",
+      "display_taxon_id": "tax_working_226",
+      "phylogeny_node_id": "tax_working_226",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "227",
+      "display_taxon_id": "tax_working_227",
+      "phylogeny_node_id": "tax_working_227",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "229",
+      "display_taxon_id": "tax_working_229",
+      "phylogeny_node_id": "tax_working_229",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "230",
+      "display_taxon_id": "tax_working_230",
+      "phylogeny_node_id": "tax_working_230",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "231",
+      "display_taxon_id": "tax_working_231",
+      "phylogeny_node_id": "tax_working_231",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "233",
+      "display_taxon_id": "tax_working_233",
+      "phylogeny_node_id": "tax_working_233",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "234",
+      "display_taxon_id": "tax_working_234",
+      "phylogeny_node_id": "tax_working_234",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "235",
+      "display_taxon_id": "tax_working_235",
+      "phylogeny_node_id": "tax_working_235",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "236",
+      "display_taxon_id": "tax_working_236",
+      "phylogeny_node_id": "tax_working_236",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "237",
+      "display_taxon_id": "tax_working_237",
+      "phylogeny_node_id": "tax_working_237",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "238",
+      "display_taxon_id": "tax_working_238",
+      "phylogeny_node_id": "tax_working_238",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "239",
+      "display_taxon_id": "tax_working_239",
+      "phylogeny_node_id": "tax_working_239",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "241",
+      "display_taxon_id": "tax_working_241",
+      "phylogeny_node_id": "tax_working_241",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "244",
+      "display_taxon_id": "tax_working_244",
+      "phylogeny_node_id": "tax_working_244",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "245",
+      "display_taxon_id": "tax_working_245",
+      "phylogeny_node_id": "tax_working_245",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "246",
+      "display_taxon_id": "tax_working_246",
+      "phylogeny_node_id": "tax_working_246",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "249",
+      "display_taxon_id": "tax_working_249",
+      "phylogeny_node_id": "tax_working_249",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "250",
+      "display_taxon_id": "tax_working_250",
+      "phylogeny_node_id": "tax_working_250",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "251",
+      "display_taxon_id": "tax_working_251",
+      "phylogeny_node_id": "tax_working_251",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "253",
+      "display_taxon_id": "tax_working_253",
+      "phylogeny_node_id": "tax_working_253",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "254",
+      "display_taxon_id": "tax_working_254",
+      "phylogeny_node_id": "tax_working_254",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "256",
+      "display_taxon_id": "tax_working_256",
+      "phylogeny_node_id": "tax_working_256",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "257",
+      "display_taxon_id": "tax_working_257",
+      "phylogeny_node_id": "tax_working_257",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "258",
+      "display_taxon_id": "tax_working_258",
+      "phylogeny_node_id": "tax_working_258",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "259",
+      "display_taxon_id": "tax_working_259",
+      "phylogeny_node_id": "tax_working_259",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "261",
+      "display_taxon_id": "tax_working_261",
+      "phylogeny_node_id": "tax_working_261",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "262",
+      "display_taxon_id": "tax_working_262",
+      "phylogeny_node_id": "tax_working_262",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "263",
+      "display_taxon_id": "tax_working_263",
+      "phylogeny_node_id": "tax_working_263",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "264",
+      "display_taxon_id": "tax_working_264",
+      "phylogeny_node_id": "tax_working_264",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "265",
+      "display_taxon_id": "tax_working_265",
+      "phylogeny_node_id": "tax_working_265",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "266",
+      "display_taxon_id": "tax_working_266",
+      "phylogeny_node_id": "tax_working_266",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "267",
+      "display_taxon_id": "tax_working_267",
+      "phylogeny_node_id": "tax_working_267",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "268",
+      "display_taxon_id": "tax_working_268",
+      "phylogeny_node_id": "tax_working_268",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "269",
+      "display_taxon_id": "tax_working_269",
+      "phylogeny_node_id": "tax_working_269",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "272",
+      "display_taxon_id": "tax_working_272",
+      "phylogeny_node_id": "tax_working_272",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "273",
+      "display_taxon_id": "tax_working_273",
+      "phylogeny_node_id": "tax_working_273",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "274",
+      "display_taxon_id": "tax_working_274",
+      "phylogeny_node_id": "tax_working_274",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "276",
+      "display_taxon_id": "tax_working_276",
+      "phylogeny_node_id": "tax_working_276",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "277",
+      "display_taxon_id": "tax_working_277",
+      "phylogeny_node_id": "tax_working_277",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "279",
+      "display_taxon_id": "tax_working_279",
+      "phylogeny_node_id": "tax_working_279",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "288",
+      "display_taxon_id": "tax_working_288",
+      "phylogeny_node_id": "tax_working_288",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "289",
+      "display_taxon_id": "tax_working_289",
+      "phylogeny_node_id": "tax_working_289",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "290",
+      "display_taxon_id": "tax_working_290",
+      "phylogeny_node_id": "tax_working_290",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "291",
+      "display_taxon_id": "tax_working_291",
+      "phylogeny_node_id": "tax_working_291",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "295",
+      "display_taxon_id": "tax_working_295",
+      "phylogeny_node_id": "tax_working_295",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "296",
+      "display_taxon_id": "tax_working_296",
+      "phylogeny_node_id": "tax_working_296",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "297",
+      "display_taxon_id": "tax_working_297",
+      "phylogeny_node_id": "tax_working_297",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "298",
+      "display_taxon_id": "tax_working_298",
+      "phylogeny_node_id": "tax_working_298",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "299",
+      "display_taxon_id": "tax_working_299",
+      "phylogeny_node_id": "tax_working_299",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "300",
+      "display_taxon_id": "tax_working_300",
+      "phylogeny_node_id": "tax_working_300",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "301",
+      "display_taxon_id": "tax_working_301",
+      "phylogeny_node_id": "tax_working_301",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "302",
+      "display_taxon_id": "tax_working_302",
+      "phylogeny_node_id": "tax_working_302",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "303",
+      "display_taxon_id": "tax_working_303",
+      "phylogeny_node_id": "tax_working_303",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "304",
+      "display_taxon_id": "tax_working_304",
+      "phylogeny_node_id": "tax_working_304",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "305",
+      "display_taxon_id": "tax_working_305",
+      "phylogeny_node_id": "tax_working_305",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "307",
+      "display_taxon_id": "tax_working_307",
+      "phylogeny_node_id": "tax_working_307",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "308",
+      "display_taxon_id": "tax_working_308",
+      "phylogeny_node_id": "tax_working_308",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "309",
+      "display_taxon_id": "tax_working_309",
+      "phylogeny_node_id": "tax_working_309",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "310",
+      "display_taxon_id": "tax_working_310",
+      "phylogeny_node_id": "tax_working_310",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "311",
+      "display_taxon_id": "tax_working_311",
+      "phylogeny_node_id": "tax_working_311",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "314",
+      "display_taxon_id": "tax_working_314",
+      "phylogeny_node_id": "tax_working_314",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "316",
+      "display_taxon_id": "tax_working_316",
+      "phylogeny_node_id": "tax_working_316",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "317",
+      "display_taxon_id": "tax_working_317",
+      "phylogeny_node_id": "tax_working_317",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "318",
+      "display_taxon_id": "tax_working_318",
+      "phylogeny_node_id": "tax_working_318",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "320",
+      "display_taxon_id": "tax_working_320",
+      "phylogeny_node_id": "tax_working_320",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "321",
+      "display_taxon_id": "tax_working_321",
+      "phylogeny_node_id": "tax_working_321",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "322",
+      "display_taxon_id": "tax_working_322",
+      "phylogeny_node_id": "tax_working_322",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "323",
+      "display_taxon_id": "tax_working_323",
+      "phylogeny_node_id": "tax_working_323",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "325",
+      "display_taxon_id": "tax_working_325",
+      "phylogeny_node_id": "tax_working_325",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "326",
+      "display_taxon_id": "tax_working_326",
+      "phylogeny_node_id": "tax_working_326",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "327",
+      "display_taxon_id": "tax_working_327",
+      "phylogeny_node_id": "tax_working_327",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "328",
+      "display_taxon_id": "tax_working_328",
+      "phylogeny_node_id": "tax_working_328",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "329",
+      "display_taxon_id": "tax_working_329",
+      "phylogeny_node_id": "tax_working_329",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "331",
+      "display_taxon_id": "tax_working_331",
+      "phylogeny_node_id": "tax_working_331",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "332",
+      "display_taxon_id": "tax_working_332",
+      "phylogeny_node_id": "tax_working_332",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "333",
+      "display_taxon_id": "tax_working_333",
+      "phylogeny_node_id": "tax_working_333",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "335",
+      "display_taxon_id": "tax_working_335",
+      "phylogeny_node_id": "tax_working_335",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "338",
+      "display_taxon_id": "tax_working_338",
+      "phylogeny_node_id": "tax_working_338",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "340",
+      "display_taxon_id": "tax_working_340",
+      "phylogeny_node_id": "tax_working_340",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "343",
+      "display_taxon_id": "tax_working_343",
+      "phylogeny_node_id": "tax_working_343",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "344",
+      "display_taxon_id": "tax_working_344",
+      "phylogeny_node_id": "tax_working_344",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "345",
+      "display_taxon_id": "tax_working_345",
+      "phylogeny_node_id": "tax_working_345",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "346",
+      "display_taxon_id": "tax_working_346",
+      "phylogeny_node_id": "tax_working_346",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "348",
+      "display_taxon_id": "tax_working_348",
+      "phylogeny_node_id": "tax_working_348",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "349",
+      "display_taxon_id": "tax_working_349",
+      "phylogeny_node_id": "tax_working_349",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "352",
+      "display_taxon_id": "tax_working_352",
+      "phylogeny_node_id": "tax_working_352",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "356",
+      "display_taxon_id": "tax_working_356",
+      "phylogeny_node_id": "tax_working_356",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "357",
+      "display_taxon_id": "tax_working_357",
+      "phylogeny_node_id": "tax_working_357",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "359",
+      "display_taxon_id": "tax_working_359",
+      "phylogeny_node_id": "tax_working_359",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "361",
+      "display_taxon_id": "tax_working_361",
+      "phylogeny_node_id": "tax_working_361",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "364",
+      "display_taxon_id": "tax_working_364",
+      "phylogeny_node_id": "tax_working_364",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "365",
+      "display_taxon_id": "tax_working_365",
+      "phylogeny_node_id": "tax_working_365",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "366",
+      "display_taxon_id": "tax_working_366",
+      "phylogeny_node_id": "tax_working_366",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "369",
+      "display_taxon_id": "tax_working_369",
+      "phylogeny_node_id": "tax_working_369",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "379",
+      "display_taxon_id": "tax_working_379",
+      "phylogeny_node_id": "tax_working_379",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "380",
+      "display_taxon_id": "tax_working_380",
+      "phylogeny_node_id": "tax_working_380",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "385",
+      "display_taxon_id": "tax_working_385",
+      "phylogeny_node_id": "tax_working_385",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "388",
+      "display_taxon_id": "tax_working_388",
+      "phylogeny_node_id": "tax_working_388",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "393",
+      "display_taxon_id": "tax_working_393",
+      "phylogeny_node_id": "tax_working_393",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "398",
+      "display_taxon_id": "tax_working_398",
+      "phylogeny_node_id": "tax_working_398",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "399",
+      "display_taxon_id": "tax_working_399",
+      "phylogeny_node_id": "tax_working_399",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "401",
+      "display_taxon_id": "tax_working_401",
+      "phylogeny_node_id": "tax_working_401",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "402",
+      "display_taxon_id": "tax_working_402",
+      "phylogeny_node_id": "tax_working_402",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "405",
+      "display_taxon_id": "tax_working_405",
+      "phylogeny_node_id": "tax_working_405",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "406",
+      "display_taxon_id": "tax_working_406",
+      "phylogeny_node_id": "tax_working_406",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "407",
+      "display_taxon_id": "tax_working_407",
+      "phylogeny_node_id": "tax_working_407",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "408",
+      "display_taxon_id": "tax_working_408",
+      "phylogeny_node_id": "tax_working_408",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "409",
+      "display_taxon_id": "tax_working_409",
+      "phylogeny_node_id": "tax_working_409",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "411",
+      "display_taxon_id": "tax_working_411",
+      "phylogeny_node_id": "tax_working_411",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "412",
+      "display_taxon_id": "tax_working_412",
+      "phylogeny_node_id": "tax_working_412",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "413",
+      "display_taxon_id": "tax_working_413",
+      "phylogeny_node_id": "tax_working_413",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "414",
+      "display_taxon_id": "tax_working_414",
+      "phylogeny_node_id": "tax_working_414",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "416",
+      "display_taxon_id": "tax_working_416",
+      "phylogeny_node_id": "tax_working_416",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "418",
+      "display_taxon_id": "tax_working_418",
+      "phylogeny_node_id": "tax_working_418",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "420",
+      "display_taxon_id": "tax_working_420",
+      "phylogeny_node_id": "tax_working_420",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "421",
+      "display_taxon_id": "tax_working_421",
+      "phylogeny_node_id": "tax_working_421",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "423",
+      "display_taxon_id": "tax_working_423",
+      "phylogeny_node_id": "tax_working_423",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "426",
+      "display_taxon_id": "tax_working_426",
+      "phylogeny_node_id": "tax_working_426",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "427",
+      "display_taxon_id": "tax_working_427",
+      "phylogeny_node_id": "tax_working_427",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "429",
+      "display_taxon_id": "tax_working_429",
+      "phylogeny_node_id": "tax_working_429",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "431",
+      "display_taxon_id": "tax_working_431",
+      "phylogeny_node_id": "tax_working_431",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "437",
+      "display_taxon_id": "tax_working_437",
+      "phylogeny_node_id": "tax_working_437",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "438",
+      "display_taxon_id": "tax_working_438",
+      "phylogeny_node_id": "tax_working_438",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "439",
+      "display_taxon_id": "tax_working_439",
+      "phylogeny_node_id": "tax_working_439",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "443",
+      "display_taxon_id": "tax_working_443",
+      "phylogeny_node_id": "tax_working_443",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "445",
+      "display_taxon_id": "tax_working_445",
+      "phylogeny_node_id": "tax_working_445",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "452",
+      "display_taxon_id": "tax_working_452",
+      "phylogeny_node_id": "tax_working_452",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "453",
+      "display_taxon_id": "tax_working_453",
+      "phylogeny_node_id": "tax_working_453",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "455",
+      "display_taxon_id": "tax_working_455",
+      "phylogeny_node_id": "tax_working_455",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "456",
+      "display_taxon_id": "tax_working_456",
+      "phylogeny_node_id": "tax_working_456",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "461",
+      "display_taxon_id": "tax_working_461",
+      "phylogeny_node_id": "tax_working_461",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "462",
+      "display_taxon_id": "tax_working_462",
+      "phylogeny_node_id": "tax_working_462",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "463",
+      "display_taxon_id": "tax_working_463",
+      "phylogeny_node_id": "tax_working_463",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "467",
+      "display_taxon_id": "tax_working_467",
+      "phylogeny_node_id": "tax_working_467",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "468",
+      "display_taxon_id": "tax_working_468",
+      "phylogeny_node_id": "tax_working_468",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "469",
+      "display_taxon_id": "tax_working_469",
+      "phylogeny_node_id": "tax_working_469",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "471",
+      "display_taxon_id": "tax_working_471",
+      "phylogeny_node_id": "tax_working_471",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "472",
+      "display_taxon_id": "tax_working_472",
+      "phylogeny_node_id": "tax_working_472",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "473",
+      "display_taxon_id": "tax_working_473",
+      "phylogeny_node_id": "tax_working_473",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "479",
+      "display_taxon_id": "tax_working_479",
+      "phylogeny_node_id": "tax_working_479",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "487",
+      "display_taxon_id": "tax_working_487",
+      "phylogeny_node_id": "tax_working_487",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "488",
+      "display_taxon_id": "tax_working_488",
+      "phylogeny_node_id": "tax_working_488",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    },
+    {
+      "candidate_id": "492",
+      "display_taxon_id": "tax_working_492",
+      "phylogeny_node_id": "tax_working_492",
+      "status": "unreviewed",
+      "basis": "candidate roster label and exact source terminal label",
+      "identity_note": "Display binding only; does not establish accepted taxonomic concept identity."
+    }
+  ]
+}

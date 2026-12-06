@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Independent Taxonomic Enrichment Records",
+  "type": "object",
+  "required": ["schemaVersion", "releaseId", "wikipedia", "phylopic"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "releaseId": { "type": "string", "pattern": "^pe:enrichment-release:" },
+    "wikipedia": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "targetType", "targetId", "matchStatus", "language", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:wikipedia-record:" },
+          "targetType": { "type": "string", "enum": ["taxon", "name_usage"] },
+          "targetId": { "type": "string" },
+          "wikidataId": { "type": ["string", "null"] },
+          "articleTitle": { "type": ["string", "null"] },
+          "canonicalUrl": { "type": ["string", "null"], "format": "uri" },
+          "language": { "type": "string" },
+          "description": { "type": ["string", "null"] },
+          "extract": { "type": ["string", "null"] },
+          "pageId": { "type": ["integer", "null"] },
+          "revisionId": { "type": ["string", "integer", "null"] },
+          "revisionTimestamp": { "type": ["string", "null"] },
+          "thumbnailUrl": { "type": ["string", "null"], "format": "uri" },
+          "originalImageUrl": { "type": ["string", "null"], "format": "uri" },
+          "attribution": { "type": ["object", "null"] },
+          "matchStatus": { "type": "string", "enum": ["matched", "matched_redirect", "review_required", "no_article", "retrieval_failed", "language_unavailable"] },
+          "provenance": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "phylopic": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "targetType", "targetId", "imageUuid", "associationScope", "reviewStatus", "license", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:phylopic-association:" },
+          "targetType": { "type": "string", "enum": ["taxon", "name_usage", "phylogeny_node", "specimen"] },
+          "targetId": { "type": "string" },
+          "imageUuid": { "type": "string", "minLength": 1 },
+          "representedNodeUuid": { "type": ["string", "null"] },
+          "specificNodeUuid": { "type": ["string", "null"] },
+          "generalNodeUuid": { "type": ["string", "null"] },
+          "associationScope": { "type": "string", "enum": ["specific_node_exact", "specific_node_review", "general_node_review", "clade_candidate_review", "ancestral_reconstruction_review", "fossil_reconstruction_review"] },
+          "vectorFileUrl": { "type": ["string", "null"], "format": "uri" },
+          "sourceFileUrl": { "type": ["string", "null"], "format": "uri" },
+          "rasterFileUrls": { "type": "array", "items": { "type": "string", "format": "uri" } },
+          "contributor": { "type": ["string", "object", "null"] },
+          "license": { "type": "string", "minLength": 1 },
+          "attribution": { "type": ["string", "null"] },
+          "reviewStatus": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected"] },
+          "provenance": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

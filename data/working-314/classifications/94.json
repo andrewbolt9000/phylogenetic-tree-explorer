@@ -1,0 +1,117 @@
+{
+  "candidate_id": "94",
+  "providers": {
+    "NCBI": {
+      "NCBI_match_status": "exact_scientific_name",
+      "NCBI_name_class": "scientific name",
+      "NCBI_taxid": "45474",
+      "NCBI_accepted_scientific_name": "Tamias striatus",
+      "NCBI_rank": "species",
+      "NCBI_order": "Rodentia",
+      "NCBI_family": "Sciuridae",
+      "NCBI_lineage_species": "",
+      "NCBI_lineage_genus": "Tamias",
+      "NCBI_lineage_class": "Mammalia",
+      "NCBI_lineage_phylum": "Chordata",
+      "NCBI_taxon_browser_url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=45474",
+      "NCBI_snapshot_date": "2026-11-20",
+      "NCBI_archive_sha256": "e7869f0342e26ede29849e68fd11d7dbbaccf660dc518b5545a49eb830d339d9",
+      "NCBI_review_note": ""
+    },
+    "MDD": {
+      "MDD_match_status": "matched",
+      "MDD_match_basis": "exact_scientific_name",
+      "MDD_scientific_name": "Tamias striatus",
+      "MDD_common_name": "Eastern Chipmunk",
+      "MDD_order": "Rodentia",
+      "MDD_family": "Sciuridae",
+      "MDD_id": "1001785",
+      "MDD_taxonomy_notes": "",
+      "MDD_review_note": ""
+    },
+    "AviList": {
+      "AviList_match_status": "",
+      "AviList_scientific_name": "",
+      "AviList_common_name": "",
+      "AviList_order": "",
+      "AviList_family": "",
+      "AviList_authority": "",
+      "AviList_avibase_id": "",
+      "AviList_protonym": "",
+      "AviList_range": "",
+      "AviList_extinction_status": "",
+      "AviList_IUCN_category": "",
+      "AviList_v2026_change": "",
+      "AviList_proposal_number": "",
+      "AviList_decision_summary": "",
+      "AviList_review_note": ""
+    },
+    "Reptile Database": {
+      "Reptile_Database_match_status": "",
+      "Reptile_Database_accepted_scientific_name": "",
+      "Reptile_Database_author": "",
+      "Reptile_Database_year": "",
+      "Reptile_Database_order": "",
+      "Reptile_Database_family": "",
+      "Reptile_Database_change_field": "",
+      "Reptile_Database_species_id": "",
+      "Reptile_Database_photo_count": "",
+      "Reptile_Database_record_url": "",
+      "Reptile_Database_release": "",
+      "Reptile_Database_access_date": "",
+      "Reptile_Database_review_note": ""
+    },
+    "ASW": {
+      "ASW_match_status": "",
+      "ASW_accepted_scientific_name": "",
+      "ASW_order": "",
+      "ASW_family": "",
+      "ASW_record_url": "",
+      "ASW_access_date": "",
+      "ASW_review_note": ""
+    }
+  },
+  "col_base": [
+    {
+      "candidate_id": "94",
+      "candidate_scientific_name": "Tamias striatus",
+      "major_group": "Mammal",
+      "match_count": 0,
+      "match_type": "unmatched",
+      "record": null,
+      "review": "unmatched"
+    }
+  ],
+  "col_extended": [
+    {
+      "candidate_id": "94",
+      "candidate_scientific_name": "Tamias striatus",
+      "major_group": "Mammal",
+      "match_count": 0,
+      "match_type": "unmatched",
+      "record": null,
+      "review": "unmatched"
+    }
+  ],
+  "targeted_review": {
+    "candidate_id": "94",
+    "major_group": "Mammal",
+    "scientific_name_candidate": "Tamias striatus",
+    "common_name_candidate": "Eastern chipmunk",
+    "review_outcomes": "[\"insufficient evidence\",\"acquisition or extraction limitation\"]",
+    "human_review_status": "not adjudicated",
+    "name_concept_observations": "{\"unmatched_candidate_name\":[{\"evidence_ids\":[],\"explanation\":\"No exact name record in this release.\",\"sources\":[\"col_base\"]},{\"evidence_ids\":[],\"explanation\":\"No exact name record in this release.\",\"sources\":[\"col_extended\"]}]}",
+    "existing_source_notes": "[]",
+    "original_review_flags": "[\"base:unmatched\",\"extended:unmatched\"]",
+    "original_value_evidence": "{\"family\":{\"Sciuridae\":[\"94:NCBI:0\",\"94:MDD:0\"]},\"order\":{\"Rodentia\":[\"94:NCBI:0\",\"94:MDD:0\"]},\"rank\":{\"species\":[\"94:NCBI:0\"]}}",
+    "v2_evidence_ids_by_source": "{\"MDD\":[\"94:MDD:0\",\"94:MDD:0:original:0\"],\"NCBI\":[\"94:NCBI:0\"],\"col_base\":[\"94:col_base:0:context\"],\"col_extended\":[\"94:col_extended:0:context\"]}",
+    "v3_evidence_ids": "[\"v3:94:MDD:0:raw\"]",
+    "legacy_classification_assessment_count": "0",
+    "source_conflict_count": "0",
+    "available_source_evidence_ids": "[\"94:NCBI:0\",\"v3:94:MDD:0:raw\"]",
+    "unavailable_field_evidence": "[{\"candidate_id\":\"94\",\"category\":\"unknown\",\"explanation\":\"Audit retained; the previously acquired taxdump was not found in the inspected repository or session.\",\"field\":\"classification_parent_id\",\"record_ref\":\"94:NCBI:0\",\"source\":\"NCBI\"},{\"candidate_id\":\"94\",\"category\":\"unknown\",\"explanation\":\"Audit retained; the previously acquired taxdump was not found in the inspected repository or session.\",\"field\":\"classification_parent_name\",\"record_ref\":\"94:NCBI:0\",\"source\":\"NCBI\"},{\"candidate_id\":\"94\",\"category\":\"unknown\",\"explanation\":\"Audit retained; the previously acquired taxdump was not found in the inspected repository or session.\",\"field\":\"authorship\",\"record_ref\":\"94:NCBI:0\",\"source\":\"NCBI\"},{\"candidate_id\":\"94\",\"category\":\"unknown\",\"explanation\":\"Audit retained; the previously acquired taxdump was not found in the inspected repository or session.\",\"field\":\"references\",\"record_ref\":\"94:NCBI:0\",\"source\":\"NCBI\"},{\"candidate_id\":\"94\",\"category\":\"unknown\",\"explanation\":\"Audit retained; the previously acquired taxdump was not found in the inspected repository or session.\",\"field\":\"remarks\",\"record_ref\":\"94:NCBI:0\",\"source\":\"NCBI\"}]",
+    "recovered_field_evidence": "[{\"candidate_id\":\"94\",\"field\":\"authorship\",\"note\":\"Recovered from the already acquired source; original audit is unchanged.\",\"recovered_value\":\"Linnaeus\",\"source\":\"MDD\",\"source_evidence_id\":\"v3:94:MDD:0:raw\",\"source_field\":\"authoritySpeciesAuthor\"},{\"candidate_id\":\"94\",\"field\":\"references\",\"note\":\"Recovered from the already acquired source; original audit is unchanged.\",\"recovered_value\":\"Linnaeus, C. 1758-01-01. Systema naturæ per regna tria naturæ, secundum classes, ordines, genera, species, cum characteribus, differentiis, synonymis, locis. Tomus I. Editio decima, reformata. Laurentii Salvii, Stockholm, 823 pp.\",\"source\":\"MDD\",\"source_evidence_id\":\"v3:94:MDD:0:raw\",\"source_field\":\"authoritySpeciesCitation\"}]",
+    "v3_candidate_reference": "review_candidates_v3.csv candidate_id=94"
+  },
+  "identity_status": "unreviewed_source_record_match"
+}

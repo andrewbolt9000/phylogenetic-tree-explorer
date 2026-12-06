@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Classification Release",
+  "description": "One immutable provider or curated classification release. Parentage belongs to this release only.",
+  "type": "object",
+  "required": ["schemaVersion", "classificationId", "releaseId", "releaseLabel", "classificationType", "registrySnapshotId", "createdAt", "placements", "provenance"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "classificationId": { "type": "string", "pattern": "^pe:classification:" },
+    "releaseId": { "type": "string", "pattern": "^pe:classification-release:" },
+    "releaseLabel": { "type": "string", "minLength": 1 },
+    "classificationType": { "type": "string", "enum": ["provider_source", "curated_reference"] },
+    "provider": { "type": ["string", "null"] },
+    "providerRelease": { "type": ["string", "null"] },
+    "registrySnapshotId": { "type": "string", "pattern": "^pe:registry-snapshot:" },
+    "createdAt": { "type": "string", "minLength": 20 },
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subjectId", "subjectType", "parentPlacementId", "rank", "displayName"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:classification-placement:" },
+          "subjectId": { "type": "string" },
+          "subjectType": { "type": "string", "enum": ["taxon", "name_usage", "informal_grouping"] },
+          "parentPlacementId": { "type": ["string", "null"], "pattern": "^pe:classification-placement:" },
+          "sourceParentRecordId": { "type": ["string", "null"] },
+          "sourceRecordId": { "type": ["string", "null"] },
+          "rank": { "type": ["string", "null"] },
+          "displayName": { "type": "string", "minLength": 1 },
+          "sourceNameUsageId": { "type": ["string", "null"], "pattern": "^pe:name-usage:" },
+          "classificationReleaseId": { "type": ["string", "null"], "pattern": "^pe:classification-release:" },
+          "sourceLocator": { "$ref": "source-record-locator.schema.json" },
+          "sourceParentResolution": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "not_in_bounded_package",
+              "unresolved_provider_id",
+              "missing_source_parent",
+              "source_reference_only"
+            ]
+          },
+          "reviewStatus": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected"] },
+          "evidenceRefs": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": { "type": "object" }
+  },
+  "additionalProperties": false
+}

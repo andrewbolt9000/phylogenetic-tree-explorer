@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0",
+  "snapshotId": "pe:snapshot:4b3f2be8-21c3-4c05-b9e1-a35ef9ad36af",
+  "provider": "Reptile Database",
+  "release": "2026-10-01",
+  "coverageStatus": "complete",
+  "publicationDate": "2026-10-01",
+  "retrievalDate": null,
+  "coverage": {
+    "scope": "Complete retained checklist workbook with main, changes, and release-note sheets.",
+    "recordCounts": {
+      "mainRecords": 12687,
+      "sourceRows": 12901,
+      "changeRows": 206
+    },
+    "completenessBasis": "Workbook hash and sheet/source row counts match the retained source-snapshot and build manifests.",
+    "limitations": [
+      "Retrieval timestamp is unknown.",
+      "Twenty-one rows on the changes-this-release sheet do not have source record IDs; all 12,687 main checklist rows have IDs."
+    ]
+  },
+  "files": [
+    {
+      "path": "data/initial_lists/raw_source/reptile_checklist_2026_10.xlsx",
+      "sha256": "463275b93d1f2efc5dd467a120f380aa977d69ec7819a2cab2b7ae21a7bf88c5",
+      "sizeBytes": 733456,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "reptile_checklist_2026_10.xlsx"
+    },
+    {
+      "path": "data/providers/reptile-database-2026/source-snapshot.json",
+      "sha256": "4ac4c400a9446808d67a00da3c60ff5845916e2fe988acf4be87c9e9938995bc",
+      "sizeBytes": 1413,
+      "role": "source_metadata",
+      "recordCount": null,
+      "originalFilename": "source-snapshot.json"
+    }
+  ],
+  "provenance": {
+    "sourceKey": "reptile-database:2026:463275b93d1f2efc5dd467a120f380aa977d69ec7819a2cab2b7ae21a7bf88c5",
+    "sources": [
+      {
+        "providerRelease": "2026-10-01",
+        "method": "retained XLSX workbook",
+        "sourceRecordId": "reptile_checklist_2026_10.xlsx"
+      }
+    ],
+    "transformations": [
+      "Workbook XML was parsed into prepared main/change/release-note records without altering source bytes."
+    ]
+  },
+  "licensing": {
+    "license": null,
+    "attribution": "Uetz P., Freed P., Kudera J. & Ho\u0161ek J. (eds.), The Reptile Database",
+    "redistributionStatus": "review_required",
+    "notes": [
+      "The retained source snapshot records attribution but not a repository-verified redistribution license."
+    ]
+  },
+  "acquisition": {
+    "required": false,
+    "target": null,
+    "method": null,
+    "checks": [],
+    "restrictions": []
+  }
+}

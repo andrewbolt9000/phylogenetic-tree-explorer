@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0",
+  "snapshotId": "pe:snapshot:3490e5d8-a65c-499b-8456-33cad1718256",
+  "provider": "Mammal Diversity Database",
+  "release": "v2.5",
+  "coverageStatus": "complete",
+  "publicationDate": "2026-07-28",
+  "retrievalDate": null,
+  "coverage": {
+    "scope": "MDD global mammal release species, synonyms, change, metadata, type-specimen, and release files retained locally.",
+    "recordCounts": {
+      "species": 6904,
+      "synonyms": 66616
+    },
+    "completenessBasis": "release metadata claims 6,904 species; retained species/synonym CSV hashes match the prepared snapshot records.",
+    "limitations": [
+      "Retrieval timestamp is unknown. Public redistribution rights have not been verified."
+    ]
+  },
+  "files": [
+    {
+      "path": "data/initial_lists/raw_source/MDD/Diff-AllChanges_v2.4-v2.5.csv",
+      "sha256": "852dc1c3694744458ec5483c4e23d39dd955a53deb9cea57e31f9038d419f51f",
+      "sizeBytes": 1884336,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "Diff-AllChanges_v2.4-v2.5.csv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/MDD/Diff_v2.4-v2.5.csv",
+      "sha256": "030ec671e3b17001d98193ca108c37111966466b12da98a7822bee2b33907e1e",
+      "sizeBytes": 29755,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "Diff_v2.4-v2.5.csv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/MDD/MDD_v2.5_6904species.csv",
+      "sha256": "0d07a7e9409712fa86c1e3afadcf4c67bf4f9e16d5693a878e11ec1bf6860493",
+      "sizeBytes": 9303589,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "MDD_v2.5_6904species.csv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/MDD/META_v2.5.csv",
+      "sha256": "de6efba79c560025582e10382a153ff400eae7123ff7f8881d6aa1a1b4d0c111",
+      "sizeBytes": 28196,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "META_v2.5.csv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/MDD/Species_Syn_Current_v2.5.csv",
+      "sha256": "6467d05eef4a45fddf2cab97fcd6dd19aeb1b4da3d70ff6d23e92c99351cdfd4",
+      "sizeBytes": 68049580,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "Species_Syn_Current_v2.5.csv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/MDD/TypeSpecimenMetadata_v2.5.csv",
+      "sha256": "e0dd7cea65353317e91ae7ff6dc588831c8823281280de664005fb331b1f6c6a",
+      "sizeBytes": 18862,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "TypeSpecimenMetadata_v2.5.csv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/MDD/release.toml",
+      "sha256": "c2b5320a5cca4e581382b16c4f0c08c2c5b8d776d85f6b5a12215c3daa13398f",
+      "sizeBytes": 544,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "release.toml"
+    },
+    {
+      "path": "data/providers/mdd-v2.5/source-snapshot.json",
+      "sha256": "f1a58040f4a9404f6ae7ff979dec21e8809adc8743b6260eb9020eaa687bc0dc",
+      "sizeBytes": 2261,
+      "role": "source_metadata",
+      "recordCount": null,
+      "originalFilename": "source-snapshot.json"
+    }
+  ],
+  "provenance": {
+    "sourceKey": "mdd:v2.5:0d07a7e9409712fa86c1e3afadcf4c67bf4f9e16d5693a878e11ec1bf6860493:6467d05eef4a45fddf2cab97fcd6dd19aeb1b4da3d70ff6d23e92c99351cdfd4",
+    "sources": [
+      {
+        "providerRelease": "v2.5",
+        "method": "retained local provider release",
+        "sourceRecordId": "MDD release files"
+      }
+    ],
+    "transformations": [
+      "Ingestion normalized underscore scientific names and preserved original source fields in data/providers/mdd-v2.5/."
+    ]
+  },
+  "licensing": {
+    "license": null,
+    "attribution": "Mammal Diversity Database v2.5; Zenodo citation is retained in source release metadata.",
+    "redistributionStatus": "review_required",
+    "notes": [
+      "Source snapshot says exact original bytes are retained; public redistribution remains unverified."
+    ]
+  },
+  "acquisition": {
+    "required": false,
+    "target": null,
+    "method": null,
+    "checks": [],
+    "restrictions": []
+  }
+}

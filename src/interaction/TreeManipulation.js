@@ -2,8 +2,8 @@
  * TreeManipulation - Handles click interactions for tree collapse/expand operations
  *
  * Manages user interactions with phylogenetic tree nodes:
- * - Normal click: expand one level
- * - Shift-click: expand entire subtree
+ * - Command/Control-click: expand one level or collapse
+ * - Shift-click: toggle collapse or expand the entire subtree
  * - Alt-click: collapse or random sampling
  *
  * Reuses existing TreeVisibilityState engine and visualization refresh mechanism.
@@ -34,6 +34,11 @@ class TreeManipulation {
       maxSampledSpecies: 10,  // Maximum terminal species in sampling
       ...options
     };
+    if (typeof this.visualization?.setVisibilityChangeHandler === 'function') {
+      this.visualization.setVisibilityChangeHandler(
+        this.options.onVisibilityChange || null
+      );
+    }
 
     // Create the display projection with sampling options
     this.projection = new TreeDisplayProjection(graph, visibilityState, {
@@ -51,7 +56,7 @@ class TreeManipulation {
    * Recognized modifier actions:
    * - Command-click (event.metaKey): expand one level
    * - Control-click (event.ctrlKey): expand one level (Windows compatibility)
-   * - Shift-click (event.shiftKey): recursively expand entire descendant subtree
+   * - Shift-click (event.shiftKey): collapse visible descendants or expand the entire subtree
    * - Alt-click (event.altKey): minimize, sample, reduce, reshuffle, or extend (depends on state)
    *
    * Normal clicks do nothing (allows D3 drag to work independently).
@@ -64,12 +69,20 @@ class TreeManipulation {
       return;
     }
 
+    const isModifiedClick = Boolean(
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+    );
+    const materialized = (event.shiftKey || event.altKey)
+      ? this._materializeProjectedEndpoint(nodeData.id)
+      : false;
+
     // Determine if this is an internal node using authoritative graph lookup
     const children = this.graph.getChildren(nodeData.id);
     const isInternal = children && children.length > 0;
 
     // Terminal nodes cannot be manipulated
     if (!isInternal) {
+      if (materialized && isModifiedClick) this._refreshVisualization();
       return;
     }
 
@@ -83,8 +96,7 @@ class TreeManipulation {
     if (event.metaKey || event.ctrlKey) {
       event.preventDefault();
       event.stopPropagation();
-      this._handleCommandClick(nodeData.id);
-      this._refreshVisualization();
+      this.handleCommandClick(nodeData);
     } else if (event.shiftKey) {
       event.preventDefault();
       event.stopPropagation();
@@ -97,6 +109,41 @@ class TreeManipulation {
       this._refreshVisualization();
     }
     // Normal click: no tree manipulation (allow dragging to work)
+  }
+
+  handleCommandClick(nodeData) {
+    if (this.isDragging) return false;
+    const materialized = this._materializeProjectedEndpoint(nodeData.id);
+    const isInternal = this.graph.getChildren(nodeData.id).length > 0;
+    if (!isInternal) {
+      if (materialized) this._refreshVisualization();
+      return materialized;
+    }
+    this._handleCommandClick(nodeData.id);
+    this._refreshVisualization();
+    return true;
+  }
+
+  _materializeProjectedEndpoint(nodeId) {
+    if (this.visibilityState.isNodeVisible(nodeId)) return false;
+    const segment =
+      this.visualization?.getCompressedSegmentForDestination?.(nodeId);
+    if (!segment?.originalNodeIds?.length) return false;
+
+    const destinationIsTerminal =
+      this.graph.getChildren(segment.destinationId).length === 0;
+    for (const pathNodeId of segment.originalNodeIds) {
+      this.visibilityState.visibleNodeIds.add(pathNodeId);
+      const children = this.graph.getChildren(pathNodeId);
+      if (children.length > 0) {
+        this.visibilityState.collapsedNodeIds.delete(pathNodeId);
+      }
+    }
+    if (!destinationIsTerminal) {
+      this.visibilityState.collapsedNodeIds.add(segment.destinationId);
+    }
+    this.projection.regenerate();
+    return true;
   }
 
   /**
@@ -213,6 +260,7 @@ class TreeManipulation {
     }
 
     // Get the current projection to check for visible descendants
+    this.projection.regenerate();
     const projection = this.projection.getProjection();
     const visibleNodeIds = projection.visibleNodeIds;
     
@@ -222,11 +270,11 @@ class TreeManipulation {
     
     if (hasVisibleDescendants) {
       // COLLAPSE: Hide all descendants
+      const representedLeaves = this.projection.getRepresentedLeaves(nodeId);
+      this.visibilityState.collapsedNodeIds.delete(nodeId);
       this.visibilityState.collapseNode(nodeId);
-      
-      // Clear sample for this node if it has one
-      // This also triggers re-anchoring for other active samples
-      this.projection.invalidateSampleIfAncestorChanged(nodeId);
+      this.projection.consolidateSample(nodeId, representedLeaves);
+      this.projection.clearSample(nodeId);
     } else {
       // EXPAND: Reveal entire subtree (all descendants recursively)
       this._expandEntireSubtree(nodeId);
@@ -276,8 +324,7 @@ class TreeManipulation {
     
     // Uncollapse all internal descendants
     for (const descendantId of allDescendants) {
-      const graphNode = this.graph.getNodes().get(descendantId);
-      if (graphNode && graphNode.type === 'internal') {
+      if (this.graph.getChildren(descendantId).length > 0) {
         this.visibilityState.collapsedNodeIds.delete(descendantId);
       }
     }
@@ -505,6 +552,24 @@ class TreeManipulation {
     this._refreshVisualization();
   }
 
+  revealNodePath(nodeId) {
+    if (!this.graph.getNodes().has(nodeId)) return false;
+    const path = this.graph.getPathToRoot(nodeId);
+    for (const pathNodeId of path.reverse()) {
+      this.visibilityState.visibleNodeIds.add(pathNodeId);
+      if (pathNodeId !== nodeId) {
+        this.visibilityState.collapsedNodeIds.delete(pathNodeId);
+      }
+    }
+    const children = this.graph.getChildren(nodeId);
+    if (children.length > 0) {
+      this.visibilityState.collapsedNodeIds.add(nodeId);
+    }
+    this.projection.regenerate();
+    this._refreshVisualization();
+    return true;
+  }
+
   /**
    * Get all descendants of a node (recursively).
    * Returns a Set of all descendant node IDs.
@@ -586,15 +651,14 @@ class TreeManipulation {
    * @private
    */
   _refreshVisualization() {
-    if (!this.visualization) {
-      return;
-    }
-
     // Regenerate projection to reflect latest visibility state
     this.projection.regenerate();
 
     // Get current visibility from projection
     const visibleNodeIds = this.projection.getVisibleNodeIds();
+    if (!this.visualization) {
+      return;
+    }
 
     // Get abbreviated links from projection for display
     const abbreviatedLinks = this.projection.getAbbreviatedLinks();
@@ -609,6 +673,9 @@ class TreeManipulation {
     if (typeof this.visualization.updateVisibility === 'function' && this.allNodes && this.allLinks) {
       const biologicalLinks = this.allLinks.filter(l => biologicalKeys.has(`${l.sourceId}|${l.targetId}`));
       this.visualization.updateVisibility(visibleNodeIds, this.allNodes, biologicalLinks, abbreviatedLinks);
+    }
+    if (typeof this.visualization?.setVisibilityChangeHandler !== 'function') {
+      this.options.onVisibilityChange?.(visibleNodeIds);
     }
   }
 

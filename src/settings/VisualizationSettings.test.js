@@ -84,7 +84,65 @@ test('VisualizationSettings: export as YAML', () => {
   const settings = new VisualizationSettings();
   const yaml = settings.toYAML();
   assert(yaml.includes('# PhyloExplorer Visualization Settings'));
+  assert(yaml.includes('# Version: 2.3'));
   assert(yaml.includes('charge: 300'));
+});
+
+test('Version 2 YAML round-trips every schema setting losslessly', () => {
+  const source = new VisualizationSettings();
+  source.updateSettings({
+    dataset: 'working-314',
+    charge: 712,
+    leafCharge: 913,
+    linkStrength: 0.123,
+    linkDistance: 91.25,
+    topologyFalloffModel: 'logistic',
+    topologyDistanceMin: 2.5,
+    topologyDistanceMax: 750,
+    topologyForceMin: 0.25,
+    topologyForceMax: 88.5,
+    topologyForceBase: 3.75,
+    topologyForceMultiplier: 1.4,
+    topologyLogisticMidpoint: 0.63,
+    topologyLogisticSteepness: 17.25,
+    chargeDistanceMin: 4,
+    chargeDistanceMax: 640,
+    chargeTheta: 0.73,
+    collisionRadiusInternal: 7.5,
+    collisionRadiusLeaf: 14,
+    collisionStrength: 0.81,
+    edgeThickness: 24.25,
+    reducedTreeView: true,
+  });
+
+  test('dataset-specific temporal interpretation defaults preserve other datasets', () => {
+    assert.equal(
+      VisualizationSettings.getDefaultTemporalInterpretation('idealized-cladovision'),
+      'stored_age_ma'
+    );
+    assert.equal(
+      VisualizationSettings.getDefaultTemporalInterpretation('working-314'),
+      'adjusted'
+    );
+    assert.equal(
+      VisualizationSettings.getDefaultTemporalInterpretation('tetrapods'),
+      'adjusted'
+    );
+  });
+  const original = source.getSettings();
+  const yaml = source.toYAML();
+  const parsed = VisualizationSettings.parseYAML(yaml);
+  for (const key of Object.keys(VisualizationSettings.getSchema())) {
+    if (key !== 'version') assert.ok(key in parsed, `${key} is exported`);
+  }
+
+  const restored = new VisualizationSettings();
+  restored.loadFromYAML(yaml);
+  assert.deepEqual(restored.getSettings(), original);
+  assert.deepEqual(
+    VisualizationSettings.parseYAML(restored.toYAML()),
+    VisualizationSettings.parseYAML(yaml)
+  );
 });
 
 // Tests for YAML Parsing
@@ -122,6 +180,48 @@ test('VisualizationSettings: validate before YAML load', () => {
   const yamlString = `charge: 999999`;
   settings.loadFromYAML(yamlString);
   assert.equal(settings.getSettings().charge, 1500);
+});
+
+test('Version 1 YAML defaults missing force-layout fields and preserves legacy leaf charge', () => {
+  const settings = new VisualizationSettings();
+  settings.loadFromYAML(`# Version: 1.0
+charge: 460
+linkStrength: 0.4
+showGrid: false`);
+
+  const current = settings.getSettings();
+  assert.equal(current.version, '2.3');
+  assert.equal(current.leafCharge, 460);
+  assert.equal(current.topologyFalloffModel, 'inverse');
+  assert.equal(current.linkDistance, 30);
+  assert.equal(current.chargeDistanceMax, 100000);
+  assert.equal(current.showGrid, false);
+});
+
+test('YAML import reports unsupported fields, malformed lines, duplicates, and unsupported versions', () => {
+  const settings = new VisualizationSettings();
+  const result = settings.prepareImport(`# Version: 9.0
+charge: 300
+unknownForce: 12
+linkStrength
+charge: 400`);
+
+  assert.match(result.errors.join('\n'), /Unsupported YAML version 9\.0/);
+  assert.match(result.errors.join('\n'), /Unsupported setting\(s\): unknownForce/);
+  assert.match(result.errors.join('\n'), /Malformed line: linkStrength/);
+  assert.match(result.errors.join('\n'), /Duplicate setting: charge/);
+});
+
+test('YAML import rejects incompatible force and distance bounds atomically', () => {
+  const settings = new VisualizationSettings();
+  const original = settings.getSettings();
+  const result = settings.prepareImport(`# Version: 2.0
+topologyDistanceMin: 20
+topologyDistanceMax: 10
+chargeDistanceMin: 80
+chargeDistanceMax: 40`);
+  assert.match(result.errors.join('\n'), /Maximum topology distance/);
+  assert.deepEqual(settings.getSettings(), original);
 });
 
 // Tests for Round-trip
@@ -233,6 +333,120 @@ test('VisualizationSettings: topology values below 0 are clamped to 0', () => {
   assert.equal(settings.getSettings().topologyRepulsionB, 0);
   settings.setSetting('topologyRepulsionX', -50);
   assert.equal(settings.getSettings().topologyRepulsionX, 0);
+});
+
+test('force layout settings validate independent bounds and reset to defaults', () => {
+  const settings = new VisualizationSettings();
+  const defaults = settings.getSettings();
+  settings.updateSettings({
+    topologyDistanceMin: 5,
+    topologyDistanceMax: 50,
+    topologyForceMin: 2,
+    topologyForceMax: 20,
+    topologyFalloffModel: 'logistic',
+    linkDistance: 120,
+  });
+
+  test('spawn displacement settings validate, serialize, and import', () => {
+    const settings = new VisualizationSettings();
+    assert.equal(settings.getSettings().spawnDisplacementMin, 4);
+    assert.equal(settings.getSettings().spawnDisplacementMax, 14);
+    assert.throws(() => settings.setSetting('spawnDisplacementMin', -1));
+    assert.throws(() => settings.setSetting('spawnDisplacementMax', 0), /greater than zero/);
+    settings.updateSettings({ spawnDisplacementMin: 7.5, spawnDisplacementMax: 20 });
+
+    const yaml = settings.toYAML();
+    assert.match(yaml, /^spawnDisplacementMin: 7.5\b/m);
+    assert.match(yaml, /^spawnDisplacementMax: 20\b/m);
+    const restored = new VisualizationSettings();
+    restored.loadFromYAML(yaml);
+    assert.equal(restored.getSettings().spawnDisplacementMin, 7.5);
+    assert.equal(restored.getSettings().spawnDisplacementMax, 20);
+    assert.throws(() => restored.setSetting('spawnDisplacementMax', 5), /greater than or equal/);
+  });
+  assert.equal(settings.getSettings().topologyFalloffModel, 'logistic');
+  assert.equal(settings.getSettings().linkDistance, 120);
+  assert.throws(() => settings.setSetting('topologyDistanceMax', 4), /Maximum topology distance/);
+  assert.throws(() => settings.setSetting('topologyForceMax', 1), /Maximum force/);
+  settings.resetToDefaults();
+  assert.equal(settings.getSettings().topologyDistanceMin, defaults.topologyDistanceMin);
+  assert.equal(settings.getSettings().topologyFalloffModel, defaults.topologyFalloffModel);
+  assert.equal(settings.getSettings().collisionStrength, 1);
+});
+
+test('edge thickness range is substantially wider while retaining its default', () => {
+  const schema = VisualizationSettings.getSchema();
+  assert.equal(schema.edgeThickness.default, 1.5);
+  assert.ok(schema.edgeThickness.max >= 32);
+});
+
+test('descendant representative settings have bounded defaults and YAML round-trip', () => {
+  const settings = new VisualizationSettings();
+  assert.equal(settings.getSettings().descendantRepresentativeCount, 3);
+  assert.equal(
+    settings.getSettings().descendantRepresentativeImageSizePercent,
+    80
+  );
+  assert.equal(
+    settings.getSettings().descendantRepresentativeCircleRadius,
+    24
+  );
+  assert.equal(
+    settings.setSetting('descendantRepresentativeCount', 20),
+    true
+  );
+  assert.equal(settings.getSettings().descendantRepresentativeCount, 12);
+  settings.updateSettings({
+    descendantRepresentativeCount: 0,
+    descendantRepresentativeImageSizePercent: 145,
+    descendantRepresentativeCircleRadius: 0,
+  });
+  const imported = new VisualizationSettings();
+  imported.loadFromYAML(settings.toYAML());
+  assert.equal(imported.getSettings().descendantRepresentativeCount, 0);
+  assert.equal(
+    imported.getSettings().descendantRepresentativeImageSizePercent,
+    145
+  );
+  assert.equal(imported.getSettings().descendantRepresentativeCircleRadius, 0);
+});
+
+test('descendant representative circle radius defaults when absent from older YAML', () => {
+  const settings = new VisualizationSettings();
+  const yamlWithoutRadius = settings.toYAML()
+    .split('\n')
+    .filter(line => !line.startsWith('descendantRepresentativeCircleRadius:'))
+    .join('\n');
+  const imported = new VisualizationSettings();
+  imported.loadFromYAML(yamlWithoutRadius);
+  assert.equal(imported.getSettings().descendantRepresentativeCircleRadius, 24);
+});
+
+test('taxonomy hover sizes default to the existing hover size and round-trip independently', () => {
+  const defaults = VisualizationSettings.getDefaults();
+  assert.equal(defaults.taxonomySpeciesHoverHighlightSize, 15);
+  assert.equal(defaults.taxonomyAncestorHoverHighlightSize, 15);
+
+  const settings = new VisualizationSettings();
+  settings.updateSettings({
+    taxonomySpeciesHoverHighlightSize: 27,
+    taxonomyAncestorHoverHighlightSize: 49,
+  });
+  const imported = new VisualizationSettings();
+  imported.loadFromYAML(settings.toYAML());
+  assert.equal(imported.getSettings().taxonomySpeciesHoverHighlightSize, 27);
+  assert.equal(imported.getSettings().taxonomyAncestorHoverHighlightSize, 49);
+});
+
+test('legacy YAML reuses its hover size for both taxonomy hover sizes', () => {
+  const settings = new VisualizationSettings();
+  settings.loadFromYAML(`
+# Version: 2.3
+hoverHighlightSize: 38
+`);
+  assert.equal(settings.getSettings().hoverHighlightSize, 38);
+  assert.equal(settings.getSettings().taxonomySpeciesHoverHighlightSize, 38);
+  assert.equal(settings.getSettings().taxonomyAncestorHoverHighlightSize, 38);
 });
 
 test('VisualizationSettings: topology can set intermediate values', () => {
@@ -395,10 +609,32 @@ test('YAML round-trip restores every sidebar setting and the selected dataset', 
     const sliderValues = {};
     for (const [id, config] of Object.entries(controlMap)) {
       const element = sidebar.elements.get(id);
-      if (element.tagName === 'SELECT') {
-        element.value = element.options.find(o => o !== applicationDefaults.dataset);
+      if (config.setting === 'temporalMissingPolicy') {
+        element.value = 'preserveTopology';
+      } else if (config.setting === 'temporalDistanceMode') {
+        element.checked = true;
+      } else if (config.setting === 'temporalXMode') {
+        element.checked = false;
+      } else if (element.tagName === 'SELECT') {
+        element.value = element.options.find(o => o !== applicationDefaults[config.setting]);
       } else if (config.isToggle) {
         element.checked = !element.checked;
+      } else if (config.setting === 'topologyDistanceMin') {
+        element.value = '0.5';
+      } else if (config.setting === 'topologyDistanceMax') {
+        element.value = '500';
+      } else if (config.setting === 'topologyForceMin') {
+        element.value = '1';
+      } else if (config.setting === 'topologyForceMax') {
+        element.value = '200';
+      } else if (config.setting === 'spawnDisplacementMin') {
+        element.value = '5';
+      } else if (config.setting === 'spawnDisplacementMax') {
+        element.value = '20';
+      } else if (config.setting === 'temporalDistanceMin') {
+        element.value = '4';
+      } else if (config.setting === 'temporalDistanceMax') {
+        element.value = '120';
       } else {
         element.value = nonDefaultSliderValue(element, element.value);
       }
@@ -408,6 +644,8 @@ test('YAML round-trip restores every sidebar setting and the selected dataset', 
 
     const customized = settings.getSettings();
     for (const config of Object.values(controlMap)) {
+      if (config.setting === 'temporalMissingPolicy') continue;
+      if (config.setting === 'temporalXMode') continue;
       assert.notDeepEqual(customized[config.setting], applicationDefaults[config.setting],
         `${config.setting} should have been changed from its default`);
     }
@@ -437,6 +675,86 @@ test('YAML round-trip restores every sidebar setting and the selected dataset', 
   }
 });
 
+test('SettingsUI startup YAML load can preserve the requested active dataset', async () => {
+  const { default: SettingsUI } = await import('../ui/SettingsUI.js');
+  const sidebar = createFakeSidebar();
+  const settings = new VisualizationSettings();
+  const originalFetch = globalThis.fetch;
+  globalThis.document = sidebar.document;
+  globalThis.fetch = async () => ({
+    ok: true,
+    text: async () => DEFAULT_CONFIG_YAML,
+  });
+
+  const applied = [];
+  const viz = new Proxy({}, {
+    get: (_target, property) => {
+      if (property === 'setShowGrid') {
+        return value => applied.push(['showGrid', value]);
+      }
+      if (property === 'setGridSpacing') {
+        return value => applied.push(['gridSpacing', value]);
+      }
+      if (property === 'setChargeStrength') {
+        return value => applied.push(['charge', value]);
+      }
+      return () => {};
+    },
+  });
+  try {
+    const ui = new SettingsUI(settings, viz);
+    await ui.initialize({ preserveDataset: 'col-base-taxonomy' });
+    assert.equal(settings.getSettings().dataset, 'col-base-taxonomy');
+    assert.equal(settings.getSettings().showGrid, true);
+    assert.equal(settings.getSettings().gridSpacing, 20);
+    assert.equal(settings.getSettings().charge, 450);
+    assert.ok(applied.some(([key, value]) => key === 'showGrid' && value === true));
+    assert.ok(applied.some(([key, value]) => key === 'gridSpacing' && value === 20));
+    assert.ok(applied.some(([key, value]) => key === 'charge' && value === -450));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('a new renderer receives the global YAML settings exactly once per activation', async () => {
+  const { default: SettingsUI } = await import('../ui/SettingsUI.js');
+  const sidebar = createFakeSidebar();
+  const settings = new VisualizationSettings();
+  const originalFetch = globalThis.fetch;
+  globalThis.document = sidebar.document;
+  globalThis.fetch = async () => ({
+    ok: true,
+    text: async () => DEFAULT_CONFIG_YAML,
+  });
+  const calls = [];
+  const visualization = new Proxy({}, {
+    get: (_target, property) => {
+      if (property === 'setChargeStrength') {
+        return value => calls.push(['charge', value]);
+      }
+      if (property === 'setShowGrid') {
+        return value => calls.push(['grid', value]);
+      }
+      return () => {};
+    },
+  });
+  try {
+    const ui = new SettingsUI(settings, null);
+    await ui.initialize({ preserveDataset: 'col-base-taxonomy' });
+    ui.setVisualization(visualization);
+    assert.equal(
+      calls.filter(([key, value]) => key === 'charge' && value === -450).length,
+      1
+    );
+    assert.equal(
+      calls.filter(([key, value]) => key === 'grid' && value === true).length,
+      1
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('YAML: maxSampledSpecies and dataset export and import', async () => {
   const { ui, settings, sidebar } = await createInitializedSettingsUI();
   try {
@@ -459,6 +777,120 @@ test('YAML: maxSampledSpecies and dataset export and import', async () => {
   }
 });
 
+test('Temporal-distance UI: rigid controls render, initialize, wire, and export their settings', async () => {
+  const temporalIds = [
+    'temporal-distance-mode-toggle',
+    'temporal-x-mode-toggle',
+    'temporal-distance-interpretation',
+    'temporal-pixels-per-unit',
+    'temporal-missing-policy',
+  ];
+
+  assert.match(INDEX_HTML, /Temporal-distance layout/);
+  assert.match(INDEX_HTML, /Time-locked X positioning/);
+  assert.match(INDEX_HTML, /exact temporal positions while Y remains force-directed/);
+  assert.match(INDEX_HTML, /Temporal interpretation/);
+  assert.match(INDEX_HTML, /Pixels per temporal unit/);
+  assert.match(INDEX_HTML, /Missing temporal data policy/);
+  assert.match(INDEX_HTML, /exact geometric edge-length constraints/i);
+  assert.match(INDEX_HTML, /no ordinary spring-distance fallback/i);
+  assert.match(INDEX_HTML, /coordinate constraint, not a spring force/);
+  assert.doesNotMatch(INDEX_HTML, /id="temporal-distance-min"/);
+  assert.doesNotMatch(INDEX_HTML, /id="temporal-distance-max"/);
+  assert.doesNotMatch(INDEX_HTML, /id="temporal-zero-policy"/);
+
+  for (const id of temporalIds) {
+    assert.match(INDEX_HTML, new RegExp(`id="${id}"`), `#${id} should render in index.html`);
+  }
+
+  const { default: SettingsUI } = await import('../ui/SettingsUI.js');
+  const controlMap = SettingsUI.getControlMap();
+  assert.equal(controlMap['temporal-missing-policy'].setting, 'temporalMissingPolicy');
+
+  const sidebar = createFakeSidebar();
+  const settings = new VisualizationSettings();
+  let temporalCall = null;
+  const viz = new Proxy({}, {
+    get: (_, name) => {
+      if (name === 'setTemporalDistanceMode') {
+        return (...args) => { temporalCall = args; };
+      }
+      if (name === 'getTopologyForceDiagnostics') {
+        return () => ({
+          config: {
+            model: 'inverse',
+            distanceMin: 1,
+            distanceMax: 256,
+            forceMin: 0,
+            forceMax: 1000,
+            baseMagnitude: 1,
+            multiplier: 1,
+          },
+          errors: [],
+          samples: [{ distance: 1, force: 1 }],
+        });
+      }
+      return () => {};
+    },
+  });
+  const originalFetch = globalThis.fetch;
+  globalThis.document = sidebar.document;
+  globalThis.fetch = async () => ({ ok: true, text: async () => DEFAULT_CONFIG_YAML });
+  try {
+    const ui = new SettingsUI(settings, viz);
+    await ui.initialize();
+
+    assert.equal(
+      sidebar.elements.get('temporal-missing-policy').value,
+      settings.getSettings().temporalMissingPolicy,
+      'missing-policy control initializes from VisualizationSettings',
+    );
+    assert.equal(sidebar.elements.get('temporal-missing-policy').options[0], 'preserveTopology');
+
+    const missingElement = sidebar.elements.get('temporal-missing-policy');
+    missingElement.value = 'preserveTopology';
+    sidebar.userInput(missingElement);
+    assert.equal(settings.getSettings().temporalMissingPolicy, 'preserveTopology');
+    assert.ok(temporalCall, 'missing-policy input propagates through setTemporalDistanceMode');
+    assert.equal(temporalCall[1].missingPolicy, 'preserveTopology');
+
+    settings.updateSettings({ temporalMissingPolicy: 'preserveTopology' });
+    const yaml = settings.toYAML();
+    assert.match(yaml, /^temporalMissingPolicy: preserveTopology\b/m);
+    assert.equal(ui.importYAML(yaml).success, true);
+    assert.equal(settings.getSettings().temporalMissingPolicy, 'preserveTopology');
+  } finally {
+    globalThis.fetch = originalFetch;
+    delete globalThis.document;
+  }
+});
+
+test('temporal layout modes are mutually exclusive in settings and YAML import', () => {
+  const settings = new VisualizationSettings();
+  assert.equal(settings.setSetting('temporalDistanceMode', true), true);
+  assert.equal(settings.getSettings().temporalXMode, false);
+  assert.equal(settings.setSetting('temporalXMode', true), true);
+  assert.equal(settings.getSettings().temporalDistanceMode, false);
+  assert.equal(settings.setSetting('temporalDistanceMode', true), true);
+  assert.equal(settings.getSettings().temporalXMode, false);
+
+  assert.throws(
+    () => settings.updateSettings({
+      temporalDistanceMode: true,
+      temporalXMode: true,
+    }),
+    /mutually exclusive/,
+  );
+
+  assert.equal(
+    settings.prepareImport('# Version: 2.2\ntemporalDistanceMode: true\ntemporalXMode: true\n').errors
+      .some(error => /mutually exclusive/.test(error)),
+    true,
+  );
+  assert.equal(settings.getSettings().temporalDistanceMode, true);
+  assert.equal(settings.getSettings().temporalXMode, false);
+});
+
 test('YAML import: older files without newer fields use application defaults', async () => {
   const { ui, settings } = await createInitializedSettingsUI();
   try {
@@ -472,7 +904,22 @@ test('YAML import: older files without newer fields use application defaults', a
     assert.equal(imported.charge, 500);
     assert.equal(imported.edgeThickness, 3);
     assert.equal(imported.leafCharge, 500, 'legacy leafCharge falls back to charge');
-    for (const key of ['maxSampledSpecies', 'dataset', 'velocityDecay', 'alphaDecay', 'showGrid', 'gridSpacing']) {
+    for (const key of [
+      'maxSampledSpecies',
+      'dataset',
+      'velocityDecay',
+      'alphaDecay',
+      'showGrid',
+      'gridSpacing',
+      'temporalDistanceMode',
+      'temporalXMode',
+      'temporalDistanceInterpretation',
+      'temporalPixelsPerUnit',
+      'temporalDistanceMin',
+      'temporalDistanceMax',
+      'temporalZeroPolicy',
+      'temporalMissingPolicy',
+    ]) {
       assert.equal(imported[key], applicationDefaults[key], `${key} missing from file uses the default`);
     }
   } finally {
@@ -511,4 +958,105 @@ test('YAML import: invalid values are rejected without changing settings; values
   } finally {
     delete globalThis.document;
   }
+});
+
+test('Settings UI import applies serialized force controls without updating visibility', async () => {
+    const { default: SettingsUI } = await import('../ui/SettingsUI.js');
+    const { elements, document } = createFakeSidebar();
+    const settings = new VisualizationSettings();
+    const calls = {};
+    const viz = new Proxy({}, {
+      get: (_, name) => {
+        if (name === 'getTopologyForceDiagnostics') {
+          return () => ({
+            config: {
+              model: 'inverse', distanceMin: 1, distanceMax: 256,
+              forceMin: 0, forceMax: 1000, baseMagnitude: 1, multiplier: 1,
+            },
+            errors: [],
+            samples: [{ distance: 1, force: 1 }],
+          });
+
+          test('temporal distance settings default off and round-trip independently', () => {
+            const settings = new VisualizationSettings();
+            const defaults = settings.getSettings();
+            assert.equal(defaults.temporalDistanceMode, false);
+            assert.equal(defaults.temporalXMode, false);
+            assert.equal(defaults.temporalDistanceInterpretation, 'adjusted');
+            assert.equal(defaults.temporalPixelsPerUnit, 1);
+            assert.equal(defaults.temporalDistanceMin, 1);
+            assert.equal(defaults.temporalDistanceMax, 500);
+            assert.equal(defaults.temporalZeroPolicy, 'useMinimumNumericalConstraint');
+            assert.equal(defaults.temporalMissingPolicy, 'preserveTopology');
+
+            settings.updateSettings({
+              temporalDistanceMode: true,
+              temporalXMode: false,
+              temporalDistanceInterpretation: 'conditional_position',
+              temporalPixelsPerUnit: 2.5,
+              temporalDistanceMin: 4,
+              temporalDistanceMax: 120,
+              temporalZeroPolicy: 'preserveZero',
+            });
+            const yaml = settings.toYAML();
+            assert.match(yaml, /^temporalDistanceMode: true\b/m);
+            assert.match(yaml, /^temporalXMode: false\b/m);
+            assert.match(yaml, /^temporalDistanceInterpretation: conditional_position\b/m);
+            assert.match(yaml, /^temporalPixelsPerUnit: 2.5\b/m);
+            assert.match(yaml, /^temporalZeroPolicy: preserveZero\b/m);
+            assert.match(yaml, /^temporalMissingPolicy: preserveTopology\b/m);
+
+            const restored = new VisualizationSettings();
+            restored.loadFromYAML(yaml);
+            assert.equal(restored.getSettings().temporalDistanceMode, true);
+            assert.equal(restored.getSettings().temporalXMode, false);
+            assert.equal(restored.getSettings().temporalDistanceInterpretation, 'conditional_position');
+            assert.equal(restored.getSettings().temporalPixelsPerUnit, 2.5);
+            assert.equal(restored.getSettings().temporalDistanceMin, 4);
+            assert.equal(restored.getSettings().temporalDistanceMax, 120);
+            assert.equal(restored.getSettings().temporalZeroPolicy, 'preserveZero');
+            assert.equal(restored.getSettings().temporalMissingPolicy, 'preserveTopology');
+            assert.throws(() => restored.setSetting('temporalDistanceMax', 2), /greater than or equal/);
+          });
+        }
+        return (...args) => { calls[name] = args; };
+      }
+    });
+    const ui = new SettingsUI(settings, viz);
+    const originalDocument = globalThis.document;
+    globalThis.document = document;
+    try {
+      const result = ui.importYAML(`# Version: 2.0
+charge: 610
+leafCharge: 720
+linkDistance: 77
+topologyFalloffModel: power
+topologyDistanceMin: 3
+topologyDistanceMax: 90
+topologyForceMin: 0.5
+topologyForceMax: 40
+topologyPowerExponent: 3.5
+chargeDistanceMin: 2
+chargeDistanceMax: 900
+chargeTheta: 0.65
+collisionRadiusInternal: 11
+collisionRadiusLeaf: 17
+collisionStrength: 0.6
+reducedTreeView: true`);
+      assert.deepEqual(result, { success: true, errors: [] });
+      ui._updateUIFromSettings(settings.getSettings());
+      ui._applySettingsToVisualization(settings.getSettings());
+
+      assert.equal(elements.get('link-distance').value, 77);
+      assert.equal(elements.get('topology-falloff-model').value, 'power');
+      assert.equal(elements.get('reduced-tree-view-toggle').checked, true);
+      assert.deepEqual(calls.setManyBodyParameters, [{ distanceMin: 2, distanceMax: 900, theta: 0.65 }]);
+      assert.deepEqual(calls.setCollisionParameters, [{ radiusInternal: 11, radiusLeaf: 17, strength: 0.6 }]);
+      assert.equal(calls.setLinkDistance[0], 77);
+      assert.equal(calls.setTopologyForceConfig[0].model, 'power');
+      assert.equal(calls.setTopologyForceConfig[0].powerExponent, 3.5);
+      assert.equal(calls.updateVisibility, undefined);
+    } finally {
+      globalThis.document = originalDocument;
+    }
 });

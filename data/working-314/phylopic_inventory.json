@@ -1,0 +1,428 @@
+{
+  "species": [
+    {
+      "images": [
+        {
+          "image_uuid": "3ca524e8-74c5-45ad-a267-9f599ab7d751",
+          "local_file": "data/tetrapods/phylopic_images/mammal_001/3ca524e8-74c5-45ad-a267-9f599ab7d751.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "329c20fd-6f16-4d66-80e0-8f2c8db5cd91",
+          "local_file": "data/tetrapods/phylopic_images/mammal_002/329c20fd-6f16-4d66-80e0-8f2c8db5cd91.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "0e1fe113-feb7-46db-8a10-12f22f80332c",
+          "local_file": "data/tetrapods/phylopic_images/mammal_003/0e1fe113-feb7-46db-8a10-12f22f80332c.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "624e3d80-cba2-4465-8f3a-c9ae4025198b",
+          "local_file": "data/tetrapods/phylopic_images/mammal_004/624e3d80-cba2-4465-8f3a-c9ae4025198b.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "ee5c20bd-f70e-44be-a5f4-675592eb2694",
+          "local_file": "data/tetrapods/phylopic_images/mammal_005/ee5c20bd-f70e-44be-a5f4-675592eb2694.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "6260355c-1f7b-491c-baa5-4268710276d6",
+          "local_file": "data/tetrapods/phylopic_images/mammal_018/6260355c-1f7b-491c-baa5-4268710276d6.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "51c89c19-6ef1-4d8e-8de6-2a4b6e8f66c8",
+          "local_file": "data/tetrapods/phylopic_images/mammal_009/51c89c19-6ef1-4d8e-8de6-2a4b6e8f66c8.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "11ccace5-9ad4-409b-97fe-9320058280c7",
+          "local_file": "data/tetrapods/phylopic_images/mammal_020/11ccace5-9ad4-409b-97fe-9320058280c7.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "5cf39625-0de7-4ffe-a28f-9c88670af448",
+          "local_file": "data/tetrapods/phylopic_images/mammal_012/5cf39625-0de7-4ffe-a28f-9c88670af448.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "76a5e7ce-53fa-46ae-af9e-fabd8b863dcf",
+          "local_file": "data/tetrapods/phylopic_images/mammal_015/76a5e7ce-53fa-46ae-af9e-fabd8b863dcf.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "23ddcc50-103c-432b-a5cc-f41f688bba8a",
+          "local_file": "data/tetrapods/phylopic_images/mammal_013/23ddcc50-103c-432b-a5cc-f41f688bba8a.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "8cab53e9-010d-4ee5-8c80-976fbdc7f46c",
+          "local_file": "data/tetrapods/phylopic_images/mammal_016/8cab53e9-010d-4ee5-8c80-976fbdc7f46c.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "7133ab33-cc79-4d7c-9656-48717359abb4",
+          "local_file": "data/tetrapods/phylopic_images/mammal_007/7133ab33-cc79-4d7c-9656-48717359abb4.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "2f701a27-2f0b-4a97-9caa-206251edfe90",
+          "local_file": "data/tetrapods/phylopic_images/mammal_008/2f701a27-2f0b-4a97-9caa-206251edfe90.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "df5979fc-7cdd-41c7-ac47-7107ba3f7e1a",
+          "local_file": "data/tetrapods/phylopic_images/bird_001/df5979fc-7cdd-41c7-ac47-7107ba3f7e1a.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "bae88982-352f-43d0-b2ed-8d7661fa1d6f",
+          "local_file": "data/tetrapods/phylopic_images/bird_002/bae88982-352f-43d0-b2ed-8d7661fa1d6f.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "ad7d0f80-889e-4dba-a89d-c864f2f48184",
+          "local_file": "data/tetrapods/phylopic_images/bird_003/ad7d0f80-889e-4dba-a89d-c864f2f48184.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "f562234a-9b05-439c-aad5-0ea83ed4c553",
+          "local_file": "data/tetrapods/phylopic_images/bird_004/f562234a-9b05-439c-aad5-0ea83ed4c553.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "3505388e-32ed-464d-816a-0bfca1b68934",
+          "local_file": "data/tetrapods/phylopic_images/bird_006/3505388e-32ed-464d-816a-0bfca1b68934.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "310b4994-af54-4d7b-93ac-27bbf80f7706",
+          "local_file": "data/tetrapods/phylopic_images/bird_015/310b4994-af54-4d7b-93ac-27bbf80f7706.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "6846ae3b-0fdb-4cee-8d83-1f3c47e68fbc",
+          "local_file": "data/tetrapods/phylopic_images/bird_011/6846ae3b-0fdb-4cee-8d83-1f3c47e68fbc.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "80064052-3255-4b19-9125-5a0c79dec5bf",
+          "local_file": "data/tetrapods/phylopic_images/bird_012/80064052-3255-4b19-9125-5a0c79dec5bf.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "20f92e20-e65b-4efd-b40f-b3aa8fde6011",
+          "local_file": "data/tetrapods/phylopic_images/bird_013/20f92e20-e65b-4efd-b40f-b3aa8fde6011.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "d791cad7-c2bc-41ed-9ec2-d49e0e3152bb",
+          "local_file": "data/tetrapods/phylopic_images/bird_016/d791cad7-c2bc-41ed-9ec2-d49e0e3152bb.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "a7c18cef-c5d8-4cf9-95b3-83c166ac8259",
+          "local_file": "data/tetrapods/phylopic_images/bird_018/a7c18cef-c5d8-4cf9-95b3-83c166ac8259.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "b4e2e9ef-2b55-4c5e-99b5-5b0db859f59b",
+          "local_file": "data/tetrapods/phylopic_images/bird_017/b4e2e9ef-2b55-4c5e-99b5-5b0db859f59b.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "6cebfd77-1ad5-449f-8440-c6f9f18f41d8",
+          "local_file": "data/tetrapods/phylopic_images/reptile_004/6cebfd77-1ad5-449f-8440-c6f9f18f41d8.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "574846f0-48ac-4e37-ae0b-dbe00d37f21e",
+          "local_file": "data/tetrapods/phylopic_images/reptile_005/574846f0-48ac-4e37-ae0b-dbe00d37f21e.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "d57e095a-eae7-4fca-90da-1355cad04dfa",
+          "local_file": "data/tetrapods/phylopic_images/reptile_006/d57e095a-eae7-4fca-90da-1355cad04dfa.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "b43ea475-18b3-44d5-8ab9-7a08266e6d62",
+          "local_file": "data/tetrapods/phylopic_images/reptile_003/b43ea475-18b3-44d5-8ab9-7a08266e6d62.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "0f07b2f6-92f5-40df-9cb0-6f30cb18dc60",
+          "local_file": "data/tetrapods/phylopic_images/reptile_002/0f07b2f6-92f5-40df-9cb0-6f30cb18dc60.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "9f520fca-0497-40f6-9bc3-6fc03cd47e57",
+          "local_file": "data/tetrapods/phylopic_images/reptile_001/9f520fca-0497-40f6-9bc3-6fc03cd47e57.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "99e98767-3788-41a8-80ac-2394a7e51315",
+          "local_file": "data/tetrapods/phylopic_images/reptile_010/99e98767-3788-41a8-80ac-2394a7e51315.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "ce6a78bc-3ef1-4d60-ab40-113eb84c7802",
+          "local_file": "data/tetrapods/phylopic_images/reptile_009/ce6a78bc-3ef1-4d60-ab40-113eb84c7802.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "9cae2028-126b-416f-9094-250782c5bc22",
+          "local_file": "data/tetrapods/phylopic_images/reptile_011/9cae2028-126b-416f-9094-250782c5bc22.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "53749ec9-3339-4ffc-b4a8-aa39917648f4",
+          "local_file": "data/tetrapods/phylopic_images/reptile_007/53749ec9-3339-4ffc-b4a8-aa39917648f4.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "6e8933c0-d49b-49e8-a8fd-5dbb40ab77f3",
+          "local_file": "data/tetrapods/phylopic_images/reptile_018/6e8933c0-d49b-49e8-a8fd-5dbb40ab77f3.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "a5dc4116-7685-43b8-b34b-18c26ef2e3a5",
+          "local_file": "data/tetrapods/phylopic_images/reptile_008/a5dc4116-7685-43b8-b34b-18c26ef2e3a5.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "66fc277e-6b42-4926-891e-e767c6fed6ce",
+          "local_file": "data/tetrapods/phylopic_images/reptile_019/66fc277e-6b42-4926-891e-e767c6fed6ce.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "a1cd1814-e0b4-409c-af18-8cb2f841569c",
+          "local_file": "data/tetrapods/phylopic_images/reptile_016/a1cd1814-e0b4-409c-af18-8cb2f841569c.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "99c89d19-488d-496a-9fb9-cf4f76da7297",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_001/99c89d19-488d-496a-9fb9-cf4f76da7297.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "0a948f02-6e35-42d5-a835-b9360f450d39",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_004/0a948f02-6e35-42d5-a835-b9360f450d39.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "f65e780a-f29a-48a5-9838-aa5a17ca596c",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_005/f65e780a-f29a-48a5-9838-aa5a17ca596c.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "b29b9cba-66c2-4f67-839d-d090292e75e8",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_006/b29b9cba-66c2-4f67-839d-d090292e75e8.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "e73c5c1c-7727-4687-bf0b-3957343edfc3",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_007/e73c5c1c-7727-4687-bf0b-3957343edfc3.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "52b9f061-c049-4a4a-8273-a3d22df67de0",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_014/52b9f061-c049-4a4a-8273-a3d22df67de0.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "35ff35a9-fa6c-496f-a279-22908ac7e7ec",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_013/35ff35a9-fa6c-496f-a279-22908ac7e7ec.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "bd80bc51-460c-4dd9-8341-e5b460372efb",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_011/bd80bc51-460c-4dd9-8341-e5b460372efb.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "34e1829e-1666-4849-93c0-821df1fd3f05",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_012/34e1829e-1666-4849-93c0-821df1fd3f05.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "45cd000c-8dab-4d27-94f0-5e731c93a567",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_017/45cd000c-8dab-4d27-94f0-5e731c93a567.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "ece07f70-61bc-47e2-afb3-3aa6965f414f",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_009/ece07f70-61bc-47e2-afb3-3aa6965f414f.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "a86a5a93-99e3-431f-8890-d59c0a1f2baf",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_016/a86a5a93-99e3-431f-8890-d59c0a1f2baf.svg"
+        }
+      ]
+    },
+    {
+      "images": [
+        {
+          "image_uuid": "fe8e712f-7ac4-4af8-a604-20e626c1bbc3",
+          "local_file": "data/tetrapods/phylopic_images/amphibian_020/fe8e712f-7ac4-4af8-a604-20e626c1bbc3.svg"
+        }
+      ]
+    }
+  ]
+}

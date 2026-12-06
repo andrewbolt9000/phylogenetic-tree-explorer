@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Normalized CoL Base Source Record",
+  "description": "One immutable source occurrence and its provenance, shared by derived registry records.",
+  "type": "object",
+  "required": [
+    "id",
+    "sourceSnapshotId",
+    "sourceFile",
+    "sourceTable",
+    "providerRecordId",
+    "recordOrdinal",
+    "coordinate",
+    "sourceRecordSha256",
+    "provenance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^pe:source-occurrence:"
+    },
+    "sourceSnapshotId": {
+      "type": "string",
+      "pattern": "^pe:snapshot:"
+    },
+    "sourceFile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceTable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "providerRecordId": {
+      "type": ["string", "null"]
+    },
+    "recordOrdinal": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "coordinate": {
+      "type": "object",
+      "required": ["kind", "byteOffset", "byteLength"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "byte_range"
+        },
+        "byteOffset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceRecordSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["provider", "providerRelease", "method"],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "providerRelease": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

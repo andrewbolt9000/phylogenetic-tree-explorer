@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Working 314 Terminal Classifications",
+  "description": "Consolidated per-source ordered classification paths for every Working 314 terminal taxon, derived from the pinned provider records in data/working-314/classifications/. Each provider's assertions remain independent: there is no consensus classification and no cross-provider substitution. States: complete (all expected ranks for the source present), partial (path present, some expected ranks absent), unresolved_name_match (source queried, no accepted-name match in the pinned release; original match evidence preserved), source_assertion_unavailable (source does not cover the taxon's major group), missing_classification (no source assertion captured). This file is preparation/display data, not reviewed taxonomy-phylogeny mappings.",
+  "type": "object",
+  "required": [
+    "status", "dataset", "hypothesis_id", "generated_at",
+    "default_selected_source", "source_releases", "state_vocabulary", "terminals"
+  ],
+  "properties": {
+    "status": { "type": "string", "enum": ["derived_terminal_classification_paths_not_reviewed_mappings"] },
+    "note": { "type": "string" },
+    "dataset": { "type": "string" },
+    "hypothesis_id": { "type": "string" },
+    "generated_at": { "type": "string", "description": "ISO 8601 UTC generation timestamp (provenance only; not compared by validation)." },
+    "default_selected_source": {
+      "type": "object",
+      "required": ["key", "release"],
+      "properties": {
+        "key": { "type": "string" },
+        "release": { "type": "string" }
+      }
+    },
+    "source_releases": {
+      "type": "object",
+      "description": "Exact pinned release identity per source key, copied verbatim from data/working-314/metadata.json.",
+      "additionalProperties": { "type": "string" }
+    },
+    "state_vocabulary": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "terminals": {
+      "type": "object",
+      "description": "One record per terminal taxon, keyed by working taxon ID.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["taxon_id", "candidate_id", "scientific_name", "major_group", "sources"],
+        "properties": {
+          "taxon_id": { "type": "string" },
+          "candidate_id": { "type": "string" },
+          "scientific_name": { "type": "string" },
+          "common_name": { "type": ["string", "null"] },
+          "major_group": { "type": "string", "enum": ["Mammal", "Bird", "Reptile", "Amphibian"] },
+          "sources": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["provider", "release", "state", "path", "expected_ranks", "missing_ranks"],
+              "properties": {
+                "provider": { "type": "string" },
+                "release": { "type": "string" },
+                "state": {
+                  "type": "string",
+                  "enum": ["complete", "partial", "unresolved_name_match", "source_assertion_unavailable", "missing_classification"]
+                },
+                "path": {
+                  "type": "array",
+                  "description": "Ordered broadest-to-most-specific; ranks are never invented.",
+                  "items": {
+                    "type": "object",
+                    "required": ["rank", "name"],
+                    "properties": {
+                      "rank": { "type": "string" },
+                      "name": { "type": "string" }
+                    }
+                  }
+                },
+                "expected_ranks": { "type": "array", "items": { "type": "string" } },
+                "missing_ranks": { "type": "array", "items": { "type": "string" } },
+                "rank": { "type": ["string", "null"] },
+                "accepted_scientific_name": { "type": ["string", "null"] },
+                "original_source_spelling": { "type": ["string", "null"] },
+                "match_status": { "type": ["string", "null"] },
+                "source_record_ids": { "type": "object" },
+                "provenance": { "type": "object" },
+                "unresolved_evidence": { "type": ["object", "null"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

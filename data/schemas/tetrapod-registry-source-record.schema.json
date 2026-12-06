@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Tetrapod Registry Source Record",
+  "type": "object",
+  "required": [
+    "id",
+    "sourceSnapshotId",
+    "provider",
+    "providerRelease",
+    "sourceFile",
+    "sourceTable",
+    "providerRecordId",
+    "recordOrdinal",
+    "coordinate",
+    "sourceRecordSha256",
+    "provenanceMethod"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^pe:source-occurrence:" },
+    "sourceSnapshotId": { "type": "string", "pattern": "^pe:snapshot:" },
+    "provider": { "type": "string", "minLength": 1 },
+    "providerRelease": { "type": "string", "minLength": 1 },
+    "sourceFile": { "type": "string", "minLength": 1 },
+    "sourceTable": { "type": "string", "minLength": 1 },
+    "providerRecordId": { "type": ["string", "null"] },
+    "recordOrdinal": { "type": "integer", "minimum": 1 },
+    "coordinate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "byteOffset", "byteLength"],
+          "properties": {
+            "kind": { "const": "byte_range" },
+            "byteOffset": { "type": "integer", "minimum": 0 },
+            "byteLength": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "worksheet", "worksheetPart", "rowNumber"],
+          "properties": {
+            "kind": { "const": "xlsx_row" },
+            "worksheet": { "type": "string", "minLength": 1 },
+            "worksheetPart": { "type": "string", "minLength": 1 },
+            "rowNumber": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "sourceRecordSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "provenanceMethod": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

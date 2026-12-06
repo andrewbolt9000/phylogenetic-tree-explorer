@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0",
+  "snapshotId": "pe:snapshot:9acd8635-c790-408c-baa1-1f978f0ecde1",
+  "provider": "Catalogue of Life",
+  "release": "COL26.10 Base, dataset 316595",
+  "coverageStatus": "complete",
+  "publicationDate": "2026-10-14",
+  "retrievalDate": null,
+  "coverage": {
+    "scope": "Complete retained ColDP archive directory, including primary tables, references, metadata, and XR source YAML records where applicable.",
+    "recordCounts": {
+      "nameUsages": 5444695,
+      "nameRelations": 1269276,
+      "references": 1631160,
+      "vernacularNames": 189964
+    },
+    "completenessBasis": "All files under the retained ColDP directory are checksummed; Base matches the existing source snapshot, while XR is reconstructed directly from its retained directory and metadata.",
+    "limitations": [
+      "Retained CoL Base diagnostics contain broken foreign-key and malformed-row findings; the release is retained, not assumed globally error-free.",
+      "XR record counts and a separate prepared provenance manifest still require generation during ingestion."
+    ]
+  },
+  "files": [
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/Distribution.tsv",
+      "sha256": "e3576bb2220888122db6663a45647c2b22c110cfe1133e86187facd2b764cad9",
+      "sizeBytes": 129176020,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "Distribution.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/Media.tsv",
+      "sha256": "7cc7b9d02032a02e577d9abc144827945bc4a0f48f8ae382f9246f49165236b4",
+      "sizeBytes": 148,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "Media.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/NameRelation.tsv",
+      "sha256": "b134344809de04c7c81b2a08ead677dbaa1da5b83974192bc4bf39f892aa5d5b",
+      "sizeBytes": 48178041,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "NameRelation.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/NameUsage.tsv",
+      "sha256": "4e75d91bd324153fc7eb02888fb0cf0b5bdd2bf70a82f0db8589d05954dd5caa",
+      "sizeBytes": 2265116964,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "NameUsage.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/Reference.tsv",
+      "sha256": "d24a1f29c0b672131fc84a594eef19fd49598ab28edd0a221d32532399d39a61",
+      "sizeBytes": 387197830,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "Reference.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/SpeciesEstimate.tsv",
+      "sha256": "db9526e953b52cf58a2182be9d49f732ca356c8655db782f47b4220217ca12cc",
+      "sizeBytes": 41731,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "SpeciesEstimate.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/SpeciesInteraction.tsv",
+      "sha256": "705f3199c20d7b17008758c97485256f264881020d0867cab560ae373a428b14",
+      "sizeBytes": 151,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "SpeciesInteraction.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/TaxonConceptRelation.tsv",
+      "sha256": "8b5db449fb651a477196846fcc080d35788573cf358abf7c4bc971b06d278128",
+      "sizeBytes": 120,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "TaxonConceptRelation.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/TaxonProperty.tsv",
+      "sha256": "caba1c11d30ca04ead1111c3d4103030861152bba8d84f87a5475c47cf2433c5",
+      "sizeBytes": 136,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "TaxonProperty.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/TypeMaterial.tsv",
+      "sha256": "d855454dc234bf30c04be030cd8fc9c7024b4113dc2901137b5fad191c358781",
+      "sizeBytes": 78848420,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "TypeMaterial.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/VernacularName.tsv",
+      "sha256": "030d5646be8ee5ef7df834eeeb1ef6740aa6c3a2da804d2b2a9eb195d523e1a1",
+      "sizeBytes": 13233509,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "VernacularName.tsv"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/logo.png",
+      "sha256": "f89803323d1e9b1d2eaa13e9e855dcee5aae68db72a879f4eae3b81b907a7fc5",
+      "sizeBytes": 72897,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "logo.png"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/metadata.yaml",
+      "sha256": "24af031dac1c3d41abe90a0334a71fd7ac44510a0c6955b915cd3ca8321e163f",
+      "sizeBytes": 194615,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "metadata.yaml"
+    },
+    {
+      "path": "data/initial_lists/raw_source/catalogueoflife_small/reference.bib",
+      "sha256": "be88d0ea263c85fd801eabe7561e2c90beaa5fdc5892e318c0710b21f90a5215",
+      "sizeBytes": 250792742,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "reference.bib"
+    }
+  ],
+  "provenance": {
+    "sourceKey": "catalogue-of-life:base:26.10:2c703851ad70f06d525682b14a652bf0488d52d3c5259e49264cfe01088a7809",
+    "sources": [
+      {
+        "providerRelease": "COL26.10 Base, dataset 316595",
+        "method": "retained ColDP directory",
+        "sourceRecordId": "catalogueoflife_small"
+      }
+    ],
+    "transformations": [
+      "None to raw ColDP files. Existing indexes and prepared records are derived outputs, not source snapshots."
+    ]
+  },
+  "licensing": {
+    "license": "CC BY 4.0 stated in project provider metadata",
+    "attribution": "Catalogue of Life, release identified in metadata.yaml and DOI therein.",
+    "redistributionStatus": "permitted",
+    "notes": [
+      "Retain DOI, dataset key, issue date, and provider attribution from metadata.yaml."
+    ]
+  },
+  "acquisition": {
+    "required": false,
+    "target": null,
+    "method": null,
+    "checks": [],
+    "restrictions": []
+  }
+}

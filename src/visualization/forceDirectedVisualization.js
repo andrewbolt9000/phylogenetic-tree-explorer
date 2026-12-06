@@ -6,6 +6,32 @@
  * from the scientific graph data.
  */
 
+import {
+  getTaxonomyLabel,
+  getNodeTaxonomyLabel,
+  buildReducedGraphProjection,
+  projectVisibleReducedGraph,
+  getNodeTemporalLabel,
+  getAttachedLabelPosition,
+  resolveNodeTaxonomicTreatment,
+} from './displayProjection.js';
+import {
+  calculateTopologyForce,
+  topologyForceSamples,
+  validateForceConfig,
+} from '../physics/forceFalloff.js';
+import { initializeNewNodes } from '../physics/nodeSpawn.js';
+import {
+  resolveNodeLinkTemporalDistance,
+  resolveNodeTemporalPosition,
+  TEMPORAL_DISTANCE_BINDING,
+} from '../scientific/ResolvedScientificInputs.js';
+import { GeometricConstraintSolver } from '../physics/geometricConstraintSolver.js';
+import {
+  representativeCircleGeometry,
+  supportsDescendantRepresentatives,
+} from '../navigation/DescendantRepresentativeSelector.js';
+
 // Get d3 from global scope (loaded from CDN in browser)
 let d3;
 
@@ -79,12 +105,59 @@ class ForceDirectedVisualization {
     this.currentLinkStrength = this.options.linkStrength;
     this.currentRootLinkStrength = 0;  // Root-proximity modifier (UI 0-1000, internal 0-10 via /100 in _computePerLinkStrength)
     this.currentAgeLinkStrength = 0;   // Age-based modifier (UI 0-100, produces per-Ma coefficient via /1000 in _computePerLinkStrength)
+    this.linkDistance = 30;
+    this.chargeDistanceMin = 0;
+    this.chargeDistanceMax = Infinity;
+    this.chargeTheta = 0.9;
+    this.collisionRadiusInternal = 6;
+    this.collisionRadiusLeaf = 8;
+    this.collisionStrength = 1;
+    this.spawnDisplacementMin = 4;
+    this.spawnDisplacementMax = 14;
+    this.temporalDistanceMode = false;
+    this.temporalDistanceInterpretation = 'adjusted';
+    this.temporalPixelsPerUnit = 1;
+    this.temporalDistanceMin = 1;
+    this.temporalDistanceMax = 500;
+    this.temporalZeroPolicy = 'useMinimumNumericalConstraint';
+    this.temporalMissingPolicy = 'preserveTopology';
+    this.temporalXMode = false;
+    this.temporalXReferenceTime = Number.isFinite(this.options.temporalXReferenceTime)
+      ? this.options.temporalXReferenceTime
+      : 0;
+    this.temporalXAxisOrigin = Number.isFinite(this.options.temporalXOrigin)
+      ? this.options.temporalXOrigin
+      : this.options.width / 2;
+    this.temporalReconciliationData = this.options.temporalReconciliationData || null;
+    this.nodeMetricsData = this.options.nodeMetricsData || null;
+    this.sourceNodeMap = this.options.sourceNodeMap || null;
+    this.geometricConstraintSolver = new GeometricConstraintSolver();
+    this.positionRandom = typeof this.options.random === 'function'
+      ? this.options.random
+      : Math.random;
 
     // Topology repulsion equation: F_topology = B * (A + X) / D
     // Internal values are 0-10; UI values are 0-100 (divided by 10 when setting)
     this.topologyRepulsionX = 0;  // Master control strength (internal: 0, UI: 0 disables)
     this.topologyRepulsionA = 1;  // Baseline offset parameter (internal: 1, UI: 10)
     this.topologyRepulsionB = 1;  // Overall force scale multiplier (internal: 1, UI: 10)
+    this.topologyForceConfig = {
+      model: 'inverse',
+      distanceMin: 1,
+      distanceMax: 256,
+      forceMin: 0,
+      forceMax: 1000,
+      baseMagnitude: 1,
+      multiplier: 1,
+      linearEnd: 0,
+      exponentialDecay: 2,
+      powerExponent: 2,
+      powerScale: 1,
+      inverseSquareScale: 1,
+      inverseSquareOffset: 0,
+      logisticMidpoint: 0.5,
+      logisticSteepness: 10,
+    };
 
     // Node depth cache for root link strength calculations
     this.nodeDepths = {};   // Map of nodeId to depth from root
@@ -114,15 +187,23 @@ class ForceDirectedVisualization {
     this.silhouetteSizePercent = 100;  // Size as percentage of default (100 = 5x node radius)
     this.silhouetteOpacity = 1.0;  // Opacity (0-1)
     this.silhouetteGrayscale = 50;  // Grayscale (0=black, 50=gray, 100=white)
+    this.descendantRepresentativeCount = 3;
+    this.descendantRepresentativeImageSizePercent = 80;
+    this.descendantRepresentativeCircleRadius = 24;
 
     // Hover highlight settings
     this.hoverHighlightSize = 15;
+    this.taxonomySpeciesHoverHighlightSize = 15;
+    this.taxonomyAncestorHoverHighlightSize = 15;
     this.hoverHighlightXOffset = 0;
     this.hoverHighlightYOffset = 0;
     this.hoverHighlightOpacity = 0.7;
     this.hoverHighlightCircle = null;  // D3 selection for hover highlight element
     this.hoverHighlightLayer = null;   // D3 selection for hover highlight group
+    this.highlightedNodeId = null;
     this.currentHoveredNodeId = null;
+    this.highlightedNodeId = null;
+    this.selectedNodeId = null;
     this._hoveredNodeGroup = null;
 
     // Text background settings
@@ -145,14 +226,31 @@ class ForceDirectedVisualization {
 
     // Node date display
     this.showNodeDates = false;
+    this.showTaxonomyLabels = true;
+    this.showReducedTree = false;
     this.nodeDateFontSize = 8;  // Font size in pixels (6-16)
     this.divergenceData = this.options.divergenceData || null;  // Can be set during construction or later
+    this.nodeMetricsData = this.options.nodeMetricsData || null;
+    this.temporalReconciliationData = this.options.temporalReconciliationData || null;
     this.hypothesisId = this.options.hypothesisId || null;  // The active hypothesis ID for data lookups (passed independently of display toggles)
     this.nodeDateLabels = null;
 
     // Ancestral labels display
     this.showAncestralLabels = false;
     this.hypothesisData = null;
+    this.taxonomyCorrespondenceData = null;
+    this.terminalTaxonomyData = null;
+    this.taxonomicConceptData = null;
+    this.nodeTaxonomicTreatmentData = null;
+    this.alternativeClassificationData = null;
+    this.taxonomyMappingData = null;
+    this.reducedProjectionContext = null;
+    this.reducedProjection = null;
+    this.fullAllNodes = nodes;
+    this.fullAllLinks = links;
+    this.fullAbbreviatedLinks = [];
+    this.lastVisibleNodeIds = new Set(nodes.map(node => node.id));
+    this.positionedNodeIds = new Set(nodes.map(node => node.id));
     this.phyloGraph = null;  // Store graph for label generation and topology repulsion
     this.ancestralLabelElements = null;
     this.rootNodeId = this.options.rootNodeId;
@@ -164,20 +262,21 @@ class ForceDirectedVisualization {
     this.foregroundLayer = null;  // Foreground overlay for hovered node and labels
 
     // Topology-aware repulsion
-    this.graphDistances = null;  // Precomputed shortest-path distances
+    this.graphDistances = null;  // Optional legacy/test all-pairs data
+    this.graphNodeDepths = null;
     this.topoRepulsionForce = null;
 
     // Asset metadata for diagnostics
     this.assetMetadata = this.options.assetMetadata;
 
-    // Initialize phyloGraph and compute distances if provided
+    // Keep graph navigation available without eagerly computing pairwise distances.
     if (this.options.phyloGraph) {
       this._initializeGraphAndCache(this.options.phyloGraph);
     }
   }
 
   /**
-   * Initialize the phyloGraph and precompute distance cache.
+   * Initialize the scientific graph used for taxonomy/phylogeny navigation.
    * Called during construction if phyloGraph is provided in options,
    * or when setShowAncestralLabels receives a new graph.
    *
@@ -201,17 +300,9 @@ class ForceDirectedVisualization {
       return;
     }
 
-    // Store the graph
     this.phyloGraph = phyloGraph;
-
-    // Compute and cache distances
-    try {
-      this.graphDistances = this._computeGraphDistances(phyloGraph);
-      console.log(`[ForceDirectedVisualization] Graph distances computed for ${Object.keys(this.graphDistances).length} nodes`);
-    } catch (error) {
-      console.error('[ForceDirectedVisualization] Failed to compute graph distances:', error.message);
-      this.graphDistances = null;
-    }
+    this.graphDistances = null;
+    this.graphNodeDepths = null;
   }
 
   /**
@@ -262,6 +353,8 @@ class ForceDirectedVisualization {
     // Render all text elements into the text layer
     this._renderLabels();
     this._renderRootLabel();
+    this._renderTaxonomyLabels();
+    this._renderCompressedSegmentLabels();
     this._renderDateLabels();
     this._renderAncestralLabels();
 
@@ -340,19 +433,20 @@ class ForceDirectedVisualization {
       // Start with basic forces
       this.simulation = d3.forceSimulation(this.nodes)
         .force('charge', d3.forceManyBody()
-          .strength(d => this._getNodeCharge(d)))
+          .strength(d => this._getNodeCharge(d))
+          .distanceMin(this.chargeDistanceMin)
+          .distanceMax(this.chargeDistanceMax)
+          .theta(this.chargeTheta))
         .force('collision', d3.forceCollide()
-          .radius(d => d.type === 'terminal' ? 8 : 6))
+          .radius(d => d.type === 'terminal'
+            ? this.collisionRadiusLeaf
+            : this.collisionRadiusInternal)
+          .strength(this.collisionStrength))
         .alpha(1)
         .alphaDecay(this.alphaDecay)
         .velocityDecay(this.velocityDecay);
 
-      // Add link force
-      if (this.links.length > 0) {
-        this.simulation.force('link', d3.forceLink(this.links)
-          .id(d => d.id)
-          .strength(this.currentLinkStrength));
-      }
+      this._configureSimulationLinkForce();
 
       // Apply root lock after D3 has initialized node positions.
       this._applyRootLock();
@@ -375,6 +469,26 @@ class ForceDirectedVisualization {
     } else {
       return this.currentChargeStrength;
     }
+  }
+
+  _configureSimulationLinkForce() {
+    if (!this.simulation) return;
+    const linkForce = this.simulation.force('link');
+    if (this.temporalDistanceMode) {
+      if (linkForce) this.simulation.force('link', null);
+      return;
+    }
+    if (linkForce) {
+      linkForce
+        .links(this.links)
+        .distance(this._getLinkDistanceAccessor())
+        .strength(this._getLinkStrengthAccessor(this.currentLinkStrength));
+      return;
+    }
+    this.simulation.force('link', d3.forceLink(this.links)
+      .id(d => d.id)
+      .strength(this._getLinkStrengthAccessor(this.currentLinkStrength))
+      .distance(this._getLinkDistanceAccessor()));
   }
 
   /**
@@ -450,7 +564,9 @@ class ForceDirectedVisualization {
       .data(this.nodes, d => d.id)
       .enter()
       .append('g')
-      .attr('class', 'node-group');
+      .attr('class', 'node-group')
+      .attr('data-selected', d => String(d.id === this.selectedNodeId))
+      .attr('data-highlighted', d => String(d.id === this.highlightedNodeId));
 
     // Render grey background circles
     this.nodeCircles = nodeGroups
@@ -466,7 +582,7 @@ class ForceDirectedVisualization {
       .append('circle')
       .attr('class', 'node-marker')
       .attr('r', d => d.type === 'terminal' ? 6 : 4)
-      .attr('fill', d => d.type === 'terminal' ? '#1d81b0' : '#a0326d')
+      .attr('fill', d => this._getNodeMarkerColor(d))
       .attr('opacity', 0.8)
       .attr('stroke', '#fff')
       .attr('stroke-width', 1.5)
@@ -474,6 +590,7 @@ class ForceDirectedVisualization {
 
     // Render silhouettes for terminal species (if available)
     this._renderSilhouettes(nodeGroups);
+    this._renderDescendantRepresentatives(nodeGroups);
 
     // Add drag behavior to the entire node group
     nodeGroups.call(this._addDragBehavior.bind(this));
@@ -486,7 +603,9 @@ class ForceDirectedVisualization {
           this._restoreHoveredNodeFromForeground();
         }
 
+        this.highlightedNodeId = d.id;
         this.currentHoveredNodeId = d.id;
+        this._updateNodeInteractionStyles();
         d3.select(event.target).attr('opacity', 0.8);
 
         const hoveredNodeGroup = d3.select(event.currentTarget.parentNode);
@@ -499,23 +618,21 @@ class ForceDirectedVisualization {
         this.hoverHighlightCircle
           .interrupt();
 
-        if (d.type === 'terminal') {
-          this.hoverHighlightCircle
-            .attr('cx', d.x + this.hoverHighlightXOffset)
-            .attr('cy', d.y + this.hoverHighlightYOffset)
-            .transition()
-            .duration(100)
-            .attr('opacity', this.hoverHighlightOpacity);
-        } else {
-          this.hoverHighlightCircle
-            .attr('opacity', 0);
-        }
+        this.hoverHighlightCircle
+          .attr('r', this._getHoverHighlightSize(d))
+          .attr('cx', this._getHoverHighlightPosition(d).x)
+          .attr('cy', this._getHoverHighlightPosition(d).y)
+          .transition()
+          .duration(100)
+          .attr('opacity', this.hoverHighlightOpacity);
       })
       .on('mouseleave', (event, d) => {
         d3.select(event.target).attr('opacity', 0.6);
 
         if (this.currentHoveredNodeId === d.id) {
+          this.highlightedNodeId = null;
           this.currentHoveredNodeId = null;
+          this._updateNodeInteractionStyles();
           this.hoverHighlightCircle
             .interrupt()
             .transition()
@@ -531,8 +648,17 @@ class ForceDirectedVisualization {
         }
 
         // Call the optional click handler callback if set
+        this.setSelectedNode(d.id);
         if (typeof this.options.onNodeClick === 'function') {
           this.options.onNodeClick(d, event);
+        }
+      })
+      .on('dblclick', (event, d) => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.setSelectedNode(d.id);
+        if (typeof this.options.onNodeDoubleClick === 'function') {
+          this.options.onNodeDoubleClick(d, event);
         }
       });
   }
@@ -547,9 +673,11 @@ class ForceDirectedVisualization {
     // Render silhouettes for any node that has them (terminal or internal with taxonId)
     let silhouetteCount = 0;
     nodeGroups.each((d, i, nodes) => {
+      const group = d3.select(nodes[i]);
+      group.selectAll('g.silhouette-group').remove();
+      group.selectAll('g.silhouette-shadow-group').remove();
       if (d.silhouetteFilename || d.silhouetteUrl) {
         silhouetteCount++;
-        const group = d3.select(nodes[i]);
 
         // Determine the image URL to use
         // Prefer silhouetteUrl; if not available, handle silhouetteFilename
@@ -631,14 +759,179 @@ class ForceDirectedVisualization {
     console.log(`[Silhouettes] Rendered ${silhouetteCount} silhouettes`);
   }
 
+  _renderDescendantRepresentatives(nodeGroups) {
+    if (!this.g || this.options.viewType !== 'taxonomy') return;
+    nodeGroups.each((datum, index, elements) => {
+      const group = d3.select(elements[index]);
+      const representatives = supportsDescendantRepresentatives(datum.rank)
+        ? (datum.descendantRepresentativeImages || [])
+          .slice(0, this.descendantRepresentativeCount)
+        : [];
+      const imageSize = this._representativeImageSize(datum);
+      const orbitRadius = this.descendantRepresentativeCircleRadius;
+      const positions = representativeCircleGeometry(
+        representatives.length,
+        orbitRadius
+      );
+      const positioned = representatives.map((representative, positionIndex) => ({
+        ...representative,
+        position: positions[positionIndex],
+      }));
+      group.selectAll('g.descendant-representative')
+        .data(positioned, item => item.placementId)
+        .join(
+          enter => {
+            const representative = enter.append('g')
+              .attr('class', 'descendant-representative')
+              .attr('data-representative-placement-id', d => d.placementId)
+              .attr('pointer-events', 'none');
+            representative.append('image')
+              .attr('class', 'descendant-representative-image')
+              .attr('preserveAspectRatio', 'xMidYMid meet')
+              .attr('opacity', 0.78);
+            representative.append('title')
+              .text(d =>
+                `Representative descendant: ${d.scientificName || 'Unnamed'}`
+              );
+            return representative;
+          },
+          update => update,
+          exit => exit.remove()
+        )
+        .attr('transform', d =>
+          `translate(${d.position.x},${d.position.y})`
+        )
+        .select('image.descendant-representative-image')
+        .attr('href', d => d.silhouetteUrl)
+        .attr('x', -imageSize / 2)
+        .attr('y', -imageSize / 2)
+        .attr('width', imageSize)
+        .attr('height', imageSize);
+    });
+  }
+
+  _representativeImageSize(node) {
+    return Math.max(
+      10,
+      this._getNodeCircleRadius(node) *
+        3.2 *
+        (this.descendantRepresentativeImageSizePercent / 100)
+    );
+  }
+
+  setNodeSilhouette(nodeId, url) {
+    const node = this.nodes.find(item => item.id === nodeId);
+    if (!node) return;
+    node.silhouetteFilename = null;
+    node.silhouetteUrl = url;
+    const groups = this.g.selectAll('g.node-group').filter(item => item.id === nodeId);
+    this._renderSilhouettes(groups);
+    this._updateSilhouettesImmediate();
+  }
+
+  setNodeDescendantRepresentatives(nodeId, representatives) {
+    const node =
+      this.nodes.find(item => item.id === nodeId) ||
+      this.fullAllNodes.find(item => item.id === nodeId);
+    if (!node) return false;
+    node.descendantRepresentativeImages =
+      supportsDescendantRepresentatives(node.rank) &&
+      Array.isArray(representatives)
+      ? representatives.filter(item =>
+        item?.placementId && item?.silhouetteUrl
+      )
+      : [];
+    if (!this.g) return true;
+    const groups = this.g.selectAll('g.node-group')
+      .filter(item => item.id === nodeId);
+    this._renderDescendantRepresentatives(groups);
+    return true;
+  }
+
+  setDescendantRepresentativeCount(count) {
+    this.descendantRepresentativeCount = Math.max(
+      0,
+      Math.min(12, Math.round(Number(count) || 0))
+    );
+    if (this.g) {
+      this._renderDescendantRepresentatives(
+        this.g.selectAll('g.node-group')
+      );
+    }
+  }
+
+  setDescendantRepresentativeImageSize(percent) {
+    this.descendantRepresentativeImageSizePercent = Math.max(
+      30,
+      Math.min(200, Number(percent) || 80)
+    );
+    if (this.g) {
+      this._renderDescendantRepresentatives(
+        this.g.selectAll('g.node-group')
+      );
+    }
+  }
+
+  _getHoverHighlightPosition(node) {
+    if (
+      this.options.viewType === 'taxonomy' &&
+      String(node?.rank || '').trim().toLocaleLowerCase() !== 'species'
+    ) {
+      return { x: node.x, y: node.y };
+    }
+    return {
+      x: node.x + this.hoverHighlightXOffset,
+      y: node.y + this.hoverHighlightYOffset,
+    };
+  }
+
+  _getHoverHighlightSize(node) {
+    if (this.options.viewType !== 'taxonomy') {
+      return this.hoverHighlightSize;
+    }
+    return String(node?.rank || '').trim().toLocaleLowerCase() === 'species'
+      ? this.taxonomySpeciesHoverHighlightSize
+      : this.taxonomyAncestorHoverHighlightSize;
+  }
+
+  _updateHoveredHighlightCircleSize() {
+    if (!this.hoverHighlightCircle || this.currentHoveredNodeId === null) return;
+    const hoveredNode = this.nodes.find(
+      node => node.id === this.currentHoveredNodeId
+    );
+    if (hoveredNode) {
+      this.hoverHighlightCircle.attr(
+        'r',
+        this._getHoverHighlightSize(hoveredNode)
+      );
+    }
+  }
+
+  setDescendantRepresentativeCircleRadius(radius) {
+    this.descendantRepresentativeCircleRadius = Math.max(
+      0,
+      Math.min(200, Number(radius) || 0)
+    );
+    if (this.g) {
+      this._renderDescendantRepresentatives(
+        this.g.selectAll('g.node-group')
+      );
+    }
+  }
+
   /**
-   * Render text labels for terminal species.
-   * Displays common name (above) and scientific name (below, italic).
+   * Render text labels for phylogenetic taxa and taxonomy placements.
+   * Phylogenetic common names remain above scientific names; taxonomy ranks
+   * occupy the top line and use their source-recorded value.
    * @private
    */
   _renderLabels() {
     // Data for common and scientific names: any node with a taxonId and the corresponding data
-    const commonNameData = this.nodes.filter(d => d.commonName);
+    const commonNameData = this.nodes.filter(
+      d => d.commonName || (
+        d.taxonomyKind === 'classification-placement' && d.rank
+      )
+    );
     const scientificNameData = this.nodes.filter(d => d.scientificName);
 
     // Render common name backgrounds
@@ -650,16 +943,22 @@ class ForceDirectedVisualization {
         .attr('fill', 'url(#textBackgroundGradient)')
         .attr('pointer-events', 'none'))
       .attr('x', d => {
-        const dims = this._estimateTextDimensions(d.commonName, this.fontSizeBase);
+        const topLabel = this._getTopLabel(d);
+        const dims = this._estimateTextDimensions(topLabel, this.fontSizeBase);
         return dims.x;
       })
       .attr('y', d => {
-        const dims = this._estimateTextDimensions(d.commonName, this.fontSizeBase);
+        const topLabel = this._getTopLabel(d);
+        const dims = this._estimateTextDimensions(topLabel, this.fontSizeBase);
         // Offset by -0.4em for common names (same as text dy) plus Y offset setting
         return dims.y - (this.fontSizeBase * 0.4) + this.textBackgroundYOffset;
       })
-      .attr('width', d => this._estimateTextDimensions(d.commonName, this.fontSizeBase).width)
-      .attr('height', d => this._estimateTextDimensions(d.commonName, this.fontSizeBase).height * this.textBackgroundHeight);
+      .attr('width', d => this._estimateTextDimensions(
+        this._getTopLabel(d), this.fontSizeBase
+      ).width)
+      .attr('height', d => this._estimateTextDimensions(
+        this._getTopLabel(d), this.fontSizeBase
+      ).height * this.textBackgroundHeight);
 
     // Render common names (top line)
     const commonNameLabels = this.speciesLabelLayer.selectAll('text.node-label-common')
@@ -671,11 +970,13 @@ class ForceDirectedVisualization {
         .attr('font-weight', 'normal')
         .attr('text-anchor', 'middle')
         .attr('dy', '-0.4em')  // Offset upward
-        .attr('fill', '#000000')
+        .attr('fill', d =>
+          d.taxonomyKind === 'classification-placement' ? '#777777' : '#000000'
+        )
         .attr('pointer-events', 'none'))
       .call(selection => this._applyLabelHalo(selection))
       .attr('font-size', `${this.fontSizeBase}px`)
-      .text(d => d.commonName);
+      .text(d => this._getTopLabel(d));
 
     // Render scientific name backgrounds
     const scientificNameBackgrounds = this.textBackgroundsLayer.selectAll('rect.node-label-scientific-bg')
@@ -707,7 +1008,9 @@ class ForceDirectedVisualization {
         .attr('font-style', 'italic')
         .attr('text-anchor', 'middle')
         .attr('dy', '0.8em')  // Offset downward
-        .attr('fill', '#343434')
+        .attr('fill', d =>
+          d.taxonomyKind === 'classification-placement' ? '#000000' : '#343434'
+        )
         .attr('pointer-events', 'none'))
       .call(selection => this._applyLabelHalo(selection))
       .attr('font-size', `${this.fontSizeBase}px`)
@@ -720,6 +1023,84 @@ class ForceDirectedVisualization {
     this.scientificNameBackgrounds = scientificNameBackgrounds;
   }
 
+  _getTopLabel(node) {
+    if (node.commonName) return node.commonName;
+    if (node.taxonomyKind === 'classification-placement' && node.rank) {
+      return node.rank;
+    }
+    return '';
+  }
+
+  _renderTemporalLabels() {
+    if (!this.showNodeDates) {
+      this.ancestorLabelLayer?.selectAll('text.node-date-label').remove();
+      this.textBackgroundsLayer?.selectAll('rect.node-date-label-bg').remove();
+      return;
+    }
+
+    const labels = (this.nodes || []).map(node => {
+      const label = getNodeTemporalLabel(node.id, {
+        nodeMetrics: this.nodeMetricsData,
+        reconciliation: this.temporalReconciliationData,
+        divergenceData: this.divergenceData,
+        legacyAgeMa: node.age_ma,
+        sourceNodeMap: this.sourceNodeMap,
+        interpretation: (this.temporalDistanceMode || this.temporalXMode)
+          ? this.temporalDistanceInterpretation
+          : undefined,
+      });
+      if (!label) return null;
+      node.temporalLabelText = label.text;
+      node.temporalLabelKind = label.kind;
+      node.temporalLabelQualification = label.qualification;
+      return node;
+    }).filter(Boolean);
+
+    this.nodeDateLabels = this.ancestorLabelLayer
+      .selectAll('text.node-date-label')
+      .data(labels, d => d.id)
+      .join(
+        enter => enter.append('text')
+          .attr('class', 'node-date-label')
+          .attr('data-node-id', d => d.id)
+          .attr('text-anchor', 'middle')
+          .attr('font-family', 'Jost, sans-serif')
+          .attr('pointer-events', 'none'),
+        update => update,
+        exit => exit.remove()
+      )
+      .attr('x', d => d.x || 0)
+      .attr('y', d => getAttachedLabelPosition(
+        d,
+        d.temporalLabelKind === 'conditional' ? 'conditional' : 'temporal'
+      ).y)
+      .attr('font-size', `${this.nodeDateFontSize}px`)
+      .attr('font-style', d => d.temporalLabelKind === 'conditional' ? 'italic' : 'normal')
+      .attr('fill', d => d.temporalLabelKind === 'conditional' ? '#777777' : '#767676')
+      .call(selection => this._applyLabelHalo(selection))
+      .text(d => d.temporalLabelText);
+
+    this.dateBackgrounds = this.textBackgroundsLayer?.selectAll('rect.node-date-label-bg')
+      .data(labels, d => d.id)
+      .join(
+        enter => enter.append('rect')
+          .attr('class', 'node-date-label-bg')
+          .attr('data-node-id', d => d.id)
+          .attr('fill', 'url(#textBackgroundGradient)')
+          .attr('pointer-events', 'none'),
+        update => update,
+        exit => exit.remove()
+      )
+      .attr('x', d => (d.x || 0) - this._estimateTextDimensions(d.temporalLabelText, this.nodeDateFontSize).width / 2)
+      .attr('y', d => getAttachedLabelPosition(
+        d,
+        d.temporalLabelKind === 'conditional' ? 'conditional' : 'temporal'
+      ).y
+        - this._estimateTextDimensions(d.temporalLabelText, this.nodeDateFontSize).height)
+      .attr('width', d => this._estimateTextDimensions(d.temporalLabelText, this.nodeDateFontSize).width)
+      .attr('height', d => this._estimateTextDimensions(d.temporalLabelText, this.nodeDateFontSize).height);
+  }
+
   /**
    * Render date labels for ancestral nodes.
    * Only displays if showNodeDates is true and divergenceData is available.
@@ -727,6 +1108,8 @@ class ForceDirectedVisualization {
    * @private
    */
   _renderDateLabels() {
+    this._renderTemporalLabels();
+    return;
     // Check if we can show dates: either have stored node ages or legacy divergence data
     const hasNodeAges = this.nodes && this.nodes.some(n => n.type === 'internal' && typeof n.age_ma === 'number' && isFinite(n.age_ma));
     const hasLegacyDivergenceData = this.divergenceData && this.hypothesisId;
@@ -745,20 +1128,38 @@ class ForceDirectedVisualization {
     // Extract central estimate for each node and build label data
     const labelDataByNodeId = {};
 
+    // Working 314 uses only defensible TimeTree adjusted-age correspondences.
+    // Raw graph ages and branch lengths are never converted or substituted.
+    if (this.taxonomyCorrespondenceData && this.divergenceData?.divergenceEstimates?.phylo_working_314) {
+      const estimatesByNode =
+        this.divergenceData.divergenceEstimates.phylo_working_314;
+      for (const [nodeId, estimates] of Object.entries(estimatesByNode)) {
+        const adjusted = (estimates || []).filter(estimate =>
+          String(estimate.sourceId || '').includes('adjusted_age')
+          && estimate.correspondence?.grade === 'exact_sampled_node'
+          && typeof estimate.centralEstimate === 'number'
+          && Number.isFinite(estimate.centralEstimate)
+        );
+        if (adjusted.length !== 1) continue;
+        labelDataByNodeId[nodeId] = {
+          date: `~${Math.round(adjusted[0].centralEstimate)} Ma`,
+          taxonomy: null,
+          isTwoLine: false
+        };
+      }
+    }
+
     // First, add labels from node-level ages and taxonomy
-    if (hasNodeAges) {
+    if (hasNodeAges && !this.taxonomyCorrespondenceData) {
       for (const node of this.nodes) {
         if (node.type === 'internal' && typeof node.age_ma === 'number' && isFinite(node.age_ma)) {
           const unit = 'Ma';
           const dateText = `${Math.round(node.age_ma)}${unit}`;
 
-          // Check if node has taxonomic summary
-          const taxonomyLine = this._buildTaxonomyLabel(node);
-
           labelDataByNodeId[node.id] = {
             date: dateText,
-            taxonomy: taxonomyLine,
-            isTwoLine: taxonomyLine !== null
+            taxonomy: null,
+            isTwoLine: false
           };
         }
       }
@@ -870,6 +1271,18 @@ class ForceDirectedVisualization {
    * @private
    */
   _buildTaxonomyLabel(node) {
+    if (node) {
+      const label = getNodeTaxonomyLabel(node.id, {
+        nodeType: node.type,
+        taxonId: node.taxonId,
+        terminalClassifications: this.terminalTaxonomyData,
+        correspondenceEvidence: this.taxonomyCorrespondenceData,
+        reconciliation: this.temporalReconciliationData,
+      });
+      if (label?.text) return label.text;
+      if (label?.resolved?.diagnostic?.state === 'conflict') return 'Taxonomic conflict';
+    }
+    if (!node) return null;
     if (!node.taxonomic_summary) {
       return null;
     }
@@ -879,6 +1292,138 @@ class ForceDirectedVisualization {
     const name = summary.name || '';
 
     return `${rank}: ${name}`;
+  }
+
+  /**
+   * Render independent, evidence-qualified taxonomy labels above internal nodes.
+   * Candidate names are visibly marked; conflicts and unresolved/rejected
+   * correspondences do not become ordinary labels.
+   */
+  _renderTaxonomyLabels() {
+    if (!this.showTaxonomyLabels || !this.taxonomyCorrespondenceData) {
+      this.ancestorLabelLayer?.selectAll('text.node-taxonomy-evidence-label').remove();
+      return;
+    }
+    const labels = this.nodes.filter(node => {
+      if (node.type !== 'internal') return false;
+      const record = this.taxonomyCorrespondenceData.nodes?.[node.id];
+      if (!record?.correspondences?.length) return false;
+      const label = getTaxonomyLabel(
+        record.correspondences,
+        this.taxonomyCorrespondenceData.review_decisions,
+        node.id,
+        this.taxonomyCorrespondenceData.default_selected_source
+      );
+      return Boolean(label?.text);
+    }).map(node => {
+      const record = this.taxonomyCorrespondenceData.nodes[node.id];
+      const label = getTaxonomyLabel(
+        record.correspondences,
+        this.taxonomyCorrespondenceData.review_decisions,
+        node.id,
+        this.taxonomyCorrespondenceData.default_selected_source
+      );
+      node.taxonomyLabelText = label.text;
+      node.taxonomyLabelStatus = label.status;
+      return node;
+    });
+
+    this.nodeTaxonomyEvidenceLabels = this.ancestorLabelLayer
+      .selectAll('text.node-taxonomy-evidence-label')
+      .data(labels, d => d.id)
+      .join(
+        enter => enter.append('text')
+          .attr('class', 'node-taxonomy-evidence-label')
+          .attr('data-node-id', d => d.id)
+          .attr('text-anchor', 'middle')
+          .attr('font-family', 'Jost, sans-serif')
+          .attr('pointer-events', 'none'),
+        update => update,
+        exit => exit.remove()
+      )
+      .attr('x', d => d.x || 0)
+      .attr('y', d => getAttachedLabelPosition(d, 'taxonomy').y)
+      .attr('font-size', `${Math.max(7, this.nodeDateFontSize)}px`)
+      .attr('font-style', d =>
+        d.taxonomyLabelStatus === 'candidate' || d.taxonomyLabelStatus === 'provisional'
+          ? 'italic'
+          : 'normal')
+      .attr('fill', d =>
+        d.taxonomyLabelStatus === 'candidate' || d.taxonomyLabelStatus === 'provisional'
+          ? '#777777'
+          : '#000000')
+      .call(selection => this._applyLabelHalo(selection))
+      .text(d => d.taxonomyLabelText);
+
+    this.nodeTaxonomyEvidenceLabelsLower = null;
+  }
+
+  _renderCompressedSegmentLabels() {
+    this._renderCompressedStepLabels();
+    if (!this.showTaxonomyLabels || !this.showReducedTree) {
+      this.ancestorLabelLayer?.selectAll('text.compressed-transition-label').remove();
+      return;
+    }
+    const segments = (this.links || [])
+      .filter(link => link.type === 'compressed')
+      .map(link => link.compressedSegment)
+      .filter(Boolean);
+    this.compressedTransitionLabels = this.ancestorLabelLayer
+      .selectAll('text.compressed-transition-label')
+      .data(segments, d => `${d.startId}-${d.destinationId}`)
+      .join(
+        enter => enter.append('text')
+          .attr('class', 'compressed-transition-label')
+          .attr('text-anchor', 'middle')
+          .attr('font-family', 'Jost, sans-serif')
+          .attr('font-size', `${Math.max(7, this.nodeDateFontSize)}px`)
+          .attr('fill', '#777777')
+          .attr('font-style', 'italic')
+          .attr('pointer-events', 'none'),
+        update => update,
+        exit => exit.remove()
+      )
+      .call(selection => this._applyLabelHalo(selection))
+      .text(d => d.transition
+        || (d.taxonomicSequence?.length
+          ? d.taxonomicSequence.map(item => item.name).join(' -> ')
+          : 'Compressed original path'));
+  }
+
+  _getCompressedStepCount(link) {
+    if (!['compressed', 'abbreviated'].includes(link?.type)) return null;
+    const edges = link.compressedSegment?.originalEdges;
+    if (!Array.isArray(edges) || edges.length < 2) return null;
+    return edges.length;
+  }
+
+  _renderCompressedStepLabels() {
+    if (!this.ancestorLabelLayer) {
+      this.compressedStepLabels = null;
+      return;
+    }
+    const links = (this.links || []).filter(link =>
+      (link.type !== 'compressed' || this.showReducedTree) &&
+      this._getCompressedStepCount(link) !== null
+    );
+    this.compressedStepLabels = this.ancestorLabelLayer
+      .selectAll('text.compressed-step-label')
+      .data(links, d => `${d.sourceId}-${d.targetId}`)
+      .join(
+        enter => enter.append('text')
+          .attr('class', 'compressed-step-label')
+          .attr('text-anchor', 'middle')
+          .attr('dominant-baseline', 'central')
+          .attr('font-family', 'Jost, sans-serif')
+          .attr('font-size', `${Math.max(7, this.nodeDateFontSize - 1)}px`)
+          .attr('fill', '#777777')
+          .attr('font-weight', '500')
+          .attr('pointer-events', 'none'),
+        update => update,
+        exit => exit.remove()
+      )
+      .call(selection => this._applyLabelHalo(selection))
+      .text(d => this._getCompressedStepCount(d));
   }
 
 
@@ -1090,7 +1635,7 @@ class ForceDirectedVisualization {
   _estimateTextDimensions(text, fontSize) {
     // Estimate character width based on font size (Jost/sans-serif is roughly 0.5-0.6 of font size)
     const charWidth = fontSize * 0.55;
-    const textWidth = text.length * charWidth;
+    const textWidth = (text == null ? 0 : String(text).length) * charWidth;
 
     // Text height is approximately 1.2 * fontSize (including ascenders/descenders)
     const textHeight = fontSize * 1.2;
@@ -1117,7 +1662,8 @@ class ForceDirectedVisualization {
     selection.call(d3.drag()
       .on('start', (event, d) => {
         if (!event.active) this.simulation.alphaTarget(0.3).restart();
-        d.fx = d.x;
+        d.fx = this._getTemporalXTarget(d.id) ?? d.x;
+        d.x = d.fx;
         d.fy = d.y;
 
         // Notify TreeManipulation that dragging has started
@@ -1126,13 +1672,19 @@ class ForceDirectedVisualization {
         }
       })
       .on('drag', (event, d) => {
-        d.fx = event.x;
+        d.fx = this._getTemporalXTarget(d.id) ?? event.x;
+        d.x = d.fx;
         d.fy = event.y;
       })
       .on('end', (event, d) => {
         if (!event.active) this.simulation.alphaTarget(0);
 
-        if (d.id === this.rootNodeId && this.lockRootPosition) {
+        const temporalXTarget = this._getTemporalXTarget(d.id);
+        if (Number.isFinite(temporalXTarget)) {
+          d.x = temporalXTarget;
+          d.fx = null;
+          d.fy = d.id === this.rootNodeId && this.lockRootPosition ? d.y : null;
+        } else if (d.id === this.rootNodeId && this.lockRootPosition) {
           // Keep a locked root pinned at its newly dragged position.
           d.fx = d.x;
           d.fy = d.y;
@@ -1166,7 +1718,43 @@ class ForceDirectedVisualization {
    * Update on each simulation tick.
    * @private
    */
+  _updateMissingTemporalNodeState() {
+    if (!this.g) return;
+    const groups = this.g.selectAll('g.node-group');
+    if (!groups?.attr) return;
+    groups
+      .classed('temporal-missing-node', d =>
+        Boolean(this.temporalXMode && d.temporalXUnresolved)
+      );
+    groups.each((d, index, elements) => {
+      const group = d3.select(elements[index]);
+      const missing = Boolean(this.temporalXMode && d.temporalXUnresolved);
+      group.selectAll('circle.node-circle')
+        .attr('fill', missing ? '#777777' : '#ccc')
+        .attr('opacity', missing ? 0.18 : 0.6);
+      group.selectAll('circle.node-marker')
+        .attr('fill', missing ? '#777777' : this._getNodeMarkerColor(d))
+        .attr('opacity', missing ? 0.25 : 0.8);
+      const existingTitle = group.select('title.temporal-missing-data');
+      if (missing) {
+        if (existingTitle.empty()) {
+          group.append('title')
+            .attr('class', 'temporal-missing-data')
+            .text('Missing temporal position');
+        }
+      } else if (!existingTitle.empty()) {
+        existingTitle.remove();
+      }
+    });
+  }
+
   _onTick() {
+    if (this.temporalDistanceMode || this.temporalXMode) {
+      this.geometricConstraintSolver.solve(this.nodes);
+    }
+    if (!this.g) return;
+    this._updateMissingTemporalNodeState();
+
     // Update link positions
     if (this.linkElements) {
       this.linkElements
@@ -1185,9 +1773,10 @@ class ForceDirectedVisualization {
       const hoveredNode = this.nodes.find(n => n.id === this.currentHoveredNodeId);
 
       if (hoveredNode) {
+        const position = this._getHoverHighlightPosition(hoveredNode);
         this.hoverHighlightCircle
-          .attr('cx', hoveredNode.x + this.hoverHighlightXOffset)
-          .attr('cy', hoveredNode.y + this.hoverHighlightYOffset);
+          .attr('cx', position.x)
+          .attr('cy', position.y);
       }
     }
 
@@ -1197,30 +1786,76 @@ class ForceDirectedVisualization {
       this.g.selectAll('text')
         .attr('x', d => d.x || 0)
         .attr('y', d => d.y || 0);
-
-      // Update text background positions
-      // Common name backgrounds
-      if (this.commonNameBackgrounds) {
-        this.commonNameBackgrounds
+      if (this.nodeTaxonomyEvidenceLabels) {
+        this.nodeTaxonomyEvidenceLabels
+          .attr('x', d => getAttachedLabelPosition(d, 'taxonomy').x)
+          .attr('y', d => getAttachedLabelPosition(d, 'taxonomy').y);
+      }
+      if (this.nodeDateLabels) {
+        this.nodeDateLabels
+          .attr('x', d => getAttachedLabelPosition(
+            d,
+            d.temporalLabelKind === 'conditional' ? 'conditional' : 'temporal'
+          ).x)
+          .attr('y', d => getAttachedLabelPosition(
+            d,
+            d.temporalLabelKind === 'conditional' ? 'conditional' : 'temporal'
+          ).y);
+      }
+      if (this.dateBackgrounds) {
+        this.dateBackgrounds
+          .attr('x', d => (d.x || 0)
+            - this._estimateTextDimensions(d.temporalLabelText, this.nodeDateFontSize).width / 2)
+          .attr('y', d => getAttachedLabelPosition(
+            d,
+            d.temporalLabelKind === 'conditional' ? 'conditional' : 'temporal'
+          ).y
+            - this._estimateTextDimensions(d.temporalLabelText, this.nodeDateFontSize).height)
+          .attr('width', d => this._estimateTextDimensions(d.temporalLabelText, this.nodeDateFontSize).width)
+          .attr('height', d => this._estimateTextDimensions(d.temporalLabelText, this.nodeDateFontSize).height);
+      }
+      if (this.compressedTransitionLabels) {
+        this.compressedTransitionLabels
           .attr('x', d => {
-            const dims = this._estimateTextDimensions(d.commonName, this.fontSizeBase);
-            return (d.x || 0) + dims.x;
+            const link = this.links.find(item =>
+              item.type === 'compressed'
+              && item.compressedSegment?.startId === d.startId
+              && item.compressedSegment?.destinationId === d.destinationId
+            );
+            if (!link) return 0;
+            return ((link.source?.x || 0) + (link.target?.x || 0)) / 2;
           })
           .attr('y', d => {
-            const dims = this._estimateTextDimensions(d.commonName, this.fontSizeBase);
-            return (d.y || 0) + dims.y - (this.fontSizeBase * 0.4);
+            const link = this.links.find(item =>
+              item.type === 'compressed'
+              && item.compressedSegment?.startId === d.startId
+              && item.compressedSegment?.destinationId === d.destinationId
+            );
+            if (!link) return 0;
+            return ((link.source?.y || 0) + (link.target?.y || 0)) / 2 - 8;
           });
       }
+      if (this.compressedStepLabels) {
+        this.compressedStepLabels
+          .attr('x', d => ((d.source?.x || 0) + (d.target?.x || 0)) / 2)
+          .attr('y', d => ((d.source?.y || 0) + (d.target?.y || 0)) / 2);
+      }
 
-      // Common name backgrounds
+      // Update text background positions
       if (this.commonNameBackgrounds) {
         this.commonNameBackgrounds
           .attr('x', d => {
-            const dims = this._estimateTextDimensions(d.commonName, this.fontSizeBase);
+            const dims = this._estimateTextDimensions(
+              this._getTopLabel(d),
+              this.fontSizeBase
+            );
             return (d.x || 0) + dims.x;
           })
           .attr('y', d => {
-            const dims = this._estimateTextDimensions(d.commonName, this.fontSizeBase);
+            const dims = this._estimateTextDimensions(
+              this._getTopLabel(d),
+              this.fontSizeBase
+            );
             return (d.y || 0) + dims.y - (this.fontSizeBase * 0.4) + this.textBackgroundYOffset;
           });
       }
@@ -1235,21 +1870,6 @@ class ForceDirectedVisualization {
           .attr('y', d => {
             const dims = this._estimateTextDimensions(d.scientificName, this.fontSizeBase);
             return (d.y || 0) + dims.y + (this.fontSizeBase * 0.8) + this.textBackgroundYOffset;
-          });
-      }
-
-      // Date label backgrounds
-      if (this.dateBackgrounds) {
-        this.dateBackgrounds
-          .attr('x', d => {
-            const dateText = `${this._getDivergenceEstimate(d.id)}Ma`;
-            const dims = this._estimateTextDimensions(dateText, this.nodeDateFontSize);
-            return (d.x || 0) + dims.x;
-          })
-          .attr('y', d => {
-            const dateText = `${this._getDivergenceEstimate(d.id)}Ma`;
-            const dims = this._estimateTextDimensions(dateText, this.nodeDateFontSize);
-            return (d.y || 0) + dims.y + (this.nodeDateFontSize * 1.2) + this.textBackgroundYOffset;
           });
       }
 
@@ -1508,8 +2128,7 @@ class ForceDirectedVisualization {
   setChargeStrength(strength) {
     this.currentChargeStrength = strength;
     if (this.simulation) {
-      this.simulation.force('charge', d3.forceManyBody()
-        .strength(d => this._getNodeCharge(d)));
+      this.simulation.force('charge').strength(d => this._getNodeCharge(d));
       this.simulation.alpha(0.3).restart();
     }
   }
@@ -1520,8 +2139,7 @@ class ForceDirectedVisualization {
   setLeafChargeStrength(strength) {
     this.currentLeafChargeStrength = strength;
     if (this.simulation) {
-      this.simulation.force('charge', d3.forceManyBody()
-        .strength(d => this._getNodeCharge(d)));
+      this.simulation.force('charge').strength(d => this._getNodeCharge(d));
       this.simulation.alpha(0.3).restart();
     }
   }
@@ -1533,19 +2151,413 @@ class ForceDirectedVisualization {
   setLinkStrength(strength) {
     this.currentLinkStrength = strength;
     if (this.simulation) {
-      // Update the existing force instead of recreating it
-      // This preserves D3's internal state and ensures idempotent updates
-      const linkForce = this.simulation.force('link');
-      if (linkForce) {
-        linkForce.strength(this._getLinkStrengthAccessor(strength));
-      } else {
-        // Fallback: if no link force exists, create one
-        this.simulation.force('link', d3.forceLink(this.links)
-          .id(d => d.id)
-          .strength(this._getLinkStrengthAccessor(strength)));
-      }
+      this._configureSimulationLinkForce();
+
       this.simulation.alpha(0.3).restart();
     }
+  }
+
+  setLinkDistance(distance) {
+    const next = Math.max(1, Number(distance));
+    if (next === this.linkDistance) return;
+    this.linkDistance = next;
+    this._configureSimulationLinkForce();
+    this.simulation?.alpha(0.3).restart();
+  }
+
+  setTemporalDistanceContext(context = {}) {
+    this.temporalReconciliationData = context.reconciliation || null;
+    this.nodeMetricsData = context.nodeMetrics || null;
+    this.sourceNodeMap = context.sourceNodeMap || this.sourceNodeMap;
+    this.divergenceData = context.divergenceData || this.divergenceData;
+    if (this.temporalDistanceMode || this.temporalXMode) {
+      if (this.temporalDistanceMode) this._applyTemporalLinkTargets(this.links);
+      if (this.temporalXMode) this._applyTemporalXTargets(this.nodes);
+      this._refreshTemporalConstraints();
+      this.geometricConstraintSolver.solve(this.nodes);
+      this.simulation?.alpha(0.3).restart();
+      this._onTick();
+      this._renderTemporalLabels();
+    }
+  }
+
+  setTemporalXMode(mode, settings = {}) {
+    const previous = {
+      mode: this.temporalXMode,
+      distanceMode: this.temporalDistanceMode,
+      interpretation: this.temporalDistanceInterpretation,
+      pixelsPerUnit: this.temporalPixelsPerUnit,
+    };
+    this.temporalXMode = Boolean(mode);
+    if (this.temporalXMode) {
+      this.temporalDistanceMode = false;
+    }
+    if (Object.prototype.hasOwnProperty.call(settings, 'interpretation')) {
+      this.temporalDistanceInterpretation = settings.interpretation;
+    }
+    if (Object.prototype.hasOwnProperty.call(settings, 'pixelsPerUnit')) {
+      this.temporalPixelsPerUnit = Math.max(0.01, Number(settings.pixelsPerUnit));
+    }
+    const changed =
+      previous.mode !== this.temporalXMode ||
+      previous.interpretation !== this.temporalDistanceInterpretation ||
+      previous.pixelsPerUnit !== this.temporalPixelsPerUnit;
+    if (!changed) return;
+
+    if (previous.distanceMode && !this.temporalDistanceMode) {
+      this._applyTemporalLinkTargets(this.links);
+      this._configureSimulationLinkForce();
+    }
+    this._applyTemporalXTargets(this.nodes);
+    this._applyRootLock();
+    if (this.temporalDistanceMode) this._applyTemporalLinkTargets(this.links);
+    this._refreshTemporalConstraints();
+    this.geometricConstraintSolver.solve(this.nodes);
+    this.simulation?.alpha(0.3).restart();
+    this._onTick();
+    this._renderTemporalLabels();
+  }
+
+  setTemporalDistanceMode(mode, settings = {}) {
+    const previous = {
+      mode: this.temporalDistanceMode,
+      xMode: this.temporalXMode,
+      interpretation: this.temporalDistanceInterpretation,
+      pixelsPerUnit: this.temporalPixelsPerUnit,
+      missingPolicy: this.temporalMissingPolicy,
+    };
+    this.temporalDistanceMode = Boolean(mode);
+    if (this.temporalDistanceMode) {
+      this.temporalXMode = false;
+    }
+    if (Object.prototype.hasOwnProperty.call(settings, 'interpretation')) {
+      this.temporalDistanceInterpretation = settings.interpretation;
+    }
+    if (Object.prototype.hasOwnProperty.call(settings, 'pixelsPerUnit')) {
+      this.temporalPixelsPerUnit = Math.max(0.01, Number(settings.pixelsPerUnit));
+    }
+    if (Object.prototype.hasOwnProperty.call(settings, 'minimumPixels')) {
+      this.temporalDistanceMin = Math.max(0, Number(settings.minimumPixels));
+    }
+    if (Object.prototype.hasOwnProperty.call(settings, 'maximumPixels')) {
+      this.temporalDistanceMax = Math.max(0.01, Number(settings.maximumPixels));
+    }
+    if (Object.prototype.hasOwnProperty.call(settings, 'zeroPolicy')) {
+      this.temporalZeroPolicy = settings.zeroPolicy;
+    }
+    if (Object.prototype.hasOwnProperty.call(settings, 'missingPolicy')) {
+      this.temporalMissingPolicy = settings.missingPolicy;
+    }
+    const constraintConfigurationChanged =
+      previous.mode !== this.temporalDistanceMode ||
+      previous.interpretation !== this.temporalDistanceInterpretation ||
+      previous.pixelsPerUnit !== this.temporalPixelsPerUnit ||
+      previous.missingPolicy !== this.temporalMissingPolicy;
+    if (!constraintConfigurationChanged) return;
+
+    if (previous.xMode && !this.temporalXMode) {
+      this._applyTemporalXTargets(this.nodes);
+      this._applyRootLock();
+    }
+    this._applyTemporalLinkTargets(this.links);
+    if (this.temporalXMode) this._applyTemporalXTargets(this.nodes);
+    this._refreshTemporalConstraints();
+    if (this.temporalDistanceMode || this.temporalXMode) {
+      this.geometricConstraintSolver.solve(this.nodes);
+    }
+    this._configureSimulationLinkForce();
+    this.simulation?.alpha(0.3).restart();
+    this._onTick();
+  }
+
+  _applyTemporalLinkTargets(links = []) {
+    if (!this.temporalDistanceMode) {
+      for (const link of links) {
+        delete link.temporalTargetDistance;
+        delete link.temporalResolution;
+        delete link.temporalUnresolved;
+      }
+      return;
+    }
+    const binding = {
+      ...TEMPORAL_DISTANCE_BINDING,
+      sourceSelection: {
+        ...TEMPORAL_DISTANCE_BINDING.sourceSelection,
+        interpretation: this.temporalDistanceInterpretation,
+      },
+    };
+    for (const link of links) {
+      const sourceId = link.sourceId || (typeof link.source === 'object' ? link.source.id : link.source);
+      const targetId = link.targetId || (typeof link.target === 'object' ? link.target.id : link.target);
+      const parentNode = this.nodes.find(node => node.id === sourceId);
+      const childNode = this.nodes.find(node => node.id === targetId);
+      const resolved = resolveNodeLinkTemporalDistance({
+        parentId: sourceId,
+        childId: targetId,
+        parentNodeAgeMa: parentNode?.age_ma,
+        childNodeAgeMa: childNode?.age_ma,
+        nodeMetrics: this.nodeMetricsData,
+        reconciliation: this.temporalReconciliationData,
+        divergenceData: this.divergenceData,
+        sourceNodeMap: this.sourceNodeMap,
+        binding,
+      });
+      link.temporalResolution = resolved;
+      if (resolved.result) {
+        if (resolved.result.unit === 'unverified_source_units'
+          && resolved.interpretation?.kind === 'conditional_position') {
+          if (Number.isFinite(resolved.result.parentValue)) {
+            if (parentNode) {
+              parentNode.temporalConditionalPosition = resolved.result.parentValue;
+            }
+          }
+          if (Number.isFinite(resolved.result.childValue)) {
+            if (childNode) {
+              childNode.temporalConditionalPosition = resolved.result.childValue;
+            }
+          }
+        }
+        const target = resolved.result.value * this.temporalPixelsPerUnit;
+        if (Number.isFinite(target)) {
+          link.temporalTargetDistance = target;
+          link.temporalUnresolved = false;
+        } else {
+          link.temporalTargetDistance = null;
+          link.temporalUnresolved = true;
+        }
+      } else {
+        link.temporalTargetDistance = null;
+        link.temporalUnresolved = true;
+      }
+    }
+  }
+
+  _refreshTemporalConstraints() {
+    if (!this.geometricConstraintSolver) {
+      this.geometricConstraintSolver = new GeometricConstraintSolver();
+    }
+    const constraints = [];
+    if (this.temporalDistanceMode) {
+      constraints.push(...(this.links || []).map(link => {
+          const unresolved = link.temporalUnresolved || !Number.isFinite(link.temporalTargetDistance);
+          const resolution = link.temporalResolution;
+          const sourceId = link.sourceId || (typeof link.source === 'object' ? link.source.id : link.source);
+          const targetId = link.targetId || (typeof link.target === 'object' ? link.target.id : link.target);
+          return {
+            id: `rigidDistance:${sourceId}:${targetId}`,
+            type: 'rigidDistance',
+            source: typeof link.source === 'object' ? link.source : undefined,
+            target: typeof link.target === 'object' ? link.target : undefined,
+            sourceId,
+            targetId,
+            targetLength: unresolved ? null : link.temporalTargetDistance,
+            resolvedTemporalDifference: resolution?.result?.value ?? null,
+            temporalUnit: resolution?.result?.unit ?? resolution?.diagnostic?.unit ?? null,
+            pixelsPerTemporalUnit: this.temporalPixelsPerUnit,
+            treeMaintenanceEligible: Boolean(
+              resolution?.result
+              && Number.isFinite(link.temporalTargetDistance)
+            ),
+            status: unresolved ? 'unresolved' : 'constrained',
+            reason: unresolved
+              ? resolution?.diagnostic?.reason || 'No eligible selected temporal distance is available.'
+              : null,
+          };
+        }));
+    }
+    if (this.temporalXMode) {
+      constraints.push(...this.nodes.map(node => {
+        const resolution = node.temporalXResolution;
+        const unresolved = node.temporalXUnresolved
+          || !Number.isFinite(node.temporalTargetX);
+        return {
+          id: `fixedX:${node.id}`,
+          type: 'fixedX',
+          node,
+          nodeId: node.id,
+          targetX: unresolved ? null : node.temporalTargetX,
+          resolvedTemporalValue: resolution?.result?.value ?? null,
+          interpretation: resolution?.result?.interpretation
+            ?? resolution?.interpretation?.kind
+            ?? this.temporalDistanceInterpretation,
+          provenance: {
+            inputSourceRefs: resolution?.interpretation?.inputSourceRefs || [],
+            mappingRefs: resolution?.interpretation?.mappingRefs || [],
+            qualification: resolution?.interpretation?.qualification || null,
+          },
+          referenceTime: this.temporalXReferenceTime,
+          pixelsPerTemporalUnit: this.temporalPixelsPerUnit,
+          xOrigin: this.temporalXAxisOrigin,
+          status: unresolved ? 'unresolved' : 'constrained',
+          reason: unresolved
+            ? resolution?.diagnostic?.reason || 'No eligible selected temporal position is available.'
+            : null,
+        };
+      }));
+    }
+    /* constraints are rebuilt together so rigid-edge and fixed-X conflicts are diagnosed. */
+    this.geometricConstraintSolver.setConstraints(constraints);
+  }
+
+  _applyTemporalXTargets(nodes = []) {
+    if (!this.temporalXMode) {
+      for (const node of nodes) {
+        delete node.temporalTargetX;
+        delete node.temporalXResolution;
+        delete node.temporalXUnresolved;
+        node.temporalXMissing = false;
+        if (Object.prototype.hasOwnProperty.call(node, 'preTemporalXPin')) {
+          node.fx = node.preTemporalXPin;
+          delete node.preTemporalXPin;
+        }
+      }
+      return;
+    }
+    const binding = {
+      ...TEMPORAL_DISTANCE_BINDING,
+      sourceSelection: {
+        ...TEMPORAL_DISTANCE_BINDING.sourceSelection,
+        interpretation: this.temporalDistanceInterpretation,
+      },
+    };
+    for (const node of nodes) {
+      const resolution = resolveNodeTemporalPosition({
+        nodeId: node.id,
+        nodeAgeMa: node.age_ma,
+        nodeMetrics: this.nodeMetricsData,
+        reconciliation: this.temporalReconciliationData,
+        divergenceData: this.divergenceData,
+        sourceNodeMap: this.sourceNodeMap,
+        binding,
+      });
+      node.temporalXResolution = resolution;
+      if (resolution.result) {
+        const targetX = this.temporalXAxisOrigin
+          + (this.temporalXReferenceTime - resolution.result.value)
+          * this.temporalPixelsPerUnit;
+        node.temporalTargetX = Number.isFinite(targetX) ? targetX : null;
+        node.temporalXUnresolved = !Number.isFinite(targetX);
+        if (!node.temporalXUnresolved) {
+          if (!Object.prototype.hasOwnProperty.call(node, 'preTemporalXPin')) {
+            node.preTemporalXPin = Number.isFinite(node.fx) ? node.fx : null;
+          }
+          node.fx = null;
+        }
+      } else {
+        node.temporalTargetX = null;
+        node.temporalXUnresolved = true;
+      }
+      node.temporalXMissing =
+        Boolean(this.temporalXMode) && Boolean(node.temporalXUnresolved);
+    }
+  }
+
+  _getTemporalXTarget(nodeId) {
+    if (!this.temporalXMode) return null;
+    const node = this.nodes.find(candidate => candidate.id === nodeId);
+    return Number.isFinite(node?.temporalTargetX) ? node.temporalTargetX : null;
+  }
+
+  getTimeLockedXDiagnostics() {
+    if (!this.temporalXMode) {
+      return {
+        tolerance: this.geometricConstraintSolver.tolerance,
+        totalEligibleNodeCount: 0,
+        constrainedNodeCount: 0,
+        unresolvedNodeCount: 0,
+        satisfiedNodeCount: 0,
+        unsatisfiedNodeCount: 0,
+        maximumCoordinateError: 0,
+        nodes: [],
+      };
+    }
+    return this.geometricConstraintSolver.getFixedXDiagnostics();
+  }
+
+  getGeometricConstraintDiagnostics() {
+    return this.geometricConstraintSolver.getCombinedDiagnostics();
+  }
+
+  getTemporalConstraintDiagnostics() {
+    if (!this.temporalDistanceMode) {
+      return {
+        tolerance: this.geometricConstraintSolver.tolerance,
+        iterations: this.geometricConstraintSolver.iterations,
+        constrainedEdgeCount: 0,
+        unresolvedEdgeCount: 0,
+        satisfiedConstraintCount: 0,
+        unsatisfiedConstraintCount: 0,
+        maximumError: 0,
+        representativeErrors: [],
+        edges: [],
+      };
+    }
+    return this.geometricConstraintSolver.getRigidDistanceDiagnostics();
+  }
+
+  _getLinkDistanceAccessor() {
+    return this.linkDistance;
+  }
+
+  setManyBodyParameters({ distanceMin, distanceMax, theta }) {
+    const previous = {
+      distanceMin: this.chargeDistanceMin,
+      distanceMax: this.chargeDistanceMax,
+      theta: this.chargeTheta,
+    };
+    if (Number.isFinite(distanceMin)) this.chargeDistanceMin = Math.max(0, distanceMin);
+    if (Number.isFinite(distanceMax)) {
+      this.chargeDistanceMax = Math.max(this.chargeDistanceMin, distanceMax);
+    }
+    if (Number.isFinite(theta)) this.chargeTheta = Math.max(0, Math.min(1, theta));
+    if (previous.distanceMin === this.chargeDistanceMin
+      && previous.distanceMax === this.chargeDistanceMax
+      && previous.theta === this.chargeTheta) return;
+    const force = this.simulation?.force('charge');
+    if (force) {
+      force
+        .distanceMin(this.chargeDistanceMin)
+        .distanceMax(this.chargeDistanceMax)
+        .theta(this.chargeTheta);
+      this.simulation.alpha(0.3).restart();
+    }
+  }
+
+  setCollisionParameters({ radiusInternal, radiusLeaf, strength }) {
+    const previous = {
+      radiusInternal: this.collisionRadiusInternal,
+      radiusLeaf: this.collisionRadiusLeaf,
+      strength: this.collisionStrength,
+    };
+    if (Number.isFinite(radiusInternal)) this.collisionRadiusInternal = Math.max(0, radiusInternal);
+    if (Number.isFinite(radiusLeaf)) this.collisionRadiusLeaf = Math.max(0, radiusLeaf);
+    if (Number.isFinite(strength)) this.collisionStrength = Math.max(0, Math.min(1, strength));
+    if (previous.radiusInternal === this.collisionRadiusInternal
+      && previous.radiusLeaf === this.collisionRadiusLeaf
+      && previous.strength === this.collisionStrength) return;
+    const force = this.simulation?.force('collision');
+    if (force) {
+      force
+        .radius(d => d.type === 'terminal'
+          ? this.collisionRadiusLeaf
+          : this.collisionRadiusInternal)
+        .strength(this.collisionStrength);
+      this.simulation.alpha(0.3).restart();
+    }
+
+  }
+
+  setSpawnParameters({ minimum, maximum }) {
+    const min = Number(minimum);
+    const max = Number(maximum);
+    if (!Number.isFinite(min) || min < 0) {
+      throw new RangeError('Minimum spawn displacement must be a finite non-negative value.');
+    }
+    if (!Number.isFinite(max) || max < min || max === 0) {
+      throw new RangeError('Maximum spawn displacement must be greater than or equal to minimum and greater than zero.');
+    }
+    this.spawnDisplacementMin = min;
+    this.spawnDisplacementMax = max;
   }
 
   /**
@@ -1554,6 +2566,9 @@ class ForceDirectedVisualization {
    * @private
    */
   _getLinkStrengthAccessor(strength) {
+    if (this.temporalDistanceMode) {
+      return () => 0;
+    }
     if (this.currentRootLinkStrength > 0 || this.currentAgeLinkStrength > 0) {
       return link => this._computePerLinkStrength(
         link,
@@ -1607,6 +2622,35 @@ class ForceDirectedVisualization {
           .translate(this.options.width / 2, this.options.height / 2)
           .scale(1));
     }
+  }
+
+  getViewportTransform() {
+    if (!this.svg) return null;
+    const transform = d3.zoomTransform(this.svg.node());
+    return { x: transform.x, y: transform.y, k: transform.k };
+  }
+
+  setViewportTransform(transform) {
+    if (!this.svg || !this.zoom || !transform) return;
+    const next = d3.zoomIdentity
+      .translate(transform.x, transform.y)
+      .scale(transform.k);
+    this.svg.call(this.zoom.transform, next);
+  }
+
+  focusOnNode(nodeId, scale = 1) {
+    if (!this.svg || !this.zoom) return false;
+    const node = this.nodes.find(item => item.id === nodeId);
+    if (!node || !Number.isFinite(node.x) || !Number.isFinite(node.y)) {
+      return false;
+    }
+    const k = Math.max(0.05, Number(scale) || 1);
+    this.setViewportTransform({
+      x: (this.options.width / 2) - (node.x * k),
+      y: (this.options.height / 2) - (node.y * k),
+      k,
+    });
+    return true;
   }
 
   /**
@@ -1761,6 +2805,82 @@ class ForceDirectedVisualization {
     this._renderDateLabels();
   }
 
+  setTaxonomyCorrespondenceData(correspondenceData) {
+    this.taxonomyCorrespondenceData = correspondenceData || null;
+    this._renderTaxonomyLabels();
+    this._renderDateLabels();
+  }
+
+  setTerminalTaxonomyData(terminalTaxonomyData) {
+    this.terminalTaxonomyData = terminalTaxonomyData || null;
+  }
+
+  setTaxonomicTreatmentContext({
+    taxonomicConceptData,
+    nodeTaxonomicTreatmentData,
+    alternativeClassificationData,
+    taxonomyMappingData,
+  } = {}) {
+    this.taxonomicConceptData = taxonomicConceptData || null;
+    this.nodeTaxonomicTreatmentData = nodeTaxonomicTreatmentData || null;
+    this.alternativeClassificationData = alternativeClassificationData || null;
+    this.taxonomyMappingData = taxonomyMappingData || null;
+  }
+
+  resolveNodeTaxonomicTreatment(nodeId) {
+    const node = (this.nodes || []).find(candidate => candidate.id === nodeId)
+      || null;
+    return resolveNodeTaxonomicTreatment(nodeId, {
+      nodeType: node?.type,
+      taxonId: node?.taxonId,
+      terminalClassifications: this.terminalTaxonomyData,
+      correspondenceEvidence: this.taxonomyCorrespondenceData,
+      mapping: this.taxonomyMappingData,
+      taxonomicConceptData: this.taxonomicConceptData,
+      nodeTaxonomicTreatmentData: this.nodeTaxonomicTreatmentData,
+      alternativeClassificationData: this.alternativeClassificationData,
+    });
+  }
+
+  setTemporalContext({ nodeMetrics, reconciliation, divergenceData, sourceNodeMap }) {
+    this.nodeMetricsData = nodeMetrics || null;
+    this.temporalReconciliationData = reconciliation || null;
+    this.sourceNodeMap = sourceNodeMap || this.sourceNodeMap;
+    if (divergenceData) this.divergenceData = divergenceData;
+    this._renderDateLabels();
+  }
+
+  setShowTaxonomyLabels(show) {
+    this.showTaxonomyLabels = Boolean(show);
+    this._renderTaxonomyLabels();
+    this._renderCompressedSegmentLabels();
+  }
+
+  setReducedTreeMode(show, context = {}) {
+    this.showReducedTree = Boolean(show);
+    if (Object.keys(context).length > 0) {
+      this.reducedProjectionContext = context;
+    }
+
+    if (!this.showReducedTree) {
+      this.reducedProjection = null;
+      this.updateVisibility(
+        this.lastVisibleNodeIds,
+        this.fullAllNodes,
+        this.fullAllLinks,
+        this.fullAbbreviatedLinks
+      );
+      return;
+    }
+
+    this.updateVisibility(
+      this.lastVisibleNodeIds,
+      this.fullAllNodes,
+      this.fullAllLinks,
+      this.fullAbbreviatedLinks
+    );
+  }
+
   /**
    * Set the font size for node date labels independently.
    * @param {number} sizePixels - Font size in pixels (6-16)
@@ -1868,6 +2988,65 @@ class ForceDirectedVisualization {
     return distances;
   }
 
+  _getGraphNodeDepths() {
+    if (this.graphNodeDepths) return this.graphNodeDepths;
+    if (!this.phyloGraph) return null;
+
+    const depths = {};
+    const rootId = this.phyloGraph.getRoot?.() || this.rootNodeId;
+    if (!rootId || !this.phyloGraph.hasNode?.(rootId)) return null;
+
+    const queue = [rootId];
+    const visited = new Set([rootId]);
+    depths[rootId] = 0;
+    for (let index = 0; index < queue.length; index++) {
+      const nodeId = queue[index];
+      for (const childId of this.phyloGraph.getChildren(nodeId)) {
+        if (visited.has(childId)) continue;
+        visited.add(childId);
+        depths[childId] = depths[nodeId] + 1;
+        queue.push(childId);
+      }
+    }
+
+    this.graphNodeDepths = depths;
+    return depths;
+  }
+
+  _getGraphDistance(firstId, secondId) {
+    if (firstId === secondId) return 0;
+    const cached = (
+      this.graphDistances?.[firstId]?.[secondId] ??
+      this.graphDistances?.[secondId]?.[firstId]
+    );
+    if (Number.isFinite(cached)) return cached;
+    if (!this.phyloGraph) return Infinity;
+
+    const depths = this._getGraphNodeDepths();
+    if (!depths || !Number.isFinite(depths[firstId]) ||
+        !Number.isFinite(depths[secondId])) {
+      return Infinity;
+    }
+
+    let first = firstId;
+    let second = secondId;
+    let distance = 0;
+    while (depths[first] > depths[second]) {
+      first = this.phyloGraph.getParent(first);
+      distance++;
+    }
+    while (depths[second] > depths[first]) {
+      second = this.phyloGraph.getParent(second);
+      distance++;
+    }
+    while (first && second && first !== second) {
+      first = this.phyloGraph.getParent(first);
+      second = this.phyloGraph.getParent(second);
+      distance += 2;
+    }
+    return first && first === second ? distance : Infinity;
+  }
+
   /**
    * Compute depth (distance from root) for each visualization node.
    * Depth is the number of edges from root to this node.
@@ -1943,7 +3122,9 @@ class ForceDirectedVisualization {
    * @param {number} value - UI value (0-100), converted to internal 0-10
    */
   setTopologyRepulsionA(value) {
-    this.topologyRepulsionA = value / 10;  // Convert from UI (0-100) to internal (0-10)
+    const next = value / 10;
+    if (next === this.topologyRepulsionA) return;
+    this.topologyRepulsionA = next;  // Convert from UI (0-100) to internal (0-10)
     this._updateTopologyRepulsion();
   }
 
@@ -1954,7 +3135,9 @@ class ForceDirectedVisualization {
    * @param {number} value - UI value (0-100), converted to internal 0-10
    */
   setTopologyRepulsionB(value) {
-    this.topologyRepulsionB = value / 10;  // Convert from UI (0-100) to internal (0-10)
+    const next = value / 10;
+    if (next === this.topologyRepulsionB) return;
+    this.topologyRepulsionB = next;  // Convert from UI (0-100) to internal (0-10)
     this._updateTopologyRepulsion();
   }
 
@@ -1966,8 +3149,37 @@ class ForceDirectedVisualization {
    * @param {number} value - UI value (0-100), converted to internal 0-10
    */
   setTopologyRepulsionX(value) {
-    this.topologyRepulsionX = value / 10;  // Convert from UI (0-100) to internal (0-10)
+    const next = value / 10;
+    if (next === this.topologyRepulsionX) return;
+    this.topologyRepulsionX = next;  // Convert from UI (0-100) to internal (0-10)
     this._updateTopologyRepulsion();
+  }
+
+  setTopologyForceConfig(partial) {
+    const next = { ...this.topologyForceConfig, ...partial };
+    const errors = validateForceConfig(next);
+    if (errors.length) throw new RangeError(errors.join(' '));
+    if (Object.keys(next).every(key => next[key] === this.topologyForceConfig[key])) return;
+    this.topologyForceConfig = next;
+    this._updateTopologyRepulsion();
+  }
+
+  getTopologyForceDiagnostics() {
+    const config = this._getEffectiveTopologyForceConfig();
+    return {
+      config,
+      errors: validateForceConfig(config),
+      samples: topologyForceSamples(config, 17),
+    };
+  }
+
+  _getEffectiveTopologyForceConfig() {
+    return {
+      ...this.topologyForceConfig,
+      baseMagnitude: this.topologyRepulsionX === 0 ? 0 : this.topologyForceConfig.baseMagnitude
+        * this.topologyRepulsionB
+        * (this.topologyRepulsionA + this.topologyRepulsionX),
+    };
   }
 
   /**
@@ -1990,10 +3202,8 @@ class ForceDirectedVisualization {
       return;
     }
 
-    // Check that we have the required graph distance data
-    if (!this.graphDistances) {
-      console.warn('[ForceDirectedVisualization] Cannot enable topology repulsion: no graph distances computed. ' +
-        'Supply a valid PhyloGraph during construction or via setShowAncestralLabels().');
+    if (!this.phyloGraph && !this.graphDistances) {
+      console.warn('[ForceDirectedVisualization] Cannot enable topology repulsion: no scientific graph supplied.');
       return;
     }
 
@@ -2004,23 +3214,14 @@ class ForceDirectedVisualization {
           const a = this.nodes[i];
           const b = this.nodes[j];
 
-          // Get graph distance between nodes
-          const graphDist = (this.graphDistances[a.id] && this.graphDistances[a.id][b.id]) ||
-            (this.graphDistances[b.id] && this.graphDistances[b.id][a.id]) ||
-            Infinity;
+          const graphDist = this._getGraphDistance(a.id, b.id);
 
           if (graphDist === Infinity) continue;  // Not connected in graph
 
-          // Clamp graph distance to at least 1 to avoid division issues
-          const D = Math.max(graphDist, 1);
-
-          // Compute topology repulsion using the equation: F = B * (A + X) / D
-          // Where:
-          //   B = overall force multiplier (0-10)
-          //   A = baseline offset (0-10)
-          //   X = master control strength (0-10)
-          //   D = shortest-path graph distance
-          const F_magnitude = this.topologyRepulsionB * (this.topologyRepulsionA + this.topologyRepulsionX) / D;
+          const F_magnitude = calculateTopologyForce(
+            graphDist,
+            this._getEffectiveTopologyForceConfig()
+          );
 
           if (F_magnitude === 0) continue;
 
@@ -2068,13 +3269,10 @@ class ForceDirectedVisualization {
    * @deprecated
    */
   setTopologyRepulsion(strength, phyloGraph) {
-    // For backward compatibility, treat the old strength value as X
-    this.setTopologyRepulsionX(strength);
-
-    // Cache graph if provided
-    if (phyloGraph && typeof phyloGraph.getNodes === 'function' && !this.graphDistances) {
-      this.graphDistances = this._computeGraphDistances(phyloGraph);
+    if (phyloGraph && phyloGraph !== this.phyloGraph) {
+      this._initializeGraphAndCache(phyloGraph);
     }
+    this.setTopologyRepulsionX(strength);
   }
 
 
@@ -2096,7 +3294,7 @@ class ForceDirectedVisualization {
     if (!root) return;
 
     if (this.lockRootPosition) {
-      root.fx = root.x;
+      root.fx = this.temporalXMode ? null : root.x;
       root.fy = root.y;
       root.vx = 0;
       root.vy = 0;
@@ -2402,9 +3600,23 @@ class ForceDirectedVisualization {
    */
   setHoverHighlightSize(size) {
     this.hoverHighlightSize = Math.max(0, Math.min(200, Number(size)));
-    if (this.hoverHighlightCircle) {
-      this.hoverHighlightCircle.attr('r', this.hoverHighlightSize);
-    }
+    this._updateHoveredHighlightCircleSize();
+  }
+
+  setTaxonomySpeciesHoverHighlightSize(size) {
+    this.taxonomySpeciesHoverHighlightSize = Math.max(
+      0,
+      Math.min(200, Number(size))
+    );
+    this._updateHoveredHighlightCircleSize();
+  }
+
+  setTaxonomyAncestorHoverHighlightSize(size) {
+    this.taxonomyAncestorHoverHighlightSize = Math.max(
+      0,
+      Math.min(200, Number(size))
+    );
+    this._updateHoveredHighlightCircleSize();
   }
 
   /**
@@ -2655,6 +3867,45 @@ class ForceDirectedVisualization {
       return;
     }
 
+    this.lastVisibleNodeIds = new Set(visibleNodeIds);
+    this.fullAbbreviatedLinks = abbreviatedLinks;
+
+    // The visualization is initially constructed with only the root visible. Every
+    // later interaction receives the complete node set plus the currently visible
+    // biological links, so merge those inputs before either display projection uses
+    // them. Replacing or retaining the constructor's root-only cache creates a
+    // disconnected reduced view after the first expansion.
+    const completeNodes = new Map(
+      (this.fullAllNodes || []).map(node => [node.id, node])
+    );
+    for (const node of allNodes) {
+      completeNodes.set(node.id, node);
+    }
+    this.fullAllNodes = [...completeNodes.values()];
+
+    const completeLinks = new Map(
+      (this.fullAllLinks || []).map(link => [`${link.sourceId}|${link.targetId}`, link])
+    );
+    for (const link of allLinks) {
+      completeLinks.set(`${link.sourceId}|${link.targetId}`, link);
+    }
+    this.fullAllLinks = [...completeLinks.values()];
+
+    if (this.showReducedTree && this.reducedProjectionContext) {
+      this.reducedProjection = buildReducedGraphProjection(this.reducedProjectionContext);
+      const projected = projectVisibleReducedGraph({
+        nodes: this.fullAllNodes,
+        links: this.fullAllLinks,
+        abbreviatedLinks,
+        visibleNodeIds,
+        reducedProjection: this.reducedProjection,
+      });
+      visibleNodeIds = projected.visibleNodeIds;
+      allNodes = projected.nodes;
+      allLinks = projected.links;
+      abbreviatedLinks = projected.abbreviatedLinks;
+    }
+
     // Filter nodes to only visible ones
     const filteredNodes = allNodes.filter(n => visibleNodeIds.has(n.id));
 
@@ -2665,10 +3916,43 @@ class ForceDirectedVisualization {
 
     // Merge biological and abbreviated links with endpoints resolved for d3.forceLink()
     const allFilteredLinks = buildSimulationLinks(filteredNodes, filteredLinks, abbreviatedLinks);
+    this._applyTemporalLinkTargets(allFilteredLinks);
+
+    initializeNewNodes({
+      nodes: filteredNodes,
+      canonicalNodes: this.fullAllNodes,
+      positionedIds: this.positionedNodeIds,
+      getParentId: nodeId => {
+        try {
+          const graphParent = this.phyloGraph?.getParent?.(nodeId);
+          if (graphParent) return graphParent;
+        } catch {
+          // Fall through to cached visualization topology.
+        }
+        return this.fullAllNodes.find(node => node.id === nodeId)?.parentId
+          || this.fullAllLinks.find(link =>
+            (link.targetId || (typeof link.target === 'object' ? link.target.id : link.target)) === nodeId
+          )?.sourceId
+          || null;
+      },
+      minimum: this.spawnDisplacementMin,
+      maximum: this.spawnDisplacementMax,
+      random: this.positionRandom,
+      fallback: {
+        x: this.options.width / 2,
+        y: this.options.height / 2,
+      },
+    });
 
     // Update internal references
     this.nodes = filteredNodes;
     this.links = allFilteredLinks;
+    this._applyTemporalLinkTargets(this.links);
+    this._applyTemporalXTargets(this.nodes);
+    this._refreshTemporalConstraints();
+    if (this.temporalDistanceMode || this.temporalXMode) {
+      this.geometricConstraintSolver.solve(this.nodes);
+    }
 
     // Return the hovered node to its layers so the joins below see (and don't duplicate) it.
     this._restoreHoveredNodeFromForeground();
@@ -2696,14 +3980,7 @@ class ForceDirectedVisualization {
     // Links are swapped first; simulation.nodes() then re-initializes every force, including
     // the link force, against the new node indices. buildSimulationLinks() has already resolved
     // endpoints to node objects, so the link force never looks up IDs among stale nodes.
-    const linkForce = this.simulation.force('link');
-    if (linkForce) {
-      linkForce.links(this.links);
-    } else if (this.links.length > 0) {
-      this.simulation.force('link', d3.forceLink(this.links)
-        .id(d => d.id)
-        .strength(this._getLinkStrengthAccessor(this.currentLinkStrength)));
-    }
+    this._configureSimulationLinkForce();
     this.simulation.nodes(this.nodes);
 
     // Reapply root lock
@@ -2720,9 +3997,21 @@ class ForceDirectedVisualization {
           .attr('stroke', '#999')
           .attr('stroke-opacity', d => d.type === 'abbreviated' ? 0.5 : 0.3)
           .attr('stroke-width', d => d.type === 'abbreviated' ? this.edgeThickness * 0.8 : this.edgeThickness)
-          .attr('stroke-dasharray', d => d.type === 'abbreviated' ? '5,5' : 'none'),
+          .attr('stroke-dasharray', d => d.type === 'abbreviated' ? '5,5' : d.type === 'compressed' ? '3,3' : 'none')
+          .on('click', (event, d) => {
+            if (d.type === 'compressed' && typeof this.options.onLinkClick === 'function') {
+              event.stopPropagation();
+              this.options.onLinkClick(d.compressedSegment, event);
+            }
+          }),
         update => update
-          .attr('stroke-dasharray', d => d.type === 'abbreviated' ? '5,5' : 'none'),
+          .attr('stroke-dasharray', d => d.type === 'abbreviated' ? '5,5' : d.type === 'compressed' ? '3,3' : 'none')
+          .on('click', (event, d) => {
+            if (d.type === 'compressed' && typeof this.options.onLinkClick === 'function') {
+              event.stopPropagation();
+              this.options.onLinkClick(d.compressedSegment, event);
+            }
+          }),
         exit => exit.remove()
       );
 
@@ -2747,7 +4036,7 @@ class ForceDirectedVisualization {
           groups.append('circle')
             .attr('class', 'node-marker')
             .attr('r', d => d.type === 'terminal' ? 6 : 4)
-            .attr('fill', d => d.type === 'terminal' ? '#1d81b0' : '#a0326d')
+            .attr('fill', d => this._getNodeMarkerColor(d))
             .attr('opacity', 0.8)
             .attr('stroke', '#fff')
             .attr('stroke-width', 1.5)
@@ -2761,9 +4050,12 @@ class ForceDirectedVisualization {
 
     // Re-render silhouettes for entering nodes
     this._renderSilhouettes(nodeGroups);
+    this._renderDescendantRepresentatives(nodeGroups);
 
     // Re-render common name and scientific name labels for newly visible nodes
     this._renderLabels();
+    this._renderTaxonomyLabels();
+    this._renderCompressedSegmentLabels();
 
     // Re-render date labels if enabled
     if (this.showNodeDates) {
@@ -2777,6 +4069,11 @@ class ForceDirectedVisualization {
 
     // Update drag behavior
     nodeGroups.call(this._addDragBehavior.bind(this));
+
+    if (this.temporalDistanceMode || this.temporalXMode) {
+      this.geometricConstraintSolver.solve(this.nodes);
+      this._onTick();
+    }
 
     // Add mouse and click event handlers
     nodeGroups.select('circle.node-circle')
@@ -2798,22 +4095,24 @@ class ForceDirectedVisualization {
 
         this.hoverHighlightCircle.interrupt();
 
-        if (d.type === 'terminal') {
-          this.hoverHighlightCircle
-            .attr('cx', d.x + this.hoverHighlightXOffset)
-            .attr('cy', d.y + this.hoverHighlightYOffset)
-            .transition()
-            .duration(100)
-            .attr('opacity', this.hoverHighlightOpacity);
-        } else {
-          this.hoverHighlightCircle.attr('opacity', 0);
-        }
+        this.highlightedNodeId = d.id;
+        this.currentHoveredNodeId = d.id;
+        this._updateNodeInteractionStyles();
+        this.hoverHighlightCircle
+          .attr('r', this._getHoverHighlightSize(d))
+          .attr('cx', this._getHoverHighlightPosition(d).x)
+          .attr('cy', this._getHoverHighlightPosition(d).y)
+          .transition()
+          .duration(100)
+          .attr('opacity', this.hoverHighlightOpacity);
       })
       .on('mouseleave', (event, d) => {
         d3.select(event.target).attr('opacity', 0.6);
 
         if (this.currentHoveredNodeId === d.id) {
+          this.highlightedNodeId = null;
           this.currentHoveredNodeId = null;
+          this._updateNodeInteractionStyles();
           this.hoverHighlightCircle
             .interrupt()
             .transition()
@@ -2829,15 +4128,26 @@ class ForceDirectedVisualization {
         }
 
         // Call the optional click handler callback if set
+        this.setSelectedNode(d.id);
         if (typeof this.options.onNodeClick === 'function') {
           this.options.onNodeClick(d, event);
+        }
+      })
+      .on('dblclick', (event, d) => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.setSelectedNode(d.id);
+        if (typeof this.options.onNodeDoubleClick === 'function') {
+          this.options.onNodeDoubleClick(d, event);
         }
       });
 
     this._repromoteHoveredNode(nodeGroups);
+    this._updateNodeInteractionStyles();
 
     // Reheat the retained simulation; alphaTarget (e.g. wind's) is left unchanged.
     this.simulation.alpha(0.3).restart();
+    this.options.onVisibilityChange?.(new Set(this.nodes.map(node => node.id)));
   }
 
   /**
@@ -2850,6 +4160,7 @@ class ForceDirectedVisualization {
 
     const hoveredGroup = nodeGroups.filter(d => d.id === this.currentHoveredNodeId);
     if (hoveredGroup.empty()) {
+      this.highlightedNodeId = null;
       this.currentHoveredNodeId = null;
       if (this.hoverHighlightCircle) {
         this.hoverHighlightCircle.interrupt().attr('opacity', 0);
@@ -2867,6 +4178,66 @@ class ForceDirectedVisualization {
     if (typeof callback === 'function') {
       this.options.onNodeClick = callback;
     }
+  }
+
+  setNodeDoubleClickHandler(callback) {
+    if (typeof callback === 'function') {
+      this.options.onNodeDoubleClick = callback;
+    }
+  }
+
+  setSelectedNode(nodeId) {
+    const next = nodeId == null ? null : String(nodeId);
+    if (this.selectedNodeId === next) return;
+    this.selectedNodeId = next;
+    this._updateNodeInteractionStyles();
+  }
+
+  getSelectedNodeId() {
+    return this.selectedNodeId;
+  }
+
+  _getNodeMarkerColor(node) {
+    if (this.options.viewType === 'taxonomy') {
+      return node.type === 'terminal' ? '#2e7d32' : '#72a635';
+    }
+    if (this.options.viewType === 'phylogeny') {
+      return node.type === 'terminal' ? '#c0394b' : '#8b1e3f';
+    }
+    return node.type === 'terminal' ? '#1d81b0' : '#a0326d';
+  }
+
+  _updateNodeInteractionStyles() {
+    if (!this.g) return;
+    this.g.selectAll('g.node-group')
+      .attr('data-selected', d => String(d.id === this.selectedNodeId))
+      .attr('data-highlighted', d => String(d.id === this.highlightedNodeId));
+    this.g.selectAll('circle.node-circle')
+      .attr('stroke', d => d.id === this.selectedNodeId ? '#172f3d' : null)
+      .attr('stroke-width', d => d.id === this.selectedNodeId ? 3 : null);
+    this.g.selectAll('circle.node-marker')
+      .attr('opacity', d =>
+        d.id === this.selectedNodeId ? 1 :
+          d.id === this.highlightedNodeId ? 0.95 : 0.8
+      );
+  }
+
+  getCompressedSegmentForDestination(nodeId) {
+    const link = this.links.find(item =>
+      item.type === 'compressed' && item.targetId === nodeId
+    );
+    return link?.compressedSegment || null;
+  }
+
+  setLinkClickHandler(callback) {
+    if (typeof callback === 'function') {
+      this.options.onLinkClick = callback;
+    }
+  }
+
+  setVisibilityChangeHandler(callback) {
+    this.options.onVisibilityChange =
+      typeof callback === 'function' ? callback : null;
   }
 
   /**
@@ -2889,8 +4260,19 @@ class ForceDirectedVisualization {
   destroy() {
     if (this.simulation) {
       this.simulation.stop();
+      this.simulation.on('tick', null);
     }
+    if (this.zoom) {
+      this.svg?.on('.zoom', null);
+    }
+    this.options.onNodeClick = null;
+    this.options.onNodeDoubleClick = null;
+    this.options.onDragStart = null;
+    this.options.onDragEnd = null;
     d3.select(`#${this.containerId}`).selectAll('*').remove();
+    this.simulation = null;
+    this.svg = null;
+    this.g = null;
   }
 }
 

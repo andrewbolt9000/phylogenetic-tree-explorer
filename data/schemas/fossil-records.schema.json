@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Fossil Taxa, Specimens, Occurrences, and Geological Ages",
+  "type": "object",
+  "required": ["schemaVersion", "releaseId", "specimens", "occurrences", "ageAssertions"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "releaseId": { "type": "string", "pattern": "^pe:fossil-release:" },
+    "specimens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "taxonConceptId", "sourceLabel", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:sampled-entity:" },
+          "taxonConceptId": { "type": ["string", "null"], "pattern": "^pe:taxon:" },
+          "sourceLabel": { "type": "string", "minLength": 1 },
+          "repository": { "type": ["string", "null"] },
+          "catalogNumber": { "type": ["string", "null"] },
+          "pbdbOccurrenceId": { "type": ["string", "null"] },
+          "provenance": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "occurrences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "pbdbOccurrenceId", "taxonExternalId", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:fossil-occurrence:" },
+          "pbdbOccurrenceId": { "type": "string" },
+          "taxonExternalId": { "type": "string" },
+          "specimenId": { "type": ["string", "null"], "pattern": "^pe:sampled-entity:" },
+          "locality": { "type": ["object", "null"] },
+          "provenance": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ageAssertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subjectType", "subjectId", "interpretation", "unit", "sourceValue", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:taxon-age-assertion:" },
+          "subjectType": { "type": "string", "enum": ["taxon", "occurrence", "specimen"] },
+          "subjectId": { "type": "string" },
+          "interpretation": { "type": "string", "enum": ["first_occurrence", "last_occurrence", "geological_temporal_range", "occurrence_age", "specimen_age"] },
+          "originalUnit": { "type": ["string", "null"] },
+          "unit": { "type": "string", "enum": ["Ma"] },
+          "sourceValue": { "type": ["number", "object"] },
+          "normalizedRange": {
+            "type": "object",
+            "properties": {
+              "lower": { "type": "number", "minimum": 0 },
+              "upper": { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": false
+          },
+          "uncertaintyType": { "type": ["string", "null"] },
+          "provenance": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

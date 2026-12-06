@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Normalized Multi-Source Tetrapod Registry Records",
+  "type": "object",
+  "definitions": {
+    "sourceRef": { "type": "string", "pattern": "^pe:source-occurrence:" },
+    "concept": {
+      "type": "object",
+      "required": ["id", "provider", "providerRelease", "sourceRecordOccurrenceId", "lifecycleStatus", "circumscription"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^pe:taxon:" },
+        "provider": { "type": "string", "minLength": 1 },
+        "providerRelease": { "type": "string", "minLength": 1 },
+        "sourceRecordOccurrenceId": { "$ref": "#/definitions/sourceRef" },
+        "lifecycleStatus": { "type": "string", "enum": ["active", "provisional", "deprecated"] },
+        "extinct": { "type": ["boolean", "null"] },
+        "circumscription": {
+          "type": "object",
+          "required": ["description", "basis"],
+          "properties": {
+            "description": { "type": "string" },
+            "basis": { "type": "string", "minLength": 1 },
+            "evidenceRefs": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "transformations": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": false
+    },
+    "usage": {
+      "type": "object",
+      "required": ["id", "provider", "providerRelease", "sourceRecordOccurrenceId", "sourceRecordId", "scientificName", "rank", "sourceStatus", "status", "mappedConceptId", "mappingStatus"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^pe:name-usage:" },
+        "provider": { "type": "string", "minLength": 1 },
+        "providerRelease": { "type": "string", "minLength": 1 },
+        "sourceRecordOccurrenceId": { "$ref": "#/definitions/sourceRef" },
+        "sourceRecordId": { "type": ["string", "null"] },
+        "scientificName": { "type": "string", "minLength": 1 },
+        "originalScientificName": { "type": ["string", "null"] },
+        "authorship": { "type": ["string", "null"] },
+        "rank": { "type": ["string", "null"] },
+        "sourceStatus": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["accepted", "synonym", "misapplied", "provisional", "unresolved", "rejected", "other"] },
+        "acceptedSourceRecordId": { "type": ["string", "null"] },
+        "acceptedNameUsageId": { "type": ["string", "null"], "pattern": "^pe:name-usage:" },
+        "parentSourceRecordId": { "type": ["string", "null"] },
+        "basionymSourceRecordId": { "type": ["string", "null"] },
+        "sourceNameStatus": { "type": ["string", "null"] },
+        "sourceDatasetRecordId": { "type": ["string", "null"] },
+        "mappedConceptId": { "type": ["string", "null"], "pattern": "^pe:taxon:" },
+        "mappingStatus": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected"] },
+        "classificationPlacementId": { "type": ["string", "null"], "pattern": "^pe:classification-placement:" },
+        "classificationId": { "type": ["string", "null"], "pattern": "^pe:classification:" },
+        "transformations": { "type": "array", "items": { "type": "object" } },
+        "sourceFields": {
+          "type": "object",
+          "description": "Minimal provider fields needed to interpret source relationships and status.",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "externalIdentifier": {
+      "type": "object",
+      "required": ["id", "subjectId", "subjectType", "namespace", "externalId", "provider", "providerRelease", "sourceRecordOccurrenceId"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^pe:external-id:" },
+        "subjectId": { "type": "string" },
+        "subjectType": { "type": "string", "enum": ["taxon", "name_usage"] },
+        "namespace": { "type": "string", "minLength": 1 },
+        "externalId": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "minLength": 1 },
+        "providerRelease": { "type": "string", "minLength": 1 },
+        "sourceField": { "type": ["string", "null"] },
+        "reviewStatus": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected"] },
+        "sourceRecordOccurrenceId": { "$ref": "#/definitions/sourceRef" }
+      },
+      "additionalProperties": false
+    },
+    "placement": {
+      "type": "object",
+      "required": ["id", "classificationId", "releaseId", "sourceRecordOccurrenceId", "subjectId", "subjectType", "parentPlacementId", "rank", "displayName", "reviewStatus"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^pe:classification-placement:" },
+        "classificationId": { "type": "string", "pattern": "^pe:classification:" },
+        "releaseId": { "type": "string", "pattern": "^pe:classification-release:" },
+        "sourceRecordOccurrenceId": { "$ref": "#/definitions/sourceRef" },
+        "subjectId": { "type": "string" },
+        "subjectType": { "type": "string", "enum": ["taxon", "name_usage"] },
+        "parentPlacementId": { "type": ["string", "null"], "pattern": "^pe:classification-placement:" },
+        "sourceParentRecordId": { "type": ["string", "null"] },
+        "sourceRecordId": { "type": ["string", "null"] },
+        "rank": { "type": ["string", "null"] },
+        "displayName": { "type": "string", "minLength": 1 },
+        "sourceNameUsageId": { "type": "string", "pattern": "^pe:name-usage:" },
+        "parentResolution": { "type": "string", "enum": ["resolved_accepted", "resolved_nonaccepted", "missing", "ambiguous", "outside_package", "no_parent", "provider_path_only"] },
+        "reviewStatus": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected"] }
+      },
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["id", "sourceNameUsageId", "candidateNameUsageId", "method", "confidenceCategory", "status", "evidence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^pe:source-mapping:" },
+        "sourceNameUsageId": { "type": "string", "pattern": "^pe:name-usage:" },
+        "candidateNameUsageId": { "type": "string", "pattern": "^pe:name-usage:" },
+        "method": { "type": "string", "enum": ["exact_external_identifier", "exact_name_authorship_rank", "name_only"] },
+        "confidenceCategory": { "type": "string", "enum": ["high_candidate", "provisional", "uncertain"] },
+        "status": { "type": "string", "enum": ["provisional", "unresolved", "rejected"] },
+        "evidence": {
+          "type": "object",
+          "required": ["providers"],
+          "properties": {
+            "nameExact": { "type": "boolean" },
+            "normalizedName": { "type": ["string", "null"] },
+            "originalName": { "type": "object" },
+            "authorshipExact": { "type": "boolean" },
+            "normalizedAuthorship": { "type": "object" },
+            "originalAuthorship": { "type": "object" },
+            "rankExact": { "type": "boolean" },
+            "normalizedRank": { "type": "object" },
+            "originalRank": { "type": "object" },
+            "externalIdentifier": { "type": "string" },
+            "providers": { "type": "array", "items": { "type": "string" } },
+            "providerMultiplicityUncertain": { "type": "boolean" },
+            "distinctConceptCounts": { "type": "object" }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "synonymCandidate": {
+      "type": "object",
+      "required": [
+        "id",
+        "synonymUsageId",
+        "synonymTargetConceptId",
+        "synonymAcceptedUsageId",
+        "candidateAcceptedUsageId",
+        "candidateAcceptedConceptId",
+        "method",
+        "confidenceCategory",
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^pe:synonym-source-mapping:" },
+        "synonymUsageId": { "type": "string", "pattern": "^pe:name-usage:" },
+        "synonymTargetConceptId": { "type": "string", "pattern": "^pe:taxon:" },
+        "synonymAcceptedUsageId": { "type": "string", "pattern": "^pe:name-usage:" },
+        "candidateAcceptedUsageId": { "type": "string", "pattern": "^pe:name-usage:" },
+        "candidateAcceptedConceptId": { "type": "string", "pattern": "^pe:taxon:" },
+        "method": { "type": "string", "const": "synonym_name_to_accepted" },
+        "confidenceCategory": { "type": "string", "enum": ["provisional", "uncertain"] },
+        "status": { "type": "string", "enum": ["provisional", "unresolved"] },
+        "evidence": {
+          "type": "object",
+          "required": [
+            "nameExact",
+            "authorshipExact",
+            "rankExact",
+            "providers",
+            "synonymSourceRecordOccurrenceId",
+            "synonymTargetSourceRecordOccurrenceId",
+            "candidateSourceRecordOccurrenceId",
+            "providerMultiplicityUncertain",
+            "distinctCandidateConceptCounts"
+          ],
+          "properties": {
+            "nameExact": { "type": "boolean" },
+            "normalizedName": { "type": ["string", "null"] },
+            "originalName": { "type": "object" },
+            "authorshipExact": { "type": "boolean" },
+            "normalizedAuthorship": { "type": "object" },
+            "originalAuthorship": { "type": "object" },
+            "rankExact": { "type": "boolean" },
+            "normalizedRank": { "type": "object" },
+            "originalRank": { "type": "object" },
+            "providers": { "type": "array", "items": { "type": "string" } },
+            "synonymProvider": { "type": "string" },
+            "candidateProvider": { "type": "string" },
+            "synonymSourceRecordOccurrenceId": { "$ref": "#/definitions/sourceRef" },
+            "synonymTargetSourceRecordOccurrenceId": { "$ref": "#/definitions/sourceRef" },
+            "candidateSourceRecordOccurrenceId": { "$ref": "#/definitions/sourceRef" },
+            "providerMultiplicityUncertain": { "type": "boolean" },
+            "distinctCandidateConceptCounts": { "type": "object" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "concepts": { "type": "array", "items": { "$ref": "#/definitions/concept" } },
+    "nameUsages": { "type": "array", "items": { "$ref": "#/definitions/usage" } },
+    "externalIdentifiers": { "type": "array", "items": { "$ref": "#/definitions/externalIdentifier" } },
+    "placements": { "type": "array", "items": { "$ref": "#/definitions/placement" } },
+    "candidateCorrespondences": { "type": "array", "items": { "$ref": "#/definitions/candidate" } },
+    "synonymCandidateCorrespondences": { "type": "array", "items": { "$ref": "#/definitions/synonymCandidate" } }
+  }
+}

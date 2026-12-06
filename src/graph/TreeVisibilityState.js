@@ -282,6 +282,40 @@ class TreeVisibilityState {
     };
   }
 
+  restoreVisibilityState(snapshot) {
+    if (!snapshot || typeof snapshot !== 'object') return false;
+    const nodeIds = this.graph.getNodes();
+    const visibleNodeIds = new Set(
+      (Array.isArray(snapshot.visibleNodeIds)
+        ? snapshot.visibleNodeIds
+        : [...(snapshot.visibleNodeIds || [])]
+      ).filter(nodeId => nodeIds.has(nodeId))
+    );
+    const collapsedNodeIds = new Set(
+      (Array.isArray(snapshot.collapsedNodeIds)
+        ? snapshot.collapsedNodeIds
+        : [...(snapshot.collapsedNodeIds || [])]
+      ).filter(nodeId => visibleNodeIds.has(nodeId) && nodeIds.has(nodeId))
+    );
+    if (!visibleNodeIds.has(this.rootNodeId)) visibleNodeIds.add(this.rootNodeId);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const nodeId of visibleNodeIds) {
+        if (nodeId === this.rootNodeId) continue;
+        const parentId = this.graph.getParent(nodeId);
+        if (!parentId || !visibleNodeIds.has(parentId)) {
+          visibleNodeIds.delete(nodeId);
+          collapsedNodeIds.delete(nodeId);
+          changed = true;
+        }
+      }
+    }
+    this.visibleNodeIds = visibleNodeIds;
+    this.collapsedNodeIds = collapsedNodeIds;
+    return true;
+  }
+
   /**
    * Check if the visible topology is valid: every visible non-root node has a visible parent.
    * Used for testing/validation only.

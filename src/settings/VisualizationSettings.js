@@ -11,17 +11,17 @@
  */
 
 // Must match the <option> values of #dataset-selector in index.html.
-const DATASET_IDS = ['mammals', 'animals', 'mammals-600', 'tetrapods'];
-
-// Formats with the conventional fixed precision unless that would lose information.
-function formatNumber(value, digits) {
-  const fixed = value.toFixed(digits);
-  return Number(fixed) === value ? fixed : String(value);
-}
+const DATASET_IDS = ['mammals', 'animals', 'mammals-600', 'tetrapods', 'working-314', 'idealized-cladovision', 'col-base-taxonomy'];
+const SETTINGS_SCHEMA_VERSION = '2.3';
+const SUPPORTED_YAML_VERSIONS = new Set(['1.0', '2.0', '2.1', '2.2', '2.3']);
 
 class VisualizationSettings {
   static get DATASET_IDS() {
     return [...DATASET_IDS];
+  }
+
+  static getDefaultTemporalInterpretation(dataset) {
+    return dataset === 'idealized-cladovision' ? 'stored_age_ma' : 'adjusted';
   }
 
   constructor() {
@@ -35,7 +35,7 @@ class VisualizationSettings {
    */
   static getDefaults() {
     return {
-      version: '1.0',
+      version: SETTINGS_SCHEMA_VERSION,
 
       // Dataset and tree manipulation
       dataset: 'mammals',             // Dataset loaded by default (see DATASET_IDS)
@@ -50,6 +50,38 @@ class VisualizationSettings {
       topologyRepulsionX: 0,           // Topology repulsion master control (UI 0-100, internal 0-10)
       topologyRepulsionA: 10,          // Topology repulsion baseline/offset (UI 0-100, internal 0-10)
       topologyRepulsionB: 10,          // Topology repulsion force scale (UI 0-100, internal 0-10)
+      topologyFalloffModel: 'inverse',
+      topologyDistanceMin: 1,
+      topologyDistanceMax: 256,
+      topologyForceMin: 0,
+      topologyForceMax: 1000,
+      topologyForceBase: 1,
+      topologyForceMultiplier: 1,
+      topologyLinearEnd: 0,
+      topologyExponentialDecay: 2,
+      topologyPowerExponent: 2,
+      topologyPowerScale: 1,
+      topologyInverseSquareScale: 1,
+      topologyInverseSquareOffset: 0,
+      topologyLogisticMidpoint: 0.5,
+      topologyLogisticSteepness: 10,
+      linkDistance: 30,
+      chargeDistanceMin: 0,
+      chargeDistanceMax: 100000,
+      chargeTheta: 0.9,
+      collisionRadiusInternal: 6,
+      collisionRadiusLeaf: 8,
+      collisionStrength: 1,
+      spawnDisplacementMin: 4,
+      spawnDisplacementMax: 14,
+      temporalDistanceMode: false,
+      temporalXMode: false,
+      temporalDistanceInterpretation: 'adjusted',
+      temporalPixelsPerUnit: 1,
+      temporalDistanceMin: 1,
+      temporalDistanceMax: 500,
+      temporalZeroPolicy: 'useMinimumNumericalConstraint',
+      temporalMissingPolicy: 'preserveTopology',
 
       // Appearance parameters
       backgroundWhiteLevel: 0,        // Background color blend (0=#e8f4f8 light blue, 100=#ffffff white)
@@ -60,6 +92,9 @@ class VisualizationSettings {
 
       // Silhouette parameters
       silhouetteSizePercent: 100,     // Size relative to default (30-300%)
+      descendantRepresentativeCount: 3,
+      descendantRepresentativeImageSizePercent: 80,
+      descendantRepresentativeCircleRadius: 24,
       silhouetteXOffset: 0,           // Horizontal offset in pixels (-100 to 100)
       silhouetteYOffset: 0,           // Vertical offset in pixels (-100 to 100)
       silhouetteGrayscale: 50,        // Grayscale amount (0-100, 0=black, 100=white)
@@ -75,6 +110,8 @@ class VisualizationSettings {
 
       // Toggle parameters
       showNodeDates: true,            // Display divergence age estimates
+      showTaxonomyLabels: true,       // Display taxonomy correspondence labels
+      reducedTreeView: false,         // Compress safe unary chains in the display
       nodeDateFontSize: 8,            // Independent font size for node date labels (6-16px)
       showSpeciesEstablishmentDates: false,  // Display species/taxon establishment/description dates (placeholder, data not yet available)
       showAncestralLabels: false,     // Display clade names on ancestral nodes
@@ -96,6 +133,8 @@ class VisualizationSettings {
 
       // Hover highlight settings
       hoverHighlightSize: 15,         // Radius of hover highlight circle (0-200px)
+      taxonomySpeciesHoverHighlightSize: 15,
+      taxonomyAncestorHoverHighlightSize: 15,
       hoverHighlightXOffset: 0,       // Horizontal offset in pixels (-50 to 50)
       hoverHighlightYOffset: 0,       // Vertical offset in pixels (-50 to 50)
       hoverHighlightOpacity: 70,      // Opacity of hover highlight (0-100%)
@@ -136,6 +175,31 @@ class VisualizationSettings {
     }
 
     const validated = this.validateSetting(key, value);
+    if ((key === 'temporalDistanceMode' || key === 'temporalXMode')
+      && validated === true) {
+      const counterpart = key === 'temporalDistanceMode'
+        ? 'temporalXMode'
+        : 'temporalDistanceMode';
+      const proposed = {
+        ...this.settings,
+        [key]: true,
+        [counterpart]: false,
+      };
+      VisualizationSettings.validateConfiguration(proposed);
+      let changed = false;
+      if (this.settings[key] !== true) {
+        this.settings[key] = true;
+        changed = true;
+      }
+      if (this.settings[counterpart] !== false) {
+        this.settings[counterpart] = false;
+        changed = true;
+      }
+      if (changed) this.notifyListeners();
+      return changed;
+    }
+    const proposed = { ...this.settings, [key]: validated };
+    VisualizationSettings.validateConfiguration(proposed);
     if (this.settings[key] !== validated) {
       this.settings[key] = validated;
       this.notifyListeners();
@@ -157,6 +221,8 @@ class VisualizationSettings {
       }
       validated[key] = this.validateSetting(key, value);
     }
+    const proposed = { ...this.settings, ...validated };
+    VisualizationSettings.validateConfiguration(proposed);
 
     // Then update all
     let changed = false;
@@ -186,6 +252,12 @@ class VisualizationSettings {
    * Returns the validated (and possibly bounded) value.
    */
   validateSetting(key, value) {
+    if (key === 'spawnDisplacementMin' && Number(value) < 0) {
+      throw new Error('Minimum spawn displacement must be nonnegative');
+    }
+    if (key === 'spawnDisplacementMax' && Number(value) <= 0) {
+      throw new Error('Maximum spawn displacement must be greater than zero');
+    }
     const schema = this.getSchema();
     if (!(key in schema)) {
       throw new Error(`Unknown setting: ${key}`);
@@ -235,6 +307,38 @@ class VisualizationSettings {
     return validated;
   }
 
+  static validateConfiguration(settings) {
+    if (settings.temporalDistanceMode === true
+      && settings.temporalXMode === true) {
+      throw new Error('Temporal distance and time-locked X modes are mutually exclusive');
+    }
+    if (settings.topologyDistanceMax <= settings.topologyDistanceMin) {
+      throw new Error('Maximum topology distance must be greater than minimum topology distance');
+    }
+    if (settings.topologyForceMax < settings.topologyForceMin) {
+      throw new Error('Maximum force must be greater than or equal to minimum force');
+    }
+    if (settings.chargeDistanceMax < settings.chargeDistanceMin) {
+      throw new Error('Many-body maximum distance must be greater than or equal to minimum distance');
+    }
+    if (settings.spawnDisplacementMin < 0) {
+      throw new Error('Minimum spawn displacement must be nonnegative');
+    }
+    if (settings.spawnDisplacementMax < settings.spawnDisplacementMin) {
+      throw new Error('Maximum spawn displacement must be greater than or equal to minimum displacement');
+    }
+    if (settings.spawnDisplacementMax === 0) {
+      throw new Error('Maximum spawn displacement must be greater than zero');
+    }
+    if (settings.temporalDistanceMax < settings.temporalDistanceMin) {
+      throw new Error('Maximum temporal distance must be greater than or equal to minimum temporal distance');
+    }
+    if (settings.temporalPixelsPerUnit <= 0) {
+      throw new Error('Temporal pixels per unit must be greater than zero');
+    }
+    return settings;
+  }
+
   /**
    * Get the schema defining all valid settings.
    * Each entry specifies type, bounds, description, and UI category.
@@ -243,7 +347,8 @@ class VisualizationSettings {
     return {
       version: {
         type: 'string',
-        description: 'Settings format version',
+        default: SETTINGS_SCHEMA_VERSION,
+        description: 'Settings schema version',
         category: 'metadata',
       },
 
@@ -272,6 +377,59 @@ class VisualizationSettings {
         default: 300,
         description: 'Repulsion strength for non-leaf nodes',
         category: 'forces',
+      },
+      topologyFalloffModel: {
+        type: 'string', enum: ['inverse', 'linear', 'exponential', 'power', 'inverseSquare', 'logistic'],
+        default: 'inverse', description: 'Topology repulsion distance falloff model', category: 'forceLayout',
+      },
+      topologyDistanceMin: { type: 'number', min: 0.01, max: 1000, default: 1, description: 'Minimum effective topology distance', category: 'forceLayout' },
+      topologyDistanceMax: { type: 'number', min: 0.02, max: 10000, default: 256, description: 'Maximum effective topology distance', category: 'forceLayout' },
+      topologyForceMin: { type: 'number', min: 0, max: 1000, default: 0, description: 'Minimum topology force magnitude', category: 'forceLayout' },
+      topologyForceMax: { type: 'number', min: 0, max: 1000, default: 1000, description: 'Maximum topology force magnitude', category: 'forceLayout' },
+      topologyForceBase: { type: 'number', min: 0, max: 100, default: 1, description: 'Base topology force magnitude', category: 'forceLayout' },
+      topologyForceMultiplier: { type: 'number', min: 0, max: 100, default: 1, description: 'Topology force multiplier', category: 'forceLayout' },
+      topologyLinearEnd: { type: 'number', min: 0, max: 1, default: 0, description: 'Linear falloff at maximum distance', category: 'forceLayout' },
+      topologyExponentialDecay: { type: 'number', min: 0, max: 50, default: 2, description: 'Exponential decay coefficient', category: 'forceLayout' },
+      topologyPowerExponent: { type: 'number', min: 0.05, max: 20, default: 2, description: 'Power-law exponent', category: 'forceLayout' },
+      topologyPowerScale: { type: 'number', min: 0, max: 1000, default: 1, description: 'Power-law scale', category: 'forceLayout' },
+      topologyInverseSquareScale: { type: 'number', min: 0, max: 10000, default: 1, description: 'Inverse-square scale', category: 'forceLayout' },
+      topologyInverseSquareOffset: { type: 'number', min: 0, max: 1000, default: 0, description: 'Inverse-square distance offset', category: 'forceLayout' },
+      topologyLogisticMidpoint: { type: 'number', min: 0, max: 1, default: 0.5, description: 'Logistic normalized-distance midpoint', category: 'forceLayout' },
+      topologyLogisticSteepness: { type: 'number', min: 0.01, max: 100, default: 10, description: 'Logistic transition steepness', category: 'forceLayout' },
+      linkDistance: { type: 'number', min: 1, max: 1000, default: 30, description: 'Preferred D3 link equilibrium distance in pixels', category: 'forceLayout' },
+      chargeDistanceMin: { type: 'number', min: 0, max: 1000, default: 0, description: 'D3 many-body minimum distance in pixels', category: 'forceLayout' },
+      chargeDistanceMax: { type: 'number', min: 1, max: 100000, default: 100000, description: 'D3 many-body maximum distance in pixels; 100000 is effectively unbounded', category: 'forceLayout' },
+      chargeTheta: { type: 'number', min: 0, max: 1, default: 0.9, description: 'Barnes-Hut theta accuracy/performance threshold', category: 'forceLayout' },
+      collisionRadiusInternal: { type: 'number', min: 0, max: 200, default: 6, description: 'Internal-node collision radius in pixels', category: 'forceLayout' },
+      collisionRadiusLeaf: { type: 'number', min: 0, max: 200, default: 8, description: 'Leaf collision radius in pixels', category: 'forceLayout' },
+      collisionStrength: { type: 'number', min: 0, max: 1, default: 1, description: 'D3 collision correction strength', category: 'forceLayout' },
+      spawnDisplacementMin: { type: 'number', min: 0, max: 500, default: 4, description: 'Minimum initial distance from a newly revealed node parent in pixels', category: 'forceLayout' },
+      spawnDisplacementMax: { type: 'number', min: 0.01, max: 500, default: 14, description: 'Maximum initial distance from a newly revealed node parent in pixels', category: 'forceLayout' },
+      temporalDistanceMode: { type: 'boolean', default: false, description: 'Use resolved temporal differences as exact geometric edge constraints', category: 'forceLayout' },
+      temporalXMode: { type: 'boolean', default: false, description: 'Lock eligible node X coordinates to their exact resolved temporal positions', category: 'forceLayout' },
+      temporalDistanceInterpretation: {
+        type: 'string',
+        enum: ['adjusted', 'source_reported', 'conditional_position', 'stored_age_ma'],
+        default: 'adjusted',
+        description: 'Selected scientific interpretation for temporal link distances',
+        category: 'forceLayout',
+      },
+      temporalPixelsPerUnit: { type: 'number', min: 0.01, max: 10000, default: 1, description: 'Pixels per resolved temporal unit', category: 'forceLayout' },
+      temporalDistanceMin: { type: 'number', min: 0, max: 10000, default: 1, description: 'Legacy temporal minimum retained for YAML compatibility; ignored by rigid constraints', category: 'forceLayout' },
+      temporalDistanceMax: { type: 'number', min: 0.01, max: 10000, default: 500, description: 'Legacy temporal maximum retained for YAML compatibility; ignored by rigid constraints', category: 'forceLayout' },
+      temporalZeroPolicy: {
+        type: 'string',
+        enum: ['useMinimumNumericalConstraint', 'preserveZero'],
+        default: 'useMinimumNumericalConstraint',
+        description: 'Legacy zero policy retained for YAML compatibility; rigid constraints always preserve genuine zero',
+        category: 'forceLayout',
+      },
+      temporalMissingPolicy: {
+        type: 'string',
+        enum: ['preserveTopology'],
+        default: 'preserveTopology',
+        description: 'Missing or invalid links preserve topology without an ordinary spring target',
+        category: 'forceLayout',
       },
       leafCharge: {
         type: 'integer',
@@ -342,7 +500,7 @@ class VisualizationSettings {
       edgeThickness: {
         type: 'number',
         min: 0.5,
-        max: 11,
+        max: 32,
         default: 1.5,
         description: 'Stroke width of phylogenetic edges',
         category: 'appearance',
@@ -379,6 +537,30 @@ class VisualizationSettings {
         max: 300,
         default: 100,
         description: 'Silhouette size relative to default (%)',
+        category: 'silhouettes',
+      },
+      descendantRepresentativeCount: {
+        type: 'integer',
+        min: 0,
+        max: 12,
+        default: 3,
+        description: 'Number of verified descendant images shown around higher-rank taxonomy nodes',
+        category: 'silhouettes',
+      },
+      descendantRepresentativeImageSizePercent: {
+        type: 'integer',
+        min: 30,
+        max: 200,
+        default: 80,
+        description: 'Descendant representative image size relative to its base (%)',
+        category: 'silhouettes',
+      },
+      descendantRepresentativeCircleRadius: {
+        type: 'number',
+        min: 0,
+        max: 200,
+        default: 24,
+        description: 'Radius of the descendant representative image circle in pixels',
         category: 'silhouettes',
       },
       silhouetteXOffset: {
@@ -419,6 +601,18 @@ class VisualizationSettings {
         type: 'boolean',
         default: true,
         description: 'Display divergence age estimates on nodes',
+        category: 'controls',
+      },
+      showTaxonomyLabels: {
+        type: 'boolean',
+        default: true,
+        description: 'Display taxonomy correspondence labels on nodes',
+        category: 'controls',
+      },
+      reducedTreeView: {
+        type: 'boolean',
+        default: false,
+        description: 'Display a reversible reduced view of safe unary chains',
         category: 'controls',
       },
       nodeDateFontSize: {
@@ -561,6 +755,22 @@ class VisualizationSettings {
         description: 'Radius of the hover highlight circle in pixels',
         category: 'appearance',
       },
+      taxonomySpeciesHoverHighlightSize: {
+        type: 'integer',
+        min: 0,
+        max: 200,
+        default: 15,
+        description: 'Radius of the hover highlight circle for taxonomy species leaves',
+        category: 'appearance',
+      },
+      taxonomyAncestorHoverHighlightSize: {
+        type: 'integer',
+        min: 0,
+        max: 200,
+        default: 15,
+        description: 'Radius of the hover highlight circle for non-species taxonomy nodes',
+        category: 'appearance',
+      },
       hoverHighlightXOffset: {
         type: 'integer',
         min: -50,
@@ -650,78 +860,47 @@ class VisualizationSettings {
    * Export settings as a YAML string.
    */
   toYAML() {
+    const categoryTitles = {
+      dataset: 'DATASET',
+      treeManipulation: 'TREE MANIPULATION',
+      forces: 'FORCES',
+      forceLayout: 'FORCE LAYOUT & SPACING',
+      appearance: 'APPEARANCE',
+      silhouettes: 'SILHOUETTES',
+      controls: 'TOGGLES',
+      metadata: null,
+    };
+    const grouped = new Map();
+    for (const [key, spec] of Object.entries(VisualizationSettings.getSchema())) {
+      if (key === 'version') continue;
+      const category = spec.category || 'settings';
+      if (!grouped.has(category)) grouped.set(category, []);
+      grouped.get(category).push([key, spec]);
+    }
     const lines = [
       '# PhyloExplorer Visualization Settings',
-      `# Version: ${this.settings.version}`,
+      `# Version: ${SETTINGS_SCHEMA_VERSION}`,
+      '# Version 1.0 files remain supported; missing version-2 fields use current defaults.',
       '# Generated at: ' + new Date().toISOString(),
-      '',
-      '# DATASET',
-      `dataset: ${this.settings.dataset}  # Dataset loaded by default (${DATASET_IDS.join(', ')})`,
-      '',
-      '# TREE MANIPULATION',
-      `maxSampledSpecies: ${this.settings.maxSampledSpecies}  # Maximum leaves in a fresh Alt-click sample (1-50)`,
-      '',
-      '# FORCES',
-      `charge: ${this.settings.charge}  # Repulsion strength for non-leaf nodes (0-1500)`,
-      `leafCharge: ${this.settings.leafCharge}  # Repulsion strength for leaf/terminal nodes (0-1500)`,
-      `linkStrength: ${formatNumber(this.settings.linkStrength, 2)}  # Link stiffness (0-1)`,
-      `rootLinkStrength: ${this.settings.rootLinkStrength}  # Root-proximity modifier (UI 0-2000, internal 0-20 via /100)`,
-      `ageLinkStrength: ${formatNumber(this.settings.ageLinkStrength, 2)}  # Age-based modifier (UI 0-500, per Ma)`,
-      `topologyRepulsionX: ${this.settings.topologyRepulsionX}  # Master control; 0 disables (UI 0-100, internal 0-10)`,
-      `topologyRepulsionA: ${this.settings.topologyRepulsionA}  # Baseline offset (UI 0-100, internal 0-10)`,
-      `topologyRepulsionB: ${this.settings.topologyRepulsionB}  # Force scale (UI 0-100, internal 0-10)`,
-      `lockRootPosition: ${this.settings.lockRootPosition}  # Keep root fixed in place`,
-      `windDirection: ${this.settings.windDirection}  # Wind direction (0-360°, 0=right, 90=down, 180=left, 270=up)`,
-      `windStrength: ${this.settings.windStrength}  # Wind force (UI 0-2000, internal 0-1.0 via /2000; 0 disables)`,
-      `velocityDecay: ${formatNumber(this.settings.velocityDecay, 2)}  # Friction on node velocity (0.05-0.9)`,
-      `alphaDecay: ${formatNumber(this.settings.alphaDecay, 3)}  # Simulation cooling rate (0.001-0.1)`,
-      '',
-      '# APPEARANCE',
-      `backgroundWhiteLevel: ${this.settings.backgroundWhiteLevel}  # Background color blend (0=light blue #e8f4f8, 100=white #ffffff)`,
-      `edgeThickness: ${formatNumber(this.settings.edgeThickness, 2)}  # Stroke width (0.5-11)`,
-      `nodeCircleSize: ${formatNumber(this.settings.nodeCircleSize, 2)}  # Node circle radius (0.5-8)`,
-      `graphFontSize: ${this.settings.graphFontSize}  # Node label font (8-38px)`,
-      `sidebarFontSize: ${this.settings.sidebarFontSize}  # Sidebar font (10-24px)`,
-      `rootProximityWeighting: ${formatNumber(this.settings.rootProximityWeighting, 2)}  # Edge thickness near root (0-1)`,
-      `edgeElasticityC: ${formatNumber(this.settings.edgeElasticityC, 2)}  # Root elasticity adjustment (0-10)`,
-      '',
-      '# SILHOUETTES',
-      `silhouetteSizePercent: ${this.settings.silhouetteSizePercent}  # Size relative to default (30-300%)`,
-      `silhouetteXOffset: ${this.settings.silhouetteXOffset}  # Horizontal offset (px)`,
-      `silhouetteYOffset: ${this.settings.silhouetteYOffset}  # Vertical offset (px)`,
-      `silhouetteGrayscale: ${this.settings.silhouetteGrayscale}  # Grayscale (0-100, 0=black, 100=white)`,
-      `silhouetteOpacity: ${formatNumber(this.settings.silhouetteOpacity, 2)}  # Opacity (0-1)`,
-      '',
-      '# GRID',
-      `showGrid: ${this.settings.showGrid}  # Display the background grid`,
-      `gridSpacing: ${this.settings.gridSpacing}  # Distance between minor lines (10-200 px)`,
-      `gridMinorLineWidth: ${formatNumber(this.settings.gridMinorLineWidth, 2)}  # Minor line width (0.25-5 px)`,
-      `gridMediumLineWidth: ${formatNumber(this.settings.gridMediumLineWidth, 2)}  # Medium line width (0.25-5 px)`,
-      `gridMajorLineWidth: ${formatNumber(this.settings.gridMajorLineWidth, 2)}  # Major line width (0.25-5 px)`,
-      `gridOpacity: ${formatNumber(this.settings.gridOpacity, 2)}  # Grid opacity (0-1)`,
-      '',
-      '# HOVER HIGHLIGHT',
-      `hoverHighlightSize: ${this.settings.hoverHighlightSize}  # Highlight circle radius (0-200px)`,
-      `hoverHighlightXOffset: ${this.settings.hoverHighlightXOffset}  # Horizontal offset (px)`,
-      `hoverHighlightYOffset: ${this.settings.hoverHighlightYOffset}  # Vertical offset (px)`,
-      `hoverHighlightOpacity: ${this.settings.hoverHighlightOpacity}  # Highlight opacity (0-100%)`,
-      '',
-      '# TEXT BACKGROUNDS',
-      `textBackgroundYOffset: ${this.settings.textBackgroundYOffset}  # Vertical offset of text backgrounds (px)`,
-      `textBackgroundHeight: ${formatNumber(this.settings.textBackgroundHeight, 1)}  # Height multiplier (0.5-2.0)`,
-      '',
-      '# SILHOUETTE SHADOWS',
-      `silhouetteShadowEnabled: ${this.settings.silhouetteShadowEnabled}  # Display shadow effects`,
-      `silhouetteShadowXOffset: ${this.settings.silhouetteShadowXOffset}  # Horizontal offset (px)`,
-      `silhouetteShadowYOffset: ${this.settings.silhouetteShadowYOffset}  # Vertical offset (px)`,
-      `silhouetteShadowOpacity: ${formatNumber(this.settings.silhouetteShadowOpacity, 2)}  # Shadow opacity (0-1)`,
-      '',
-      '# TOGGLES',
-      `showNodeDates: ${this.settings.showNodeDates}  # Show divergence estimates`,
-      `nodeDateFontSize: ${this.settings.nodeDateFontSize}  # Node date font size (6-16px)`,
-      `showSpeciesEstablishmentDates: ${this.settings.showSpeciesEstablishmentDates}  # Show species establishment dates (data pending)`,
-      `showAncestralLabels: ${this.settings.showAncestralLabels}  # Show clade names`,
     ];
+
+    for (const [category, entries] of grouped) {
+      const title = categoryTitles[category]
+        || category.replace(/([A-Z])/g, ' $1').toUpperCase();
+      lines.push('', `# ${title}`);
+      for (const [key, spec] of entries) {
+        const value = this.settings[key];
+        const scalar = typeof value === 'number'
+          ? (spec.type === 'integer' ? String(value) : String(value))
+          : String(value);
+        const range = spec.min !== undefined && spec.max !== undefined
+          ? `; range ${spec.min}..${spec.max}`
+          : spec.enum
+            ? `; values ${spec.enum.join(', ')}`
+            : '';
+        lines.push(`${key}: ${scalar}  # ${spec.description}${range}; default ${spec.default}`);
+      }
+    }
 
     return lines.join('\n');
   }
@@ -730,14 +909,19 @@ class VisualizationSettings {
    * Parse settings from YAML string.
    * Returns an object with parsed settings, or throws on error.
    */
-  static parseYAML(yamlString) {
+  static parseYAMLDocument(yamlString) {
     const settings = {};
     const lines = yamlString.split('\n');
     const schema = VisualizationSettings.getSchema();
+    const unsupported = [];
+    const malformed = [];
+    const seen = new Set();
+    let version = '1.0';
 
     for (const line of lines) {
-      // Skip comments and empty lines
       const trimmed = line.trim();
+      const versionMatch = /^#\s*Version:\s*([^\s#]+)/i.exec(trimmed);
+      if (versionMatch) version = versionMatch[1];
       if (!trimmed || trimmed.startsWith('#')) {
         continue;
       }
@@ -745,11 +929,16 @@ class VisualizationSettings {
       // Parse key: value
       const colonIndex = trimmed.indexOf(':');
       if (colonIndex === -1) {
-        continue; // Skip malformed lines
+        malformed.push(`Malformed line: ${trimmed}`);
+        continue;
       }
 
       const key = trimmed.substring(0, colonIndex).trim();
       const valueStr = trimmed.substring(colonIndex + 1).trim();
+      if (!key || !valueStr) {
+        malformed.push(`Malformed setting: ${trimmed}`);
+        continue;
+      }
 
       // Remove inline comments
       let value = valueStr;
@@ -758,10 +947,15 @@ class VisualizationSettings {
         value = valueStr.substring(0, commentIndex).trim();
       }
 
-      // Skip if not a known setting
       if (!(key in schema)) {
+        unsupported.push(key);
         continue;
       }
+      if (seen.has(key)) {
+        malformed.push(`Duplicate setting: ${key}`);
+        continue;
+      }
+      seen.add(key);
 
       // Parse value based on type
       const spec = schema[key];
@@ -783,7 +977,11 @@ class VisualizationSettings {
       }
     }
 
-    return settings;
+    return { settings, version, unsupported, malformed };
+  }
+
+  static parseYAML(yamlString) {
+    return VisualizationSettings.parseYAMLDocument(yamlString).settings;
   }
 
   /**
@@ -793,23 +991,9 @@ class VisualizationSettings {
    * Handles backward compatibility for new settings like leafCharge.
    */
   loadFromYAML(yamlString) {
-    // Parse YAML
-    const parsed = VisualizationSettings.parseYAML(yamlString);
-
-    // Backward compatibility: if leafCharge is not in YAML but charge is,
-    // use charge value for leafCharge (preserves old behavior)
-    if (!('leafCharge' in parsed) && 'charge' in parsed) {
-      parsed.leafCharge = parsed.charge;
-    }
-
-    // Validate all parsed values
-    const validated = {};
-    for (const [key, value] of Object.entries(parsed)) {
-      validated[key] = this.validateSetting(key, value);
-    }
-
-    // Update settings
-    this.updateSettings(validated);
+    const { settings, errors } = this.prepareImport(yamlString, this.getDefaults());
+    if (errors.length) throw new Error(errors.join('\n'));
+    this.updateSettings(settings);
   }
 
   /**
@@ -823,15 +1007,35 @@ class VisualizationSettings {
    * @returns {{settings: Object, errors: string[]}}
    */
   prepareImport(yamlString, baseSettings = this.getDefaults()) {
-    const parsed = VisualizationSettings.parseYAML(yamlString);
-
-    // Same leafCharge backward compatibility as loadFromYAML.
-    if (!('leafCharge' in parsed) && 'charge' in parsed) {
-      parsed.leafCharge = parsed.charge;
+    const document = VisualizationSettings.parseYAMLDocument(yamlString);
+    const parsed = document.settings;
+    const errors = [...document.malformed];
+    if (!SUPPORTED_YAML_VERSIONS.has(document.version)) {
+      errors.push(`Unsupported YAML version ${document.version}; supported versions: ${[...SUPPORTED_YAML_VERSIONS].join(', ')}`);
+    }
+    if (document.unsupported.length) {
+      errors.push(`Unsupported setting(s): ${[...new Set(document.unsupported)].join(', ')}`);
     }
 
-    const settings = { ...baseSettings };
-    const errors = [];
+    if (document.version === '1.0'
+      && !('leafCharge' in parsed)
+      && 'charge' in parsed) {
+      parsed.leafCharge = parsed.charge;
+    }
+    if ('hoverHighlightSize' in parsed) {
+      if (!('taxonomySpeciesHoverHighlightSize' in parsed)) {
+        parsed.taxonomySpeciesHoverHighlightSize = parsed.hoverHighlightSize;
+      }
+      if (!('taxonomyAncestorHoverHighlightSize' in parsed)) {
+        parsed.taxonomyAncestorHoverHighlightSize = parsed.hoverHighlightSize;
+      }
+    }
+
+    const settings = {
+      ...this.getDefaults(),
+      ...baseSettings,
+      version: SETTINGS_SCHEMA_VERSION,
+    };
     for (const [key, value] of Object.entries(parsed)) {
       try {
         settings[key] = this.validateSetting(key, value);
@@ -840,7 +1044,15 @@ class VisualizationSettings {
       }
     }
 
-    return { settings, errors };
+    if (!errors.length) {
+      try {
+        VisualizationSettings.validateConfiguration(settings);
+      } catch (error) {
+        errors.push(`Configuration: ${error.message}`);
+      }
+    }
+
+    return { settings, version: document.version, errors };
   }
 
   /**

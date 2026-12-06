@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Taxonomy-Phylogeny Correspondence Set",
+  "type": "object",
+  "required": ["schemaVersion", "mappingSetId", "versionId", "hypothesisId", "phylogenyVersionId", "registrySnapshotId", "assertions"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "mappingSetId": { "type": "string", "pattern": "^pe:taxonomy-phylogeny-mapping-set:" },
+    "versionId": { "type": "string", "pattern": "^pe:taxonomy-phylogeny-mapping-set-version:" },
+    "hypothesisId": { "type": "string", "pattern": "^(pe:phylogeny-hypothesis:|phylo_)" },
+    "phylogenyVersionId": { "type": "string", "minLength": 1 },
+    "registrySnapshotId": { "type": "string", "pattern": "^pe:registry-snapshot:" },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "conceptId", "nodeId", "relationshipType", "status", "scope", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:taxonomy-phylogeny-mapping:" },
+          "conceptId": { "type": "string", "pattern": "^pe:taxon:" },
+          "nodeId": { "type": "string", "minLength": 1 },
+          "relationshipType": { "type": "string", "enum": ["terminal_representation", "clade_correspondence", "node_association"] },
+          "status": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected"] },
+          "scope": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "array", "items": { "type": "object" } },
+          "reviewHistory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "status", "reviewer", "reviewedAt", "rationale"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^pe:taxonomy-phylogeny-review-event:" },
+                "status": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected"] },
+                "reviewer": { "type": "string", "minLength": 1 },
+                "reviewedAt": { "type": "string", "minLength": 20 },
+                "rationale": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "provenance": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

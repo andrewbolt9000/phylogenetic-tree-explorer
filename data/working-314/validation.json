@@ -1,0 +1,25 @@
+{
+  "selected_terminals": 314,
+  "projected_nodes": 2376,
+  "root_count": 1,
+  "unary_nodes": 1749,
+  "retained_polytomies": 0,
+  "root_to_tip_paths_verified": 314,
+  "source_tree_unchanged": true,
+  "eligible_by_group": {
+    "Mammal": 149,
+    "Bird": 72,
+    "Reptile": 51,
+    "Amphibian": 42
+  },
+  "selected_by_group": {
+    "Mammal": 149,
+    "Bird": 72,
+    "Reptile": 51,
+    "Amphibian": 42
+  },
+  "locally_available_images": 53,
+  "discarded_source_tree_terminals": 24602,
+  "unselected_tree_terminals_remaining": 0,
+  "terminal_multifurcations_retained": 0
+}

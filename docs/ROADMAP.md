@@ -579,13 +579,14 @@ Implement the time-constrained layout, where X positions are determined by diver
 The following milestones are planned for expansion after the initial release:
 
 ### Milestone 9: Multiple Phylogenetic Hypotheses
-- Add support for loading and switching between multiple phylogenetic hypotheses.
-- Hypothesis selector UI.
-- MRCA and other operations respect the selected hypothesis.
+- Add support for loading and switching between multiple independent dated phylogenetic hypotheses.
+- Hypothesis selector UI with exact hypothesis and dataset-version context.
+- MRCA and other operations respect the selected hypothesis and do not alter topology across hypotheses.
+- Independent provider classifications remain separate from hypothesis selection.
 
 ### Milestone 10: Extended Taxon Groups
 - Add non-mammalian taxa (birds, reptiles, amphibians, fish).
-- Support for multiple independent trees or combined dataset.
+- Support source-faithful datasets without combining independent classifications or forcing phylogenetic hypotheses to reproduce one classification.
 
 ### Milestone 11: PhyloPic Integration
 - Fetch and cache PhyloPic silhouettes.
@@ -601,6 +602,25 @@ The following milestones are planned for expansion after the initial release:
 - Phylogenetic distance matrices.
 - Speciation and extinction rate analysis.
 - Cladogram export (Newick, Nexus formats).
+
+### Milestone 14: Independent Classification Navigation
+- Add navigation among the initial independent classifications: CoL Base, MDD, AviList, and Reptile Database.
+- Load the provider-specific hierarchy and exact pinned release separately.
+- Permit direct navigation only through accepted exact equivalence records.
+- When no exact match exists, offer nearest matching ancestor and nearest matching descendant options without automatic tie-breaking.
+- Present all equally close alternatives.
+- Exclude provisional, unresolved, rejected, synonym-only, and weak association records from exact navigation.
+- Retain a remembered node for each classification and restore it on return.
+- Preserve viewport, approximate screen position, collapse/expand, and sampling state where practical.
+- Do not promote existing correspondence candidates to accepted equivalences.
+
+### Milestone 15: Taxonomy-Phylogeny and Comparative Exploration
+- Add explicit navigation between a classification and an independent dated phylogenetic hypothesis using accepted correspondence assertions.
+- Preserve the distinction among terminal representation, clade correspondence, and node association.
+- Support concepts that map to terminals, clades, several nodes, or no node, and nodes that have no taxonomic counterpart.
+- As a later comparative capability, explore simultaneous independent classifications and agree/disagree treatments.
+- Represent differing branches with distinct treatments and, only where defensible, split/lump, divergence, reconvergence, and uncertainty.
+- Keep comparative visualization separate from the initial classification-navigation and hypothesis-navigation requirements.
 ---
 
 ## Summary Table: Initial Release Milestones

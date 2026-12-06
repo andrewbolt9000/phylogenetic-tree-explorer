@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Immutable Source Snapshot Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "snapshotId", "provider", "release", "coverageStatus", "files", "provenance", "licensing"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "snapshotId": { "type": "string", "pattern": "^pe:snapshot:" },
+    "provider": { "type": "string", "minLength": 1 },
+    "release": { "type": "string", "minLength": 1 },
+    "coverageStatus": { "type": "string", "enum": ["complete", "partial_raw_snapshot", "audit_only", "acquisition_required"] },
+    "publicationDate": { "type": ["string", "null"] },
+    "retrievalDate": { "type": ["string", "null"] },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "scope": { "type": "string" },
+        "recordCounts": { "type": "object" },
+        "completenessBasis": { "type": "string" },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "sizeBytes", "role"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "sizeBytes": { "type": "integer", "minimum": 0 },
+          "role": { "type": "string", "enum": ["raw_snapshot", "source_metadata", "audit_evidence", "derived_index", "documentation"] },
+          "recordCount": { "type": ["integer", "null"], "minimum": 0 },
+          "originalFilename": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["sourceKey", "sources", "transformations"],
+      "properties": {
+        "sourceKey": { "type": "string", "minLength": 1 },
+        "sources": { "type": "array", "items": { "type": "object" } },
+        "transformations": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "licensing": {
+      "type": "object",
+      "required": ["attribution", "redistributionStatus", "notes"],
+      "properties": {
+        "license": { "type": ["string", "null"] },
+        "attribution": { "type": "string", "minLength": 1 },
+        "redistributionStatus": { "type": "string", "enum": ["permitted", "review_required", "restricted_or_unverified", "unknown"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "acquisition": {
+      "type": "object",
+      "properties": {
+        "required": { "type": "boolean" },
+        "target": { "type": ["string", "null"] },
+        "method": { "type": ["string", "null"] },
+        "checks": { "type": "array", "items": { "type": "string" } },
+        "restrictions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

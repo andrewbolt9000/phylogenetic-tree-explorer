@@ -3,7 +3,9 @@
   "title": "Divergence Estimates Schema",
   "description": "Defines temporal estimates of divergence times for internal nodes in phylogenetic hypotheses. Multiple independent estimates are preserved for each node, scoped to a hypothesis and source. Organized as a hierarchical structure: divergenceEstimates -> hypothesis ID -> node ID -> array of estimates.",
   "type": "object",
-  "required": ["divergenceEstimates"],
+  "required": [
+    "divergenceEstimates"
+  ],
   "properties": {
     "divergenceEstimates": {
       "type": "object",
@@ -16,7 +18,10 @@
           "description": "Array of independent estimates for this node from different sources. Multiple estimates are preserved without averaging.",
           "items": {
             "type": "object",
-            "required": ["sourceId", "centralEstimate"],
+            "required": [
+              "sourceId",
+              "centralEstimate"
+            ],
             "properties": {
               "sourceId": {
                 "type": "string",
@@ -28,58 +33,218 @@
               },
               "statisticType": {
                 "type": "string",
-                "enum": ["mean", "median", "mode", "other"],
+                "enum": [
+                  "mean",
+                  "median",
+                  "mode",
+                  "other"
+                ],
                 "description": "What the central estimate represents. Defaults to 'mean' if not specified. Important for proper statistical interpretation."
               },
               "uncertaintyLower": {
-                "type": ["number", "null"],
+                "type": [
+                  "number",
+                  "null"
+                ],
                 "description": "Lower bound of uncertainty interval (Ma). Null if not available. Must be <= centralEstimate."
               },
               "uncertaintyUpper": {
-                "type": ["number", "null"],
+                "type": [
+                  "number",
+                  "null"
+                ],
                 "description": "Upper bound of uncertainty interval (Ma). Null if not available. Must be >= centralEstimate."
               },
               "uncertaintyType": {
-                "type": ["string", "null"],
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "description": "Type of uncertainty interval (e.g., '95% credible interval', '95% confidence interval', 'standard deviation'). Required if uncertainty bounds are provided."
               },
               "unit": {
                 "type": "string",
-                "enum": ["Ma", "Ga"],
+                "enum": [
+                  "Ma",
+                  "Ga"
+                ],
                 "description": "Unit of time: 'Ma' (millions of years ago) or 'Ga' (billions of years ago). Defaults to 'Ma'."
               },
               "methodology": {
-                "type": ["string", "null"],
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "description": "Brief description of methodology (e.g., 'Bayesian relaxed clock', 'penalized likelihood'). Important for interpretation."
               },
               "calibrationNotes": {
-                "type": ["string", "null"],
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "description": "Notes on calibration points or methodological caveats. Optional but important for reproducibility."
               },
               "source": {
-                "type": ["string", "null"],
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "description": "Source identifier (e.g., 'doi:10.1038/srep33666'). Optional but recommended for traceability."
               },
               "sourceAuthors": {
-                "type": ["array", "null"],
-                "items": { "type": "string" },
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
                 "description": "Authors of the source publication. Optional."
               },
               "sourceYear": {
-                "type": ["integer", "null"],
+                "type": [
+                  "integer",
+                  "null"
+                ],
                 "description": "Publication year. Optional."
               },
               "sourceTitle": {
-                "type": ["string", "null"],
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "description": "Publication title. Optional."
               },
               "sourceJournal": {
-                "type": ["string", "null"],
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "description": "Journal name. Optional."
               },
               "notes": {
-                "type": ["string", "null"],
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "description": "Any additional notes about this specific estimate. Optional."
+              },
+              "preferred": {
+                "type": "boolean",
+                "description": "Preparation-time preferred-estimate designation (Phylogeny Data Contract s.11). At most one per node; requires preferredRationale citing an explicit maintainer decision. Alternatives remain independently available."
+              },
+              "preferredRationale": {
+                "type": "string",
+                "description": "Traceable citation for the preferred designation (e.g., a documented maintainer decision)."
+              },
+              "interpretation": {
+                "type": "string",
+                "description": "Temporal interpretation of this record (e.g., synthesized node age vs individual published estimate). Distinct interpretations must never be conflated."
+              },
+              "originalUnits": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Units of the value as reported by the source, with caveats where source standardization is involved."
+              },
+              "queryUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Exact source query URL when the record derives from an API response."
+              },
+              "apiVersion": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ],
+                "description": "Source API/database version identifier."
+              },
+              "responseSha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "SHA-256 of the raw source response the record was extracted from."
+              },
+              "studyCount": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Number of study records the source associated with this divergence."
+              },
+              "pubmedId": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ],
+                "description": "PubMed identifier of the original publication, when reported by the source."
+              },
+              "sourceDatasetRef": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Repository path of the retained extracted evidence this record was prepared from."
+              },
+              "correspondence": {
+                "type": "object",
+                "description": "Reproducible node-correspondence evidence for this estimate.",
+                "required": [
+                  "grade",
+                  "basis"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "grade": {
+                    "type": "string",
+                    "enum": [
+                      "exact_sampled_node",
+                      "partial",
+                      "approximate",
+                      "unsupported"
+                    ]
+                  },
+                  "basis": {
+                    "type": "string"
+                  },
+                  "source_path": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "queried_taxa": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "checks": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "limitations": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "statisticDetail": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Precise description of what the statistic represents when the basic statisticType enum is insufficient (e.g., a database synthesis value with partially unresolved semantics)."
               }
             },
             "additionalProperties": false
@@ -93,19 +258,31 @@
       "description": "Overall metadata for the divergence estimates dataset.",
       "properties": {
         "source": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "Source or origin of these estimates. Optional."
         },
         "license": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "License under which data is available. Optional."
         },
         "accessDate": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "Date data was compiled or accessed (YYYY-MM-DD). Optional."
         },
         "notes": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "General notes about the dataset. Optional."
         }
       },

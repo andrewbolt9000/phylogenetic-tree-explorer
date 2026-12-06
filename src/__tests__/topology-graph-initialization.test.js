@@ -40,26 +40,20 @@ test('Topology Repulsion Graph Initialization', async (t) => {
               'Should emit error diagnostic for invalid graph');
   });
 
-  await t.test('Graph distances are computed during initialization', () => {
-    // Verify _computeGraphDistances is called
-    assert.ok(vizCode.includes('this.graphDistances = this._computeGraphDistances(phyloGraph)'),
-              'Should compute distances during graph initialization');
-    
-    // Verify the distance computation method exists
-    assert.ok(vizCode.includes('_computeGraphDistances(phyloGraph)'),
-              '_computeGraphDistances method should exist');
-    
-    // Verify BFS algorithm for distance calculation
-    assert.ok(vizCode.includes('const queue'),
-              'Should use BFS (queue-based) for distance computation');
+  await t.test('Graph initialization does not compute an all-pairs cache', () => {
+    assert.ok(vizCode.includes('this.graphDistances = null'),
+              'Should leave the optional all-pairs cache empty');
+    assert.ok(vizCode.includes('_getGraphDistance(firstId, secondId)'),
+              'Should resolve distances on demand');
+    assert.ok(vizCode.includes('_getGraphNodeDepths()'),
+              'Should support bounded distance lookup from linear depth data');
   });
 
-  await t.test('_updateTopologyRepulsion checks for graphDistances before using it', () => {
-    // Verify protection against null graphDistances
-    assert.ok(vizCode.includes('if (!this.graphDistances)'),
-              '_updateTopologyRepulsion should check for null graphDistances');
-    assert.ok(vizCode.includes('Cannot enable topology repulsion: no graph distances'),
-              'Should provide diagnostic warning when graph distances missing');
+  await t.test('_updateTopologyRepulsion requires a graph or injected distance data', () => {
+    assert.ok(vizCode.includes('if (!this.phyloGraph && !this.graphDistances)'),
+              '_updateTopologyRepulsion should reject missing distance sources');
+    assert.ok(vizCode.includes('Cannot enable topology repulsion: no scientific graph supplied'),
+              'Should provide diagnostic warning when graph navigation is unavailable');
   });
 
   await t.test('setShowAncestralLabels syncs graph and cache when phyloGraph differs', () => {
@@ -82,16 +76,8 @@ test('Topology Repulsion Graph Initialization', async (t) => {
               'index.html should pass phyloGraph through options');
     
     // Verify it\'s passed right after graph construction
-    assert.ok(htmlCode.includes('const viz = new ForceDirectedVisualization'),
+    assert.ok(htmlCode.includes('new ForceDirectedVisualization('),
               'Visualization is constructed');
-    
-    // Find the visualization construction context
-    const vizConstructionMatch = htmlCode.match(/const graph = new PhyloGraph[\s\S]*?const viz = new ForceDirectedVisualization[\s\S]{0,800}/);
-    if (vizConstructionMatch) {
-      const constructionContext = vizConstructionMatch[0];
-      assert.ok(constructionContext.includes('phyloGraph: graph'),
-                'phyloGraph should be passed in the same scope where graph is available');
-    }
   });
 
   await t.test('X = 0 completely disables topology repulsion', () => {
@@ -104,8 +90,10 @@ test('Topology Repulsion Graph Initialization', async (t) => {
 
   await t.test('Topology force equation is implemented: F = B * (A + X) / D', () => {
     // Verify the equation implementation
-    assert.ok(vizCode.includes('this.topologyRepulsionB * (this.topologyRepulsionA + this.topologyRepulsionX) / D'),
-              'Force equation F = B * (A + X) / D should be implemented');
+    assert.ok(vizCode.includes('* this.topologyRepulsionB'),
+              'Force scale B should be applied');
+    assert.ok(vizCode.includes('* (this.topologyRepulsionA + this.topologyRepulsionX)'),
+              'Force scale A + X should be applied');
   });
 
   await t.test('Ordinary D3 charge and link forces are not modified', () => {
@@ -128,8 +116,8 @@ test('Topology Repulsion Graph Initialization', async (t) => {
               'Legacy setTopologyRepulsion method should exist');
     assert.ok(vizCode.includes('this.setTopologyRepulsionX(strength)'),
               'Should delegate to setTopologyRepulsionX');
-    assert.ok(vizCode.includes('this.graphDistances = this._computeGraphDistances(phyloGraph)'),
-              'Should cache distances if provided and not already cached');
+    assert.ok(vizCode.includes('this._initializeGraphAndCache(phyloGraph)'),
+              'Should initialize the graph without eagerly computing all pairs');
   });
 
   await t.test('Graph distance computation is idempotent', () => {
@@ -158,8 +146,8 @@ test('Topology Repulsion Graph Initialization', async (t) => {
               'Should provide console diagnostics');
     assert.ok(vizCode.includes('[ForceDirectedVisualization]'),
               'Diagnostics should be clearly labeled');
-    assert.ok(vizCode.includes('Graph distances computed for'),
-              'Should report successful graph initialization');
+    assert.ok(vizCode.includes('this.phyloGraph = phyloGraph'),
+              'Should retain the initialized graph');
   });
 
   await t.test('Missing or invalid phyloGraph is handled without crashing simulation', () => {
@@ -170,8 +158,8 @@ test('Topology Repulsion Graph Initialization', async (t) => {
               'Should set graphDistances to null for invalid graph');
     
     // Verify simulation doesn't crash
-    assert.ok(vizCode.includes('if (!this.graphDistances) {'),
-              'Should check graphDistances before using it in force');
+    assert.ok(vizCode.includes('if (!this.phyloGraph && !this.graphDistances) {'),
+              'Should check distance sources before using it in force');
     assert.ok(vizCode.includes('return;'),
               'Should return early if graphDistances missing');
   });

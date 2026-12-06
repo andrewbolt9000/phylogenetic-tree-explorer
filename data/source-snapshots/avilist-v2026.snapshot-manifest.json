@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "snapshotId": "pe:snapshot:e2d20297-e665-4462-9623-c6cc34b0ae44",
+  "provider": "AviList",
+  "release": "v2026",
+  "coverageStatus": "complete",
+  "publicationDate": "2026-10-20",
+  "retrievalDate": null,
+  "coverage": {
+    "scope": "Complete retained short and extended v2026 workbooks, including all six worksheets in each.",
+    "recordCounts": {
+      "mainRowsPerWorkbook": 36165,
+      "sourceRowsCombined": 79848
+    },
+    "completenessBasis": "Both official workbook variants are retained and their hashes match the ingestion build manifest.",
+    "limitations": [
+      "Retrieval timestamp is unknown.",
+      "The two workbook variants are separately retained even where rows duplicate."
+    ]
+  },
+  "files": [
+    {
+      "path": "data/initial_lists/raw_source/AviList-v2026-20Oct2026-short-version.xlsx",
+      "sha256": "4c4dd5636c4f61f574c078102eef585a5b88da72334f95f20a5192a3642faf46",
+      "sizeBytes": 5696707,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "AviList-v2026-20Oct2026-short-version.xlsx"
+    },
+    {
+      "path": "data/initial_lists/raw_source/AviList-v2026-20Oct2026-extended-version.xlsx",
+      "sha256": "df031d392b766673ce8a9eb37b8e57a91baabf9576b6b2bcfd6cf9aa4902797d",
+      "sizeBytes": 9532535,
+      "role": "raw_snapshot",
+      "recordCount": null,
+      "originalFilename": "AviList-v2026-20Oct2026-extended-version.xlsx"
+    },
+    {
+      "path": "data/providers/avilist-v2026/source-snapshot.json",
+      "sha256": "6729dbe51f1aa14b0f71357c45e70e6490a81a95ea8b8fd11e65aaf33e9495aa",
+      "sizeBytes": 5898,
+      "role": "source_metadata",
+      "recordCount": null,
+      "originalFilename": "source-snapshot.json"
+    }
+  ],
+  "provenance": {
+    "sourceKey": "avilist:v2026:4c4dd5636c4f61f574c078102eef585a5b88da72334f95f20a5192a3642faf46:df031d392b766673ce8a9eb37b8e57a91baabf9576b6b2bcfd6cf9aa4902797d",
+    "sources": [
+      {
+        "providerRelease": "v2026",
+        "method": "retained local XLSX workbooks",
+        "sourceRecordId": "AviList-v2026-20Oct2026"
+      }
+    ],
+    "transformations": [
+      "Workbook XML was parsed without changing the retained XLSX files."
+    ]
+  },
+  "licensing": {
+    "license": "CC BY 4.0 documented in retained metadata",
+    "attribution": "AviList Core Team, AviList v2026, https://doi.org/10.2173/avilist.v2026",
+    "redistributionStatus": "review_required",
+    "notes": [
+      "Individual workbook sheets may contain material with source-specific terms; retain the official citation."
+    ]
+  },
+  "acquisition": {
+    "required": false,
+    "target": null,
+    "method": null,
+    "checks": [],
+    "restrictions": []
+  }
+}

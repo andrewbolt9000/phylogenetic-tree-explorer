@@ -34,3 +34,7 @@ scripts/.phylopic_cache/
 
 # Raw TimeTree downloads (license-restricted; do not redistribute)
 data/time_tree_raw_data/
+
+# Original source datasets (not committed)
+data/initial_lists/raw_source/
+node_modules

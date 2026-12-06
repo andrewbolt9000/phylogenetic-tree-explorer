@@ -85,9 +85,9 @@ test('Force Controls - Repulsion Charge and Topology Repulsion', async (t) => {
     const code = fs.readFileSync(vizPath, 'utf8');
     
     // Look for the equation in the code (using this.property references)
-    assert.ok(code.includes('this.topologyRepulsionB * (this.topologyRepulsionA + this.topologyRepulsionX)'), 'Equation implemented');
-    assert.ok(code.includes('/ D'), 'Distance division present');
-    assert.ok(code.includes('Math.max(graphDist, 1)'), 'Distance clamped to minimum 1');
+    assert.ok(code.includes('* this.topologyRepulsionB'), 'B multiplier applied');
+    assert.ok(code.includes('* (this.topologyRepulsionA + this.topologyRepulsionX)'), 'A + X applied');
+    assert.ok(code.includes('calculateTopologyForce('), 'Graph distance is passed to the falloff calculation');
   });
 
   // Test 7: Verify distance computation exists
@@ -101,13 +101,13 @@ test('Force Controls - Repulsion Charge and Topology Repulsion', async (t) => {
   });
 
   // Test 8: Verify A, B, X parameters are cached and not recomputed
-  await t.test('Topology repulsion caches graph distances', () => {
+  await t.test('Topology repulsion resolves graph distances on demand', () => {
     const vizPath = path.join(process.cwd(), 'src/visualization/forceDirectedVisualization.js');
     const code = fs.readFileSync(vizPath, 'utf8');
     
-    assert.ok(code.includes('this.graphDistances'), 'Distances cached in property');
-    assert.ok(code.includes('(this.graphDistances[a.id] && this.graphDistances[a.id][b.id])'), 'Reads cached distances');
-    assert.ok(code.includes('this._computeGraphDistances(phyloGraph)'), 'Has method to compute distances');
+    assert.ok(code.includes('this.graphDistances = null'), 'No eager all-pairs cache is created');
+    assert.ok(code.includes('this._getGraphDistance(a.id, b.id)'), 'Visible pair distance is resolved on demand');
+    assert.ok(code.includes('this.graphNodeDepths'), 'Linear graph depth data supports distance lookup');
   });
 
   // Test 9: Verify forces are separate and independent
@@ -155,10 +155,9 @@ test('Force Controls - Repulsion Charge and Topology Repulsion', async (t) => {
     assert.ok(code.includes('return'), 'Returns early when disabled');
     
     // The early return in _updateTopologyRepulsion should happen BEFORE the force calculation
-    const updateTopoMethod = code.substring(
-      code.indexOf('_updateTopologyRepulsion()'),
-      code.indexOf('_updateTopologyRepulsion()') + 2500
-    );
+    const updateTopoStart = code.indexOf('  _updateTopologyRepulsion() {');
+    const updateTopoEnd = code.indexOf('\n  /**', updateTopoStart + 1);
+    const updateTopoMethod = code.substring(updateTopoStart, updateTopoEnd);
     
     const earlyReturnIdx = updateTopoMethod.indexOf('if (this.topologyRepulsionX === 0)');
     const forceCalcIdx = updateTopoMethod.indexOf('this.topoRepulsionForce = (alpha)');

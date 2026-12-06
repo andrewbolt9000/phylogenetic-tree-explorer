@@ -1,0 +1,77 @@
+{
+  "status": "local_working_dataset_not_for_redistribution",
+  "identity_status": "unreviewed_source_record_matches_not_accepted_concept_mappings",
+  "membership_criteria": [
+    "exact TimeTree terminal-name match",
+    "exact PhyloPic specificNode display-title match"
+  ],
+  "selection_method": "Include every independently confirmed preliminary-eligible candidate; no ranking, quota, or size limit.",
+  "previous_package": "/Users/andre/.copilot/session-state/6d4090a5-0b19-4576-b6ab-0bfa27227271/files/working_200_v3",
+  "source_tree_release": "unverified",
+  "source_tree_units": "unverified",
+  "tree_rooting": "original structural root; biological rooting not independently verified",
+  "taxonomy_sources": {
+    "NCBI": "Taxdump candidate audit snapshot 2026-11-20 (archive SHA-256 retained in source assertions)",
+    "Catalogue of Life base": "COL26.10, dataset 316595, issued 2026-10-14, CC BY",
+    "Catalogue of Life Extended": "COL26.10 XR, dataset 316691, issued 2026-10-16, CC BY",
+    "MDD": "MDD v2.5, 2026-07-28",
+    "AviList": "AviList v2026 per candidate source audit",
+    "Reptile Database": "2026-10-01 per candidate source audit where available",
+    "ASW": "Version 6.2 snapshot audit 2026-11-20 where available"
+  },
+  "pruning_method": "Retain the root and every original ancestor of selected terminals; retain all retained original parent-child edges and original branch lengths; do not suppress unary nodes.",
+  "local_images": 53,
+  "image_note": "Only already-local image files with PhyloPic CC0 license assertions are used for preview; all API image assertions remain in taxon-details.json. License is not adjudicated.",
+  "python": "3.11.9",
+  "biopython": "1.88",
+  "inputs": {
+    "roster": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/initial_lists/cladovision_initial_500_animal_candidates.csv",
+      "sha256": "331c8c65cfe038614759deca9bea667375fed85c26d409f4722daecee377cc68"
+    },
+    "tree": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/time_tree_raw_data/TT6_Tetrapods.nwk",
+      "sha256": "91e0ac26eed51f738af365f40f18b05d5433115d250999a0f449dc45f74b4743"
+    },
+    "distribution": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/initial_lists/timetree_distribution_v1/candidate_distribution.csv",
+      "sha256": "a942f3a9bf364ddaee4f113ca5c39f295e10c289de7fb25b50b5d8878a59ce78"
+    },
+    "distribution_provenance": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/initial_lists/timetree_distribution_v1/provenance.json",
+      "sha256": "eddfdb039e7a9d416bfe2997a42e83f51d420fefb0b42db0949bd1069b55b305"
+    },
+    "images": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/initial_lists/intermediate_200_review_v1/image_metadata.csv",
+      "sha256": "cafc92284d5a92f2ccd3cb170eeae62b977a0e34fe4ba10ec9a9ea9bda9a5f43"
+    },
+    "image_provenance": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/initial_lists/intermediate_200_review_v1/provenance.json",
+      "sha256": "df87d5ff54dd8c1575af8ddb633a3179045b0774667f3a48b7b0932d3b739e81"
+    },
+    "source_audit": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/initial_lists/cladovision_initial_500_cross_source_taxonomic_comparison_NCBI_2026-11-20.csv",
+      "sha256": "56cd8323c7a492bb98640b75004a9dc1da9d8d559d58f0f3b24b4acb8b21284c"
+    },
+    "col_audit": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/initial_lists/col_cross_source_comparison_v1/cross_source_comparison_v1.csv",
+      "sha256": "f3af47cec26d94fd082d8d69454c7adb8a83acd3161da5b07f95a3b8dceed8ee"
+    },
+    "col_provenance": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/initial_lists/col_cross_source_comparison_v1/processing_provenance_v1.json",
+      "sha256": "d37ad1414caa5458368f1b72cbb7c5921a195cc72257ad4e1f201080afca0a21"
+    },
+    "taxonomic_review": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/initial_lists/taxonomic_conflict_review_v4/candidate_review_v4.csv",
+      "sha256": "7a50606696a5c5ddbadf0397067d4fbaf24a23b0ad54834fc89dbae938fbd5ae"
+    },
+    "local_inventory": {
+      "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/data/tetrapods/phylopic_inventory.json",
+      "sha256": "4be92c5c5809e83a839750e464fa96b191ef73ace7601cfa5eaf4a6cfee874ae"
+    }
+  },
+  "generator": {
+    "path": "/Users/andre/ProgrammingStuff/agentic_coding/git/phylogenetic-tree-explorer/scripts/build_working_200.py",
+    "sha256": "e0e7b56794c30631eac4afade107cc8de43c011670c51054e7e63695eaffbb50"
+  }
+}

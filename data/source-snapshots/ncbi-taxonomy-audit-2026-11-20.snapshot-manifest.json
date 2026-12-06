@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "snapshotId": "pe:snapshot:40a6a355-d781-4ef7-a07e-3a5a68dba431",
+  "provider": "NCBI Taxonomy",
+  "release": "audit snapshot 2026-11-20",
+  "coverageStatus": "audit_only",
+  "publicationDate": null,
+  "retrievalDate": null,
+  "coverage": {
+    "scope": "500-candidate NCBI audit assertions only; the taxdump source archive is not retained.",
+    "recordCounts": {
+      "candidateAuditRows": 500
+    },
+    "completenessBasis": "No NCBI taxdump archive exists in retained raw_source inputs; manifest intentionally records audit coverage, not a complete source snapshot.",
+    "limitations": [
+      "Cannot reproduce complete NCBI taxonomy from retained files.",
+      "Historical acquisition date and archive SHA are recorded in candidate assertions, but raw bytes are unavailable."
+    ]
+  },
+  "files": [
+    {
+      "path": "data/initial_lists/cladovision_ncbi_taxonomy_audit_2026-11-20.csv",
+      "sha256": "d56d9641aa1f00e1526beb8c520abbca11f70ed2341acf56978422ad10bc0fcb",
+      "sizeBytes": 155606,
+      "role": "audit_evidence",
+      "recordCount": null,
+      "originalFilename": "cladovision_ncbi_taxonomy_audit_2026-11-20.csv"
+    },
+    {
+      "path": "data/initial_lists/cladovision_ncbi_taxonomy_audit_2026-11-20_report.txt",
+      "sha256": "a693d438a3c15d7b000ec658dee18f3b4dca5e13d5c994ca313aad98210d548f",
+      "sizeBytes": 4084,
+      "role": "audit_evidence",
+      "recordCount": null,
+      "originalFilename": "cladovision_ncbi_taxonomy_audit_2026-11-20_report.txt"
+    },
+    {
+      "path": "data/initial_lists/cladovision_initial_500_cross_source_taxonomic_comparison_NCBI_2026-11-20.csv",
+      "sha256": "56cd8323c7a492bb98640b75004a9dc1da9d8d559d58f0f3b24b4acb8b21284c",
+      "sizeBytes": 336537,
+      "role": "audit_evidence",
+      "recordCount": null,
+      "originalFilename": "cladovision_initial_500_cross_source_taxonomic_comparison_NCBI_2026-11-20.csv"
+    }
+  ],
+  "provenance": {
+    "sourceKey": "ncbi:taxonomy:audit:2026-11-20",
+    "sources": [
+      {
+        "providerRelease": "audit snapshot 2026-11-20",
+        "method": "candidate-audit evidence only",
+        "sourceRecordId": "cladovision_ncbi_taxonomy_audit_2026-11-20.csv"
+      },
+      {
+        "providerRelease": "audit snapshot 2026-11-20",
+        "method": "candidate-audit evidence only",
+        "sourceRecordId": "cladovision_ncbi_taxonomy_audit_2026-11-20_report.txt"
+      },
+      {
+        "providerRelease": "audit snapshot 2026-11-20",
+        "method": "candidate-audit evidence only",
+        "sourceRecordId": "cladovision_initial_500_cross_source_taxonomic_comparison_NCBI_2026-11-20.csv"
+      }
+    ],
+    "transformations": [
+      "No complete source reconstruction claimed. Candidate audits are not provider snapshots."
+    ]
+  },
+  "licensing": {
+    "license": null,
+    "attribution": "NCBI Taxonomy",
+    "redistributionStatus": "unknown",
+    "notes": [
+      "NCBI taxonomy archives are published by NCBI; preserve NCBI terms, citation, and any reuse notices from the selected download."
+    ]
+  },
+  "acquisition": {
+    "required": true,
+    "target": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/",
+    "method": "Acquire a dated taxdmp.zip or new_taxdump.zip plus its .md5 and README; record the archive timestamp and retain exact bytes before deleting or replacing prior snapshots.",
+    "checks": [
+      "Verify claimed provider version against response metadata.",
+      "Compute SHA-256 for every acquired raw file.",
+      "Retain acquisition date, URL/endpoint, terms, and exact bytes.",
+      "Record whether redistribution is permitted before publication."
+    ],
+    "restrictions": [
+      "NCBI taxonomy archives are published by NCBI; preserve NCBI terms, citation, and any reuse notices from the selected download."
+    ]
+  }
+}

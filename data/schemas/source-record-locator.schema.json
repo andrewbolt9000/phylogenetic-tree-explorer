@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Immutable Source Record Locator",
+  "description": "Retrieval coordinates for one logical record in an immutable retained source snapshot.",
+  "type": "object",
+  "required": [
+    "sourceSnapshotId",
+    "sourceFile",
+    "sourceTable",
+    "providerRecordId",
+    "recordOccurrenceId",
+    "recordOrdinal",
+    "coordinate"
+  ],
+  "properties": {
+    "sourceSnapshotId": {
+      "type": "string",
+      "pattern": "^pe:snapshot:"
+    },
+    "sourceFile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceTable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "providerRecordId": {
+      "type": ["string", "null"]
+    },
+    "recordOccurrenceId": {
+      "type": "string",
+      "pattern": "^pe:source-occurrence:"
+    },
+    "recordOrdinal": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "coordinate": {
+      "type": "object",
+      "required": ["kind", "byteOffset", "byteLength"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "byte_range"
+        },
+        "byteOffset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceRecordSha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

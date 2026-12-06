@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Working 314 Internal-Node Correspondence Evidence",
+  "description": "Computed group-to-node correspondence evidence over the sampled Working 314 terminals. Records are candidates, not mapping assertions: an exact correspondence within the sample is not proof of complete biological membership or crown-group identity. Reviewed statuses may appear only when traceable to explicit maintainer decisions in review_decisions. Competing and paraphyletic circumscriptions are retained in non_exact_findings. Temporary label test fixtures remain separate test data.",
+  "type": "object",
+  "required": [
+    "status", "dataset", "hypothesis_id", "generated_at", "default_selected_source",
+    "source_releases", "review_decisions", "nodes"
+  ],
+  "properties": {
+    "status": { "type": "string", "enum": ["computed_internal_node_correspondence_evidence_not_reviewed_mappings"] },
+    "note": { "type": "string" },
+    "dataset": { "type": "string" },
+    "hypothesis_id": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "default_selected_source": {
+      "type": "object",
+      "required": ["key", "release"],
+      "properties": { "key": { "type": "string" }, "release": { "type": "string" } }
+    },
+    "source_releases": { "type": "object", "additionalProperties": { "type": "string" } },
+    "method": {
+      "type": "object",
+      "required": ["description", "group_ranks", "evaluated_group_count"],
+      "properties": {
+        "description": { "type": "string" },
+        "group_ranks": { "type": "object" },
+        "evaluated_group_count": { "type": "number" },
+        "crown_interpretation": { "type": "string" }
+      }
+    },
+    "review_decisions": {
+      "type": "array",
+      "description": "Explicit maintainer decisions only. Each entry must identify the decided evidence record, the resulting Mapping Contract status, relationship type, reviewer, and timestamp.",
+      "items": {
+        "type": "object",
+        "required": ["decision_id", "node_id", "provider", "release", "rank", "name", "relationship_type", "review_status", "reviewer", "decided_at"],
+        "properties": {
+          "decision_id": { "type": "string" },
+          "node_id": { "type": "string" },
+          "provider": { "type": "string" },
+          "release": { "type": "string" },
+          "rank": { "type": "string" },
+          "name": { "type": "string" },
+          "evidence_id": { "type": "string" },
+          "relationship_type": { "type": "string",           "enum": ["terminal_representation", "clade_correspondence", "node_association"] },
+          "review_status": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected"] },
+          "reviewer": { "type": "string" },
+          "decided_at": { "type": "string" },
+          "rationale": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "documented_review_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate_ref", "node_id", "kind", "concept", "recommended_status", "decision", "evidence_refs"],
+        "properties": {
+          "candidate_ref": { "type": "string" },
+          "node_id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["mapping_candidate", "remain_unmapped"] },
+          "concept": { "type": "string" },
+          "fixture_refs": { "type": "array", "items": { "type": "string" } },
+          "recommended_status": { "type": "string" },
+          "decision": { "type": ["object", "null"], "description": "null until an explicit maintainer decision exists" },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "nodes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["node_id", "child_count", "is_unary", "zero_length_parent_edge", "descendant_terminal_count", "distinct_group_count", "correspondences"],
+        "properties": {
+          "node_id": { "type": "string" },
+          "child_count": { "type": "number" },
+          "is_unary": { "type": "boolean" },
+          "zero_length_parent_edge": { "type": "boolean" },
+          "descendant_terminal_count": { "type": "number" },
+          "distinct_group_count": { "type": "number" },
+          "correspondences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["evidence_id", "provider", "release", "rank", "name", "method", "member_terminal_count", "member_taxon_ids", "mrca_node_id", "review_status", "diagnostics"],
+              "properties": {
+                "evidence_id": { "type": "string" },
+                "provider": { "type": "string" },
+                "release": { "type": "string" },
+                "rank": { "type": "string" },
+                "name": { "type": "string" },
+                "source_concept_ids": { "type": ["object", "null"] },
+                "concept_id": { "type": ["string", "null"] },
+                "scope": { "type": ["string", "null"] },
+                "rationale": { "type": ["string", "null"] },
+                "evidence": { "type": ["object", "null"] },
+                "relationship_type": { "type": "string", "enum": ["terminal_representation", "clade_correspondence", "node_association"] },
+                "method": { "type": "string", "minLength": 1 },
+                "member_terminal_count": { "type": "number" },
+                "member_taxon_ids": { "type": "array", "items": { "type": "string" } },
+                "mrca_node_id": { "type": "string" },
+                "review_status": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected", "candidate"] },
+                "reviewed_by_decision_id": { "type": ["string", "null"] },
+                "diagnostics": { "type": "array", "items": { "type": "string" } },
+                "independent_provider_families": { "type": "array", "items": { "type": "string" } },
+                "diagnostic_tier": {
+                  "type": "string",
+                  "enum": ["corroborated_candidate", "single_source_candidate", "needs_human_review"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "non_exact_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "provider", "release", "rank", "name", "finding", "member_terminal_count", "member_taxon_ids", "mrca_node_id", "extra_terminal_count", "extra_taxon_ids"],
+        "properties": {
+          "evidence_id": { "type": "string" },
+          "provider": { "type": "string" },
+          "release": { "type": "string" },
+          "rank": { "type": "string" },
+          "name": { "type": "string" },
+          "source_concept_ids": { "type": ["object", "null"] },
+          "method": { "type": "string" },
+          "finding": { "type": "string", "enum": ["non_exact_mrca_span"] },
+          "member_terminal_count": { "type": "number" },
+          "member_taxon_ids": { "type": "array", "items": { "type": "string" } },
+          "mrca_node_id": { "type": "string" },
+          "extra_terminal_count": { "type": "number" },
+          "extra_taxon_ids": { "type": "array", "items": { "type": "string" } },
+          "extras_with_unresolved_or_missing_provider_record": { "type": "number" }
+        }
+      }
+    }
+  }
+}

@@ -80,6 +80,10 @@
             "type": "string",
             "description": "Unique node identifier within this hypothesis. Terminals start with terminalIdPrefix; internals start with internalIdPrefix."
           },
+          "persistentId": {
+            "type": ["string", "null"],
+            "description": "Optional permanent typed phylogeny-node identity. Legacy hypothesis-scoped IDs remain supported as projection/source identities."
+          },
           "type": {
             "type": "string",
             "enum": [
@@ -105,6 +109,20 @@
           "taxonId": {
             "type": "string",
             "description": "Taxonomic ID this node represents. Required for terminal nodes. Optional for internal nodes (e.g., when an internal node has been designated as an animal taxon). Must match a taxon in taxonomy when present."
+          },
+          "terminalRepresentationType": {
+            "type": "string",
+            "description": "Optional source-defined terminal representation type, such as species, population, sample, specimen, fossil_specimen, or unresolved source label."
+          },
+          "fossil": {
+            "type": "object",
+            "properties": {
+              "specimenId": { "type": ["string", "null"] },
+              "occurrenceId": { "type": ["string", "null"] },
+              "pbdbTaxonId": { "type": ["string", "null"] },
+              "ageAssertionId": { "type": ["string", "null"] }
+            },
+            "additionalProperties": false
           },
           "branch_length": {
             "type": [

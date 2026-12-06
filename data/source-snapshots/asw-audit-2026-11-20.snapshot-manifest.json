@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "snapshotId": "pe:snapshot:6ee5caa9-b126-424f-8721-3d413d02c97f",
+  "provider": "Amphibian Species of the World",
+  "release": "6.2 candidate audit 2026-11-20",
+  "coverageStatus": "audit_only",
+  "publicationDate": null,
+  "retrievalDate": null,
+  "coverage": {
+    "scope": "100-candidate ASW audit assertions only; no complete ASW release or raw archive is retained.",
+    "recordCounts": {
+      "candidateAuditRows": 100
+    },
+    "completenessBasis": "Audit rows and report are retained; no complete ASW source export is present.",
+    "limitations": [
+      "Cannot reconstruct ASW 6.2 from retained files.",
+      "Site version and retrieval date are represented by per-candidate audit evidence only."
+    ]
+  },
+  "files": [
+    {
+      "path": "data/initial_lists/cladovision_amphibian_taxonomic_audit_ASW_6.2_2026-11-20.csv",
+      "sha256": "9ead81628dd2cd943787f0b239488d017c4428f61a98265c65b11b5ff7b12985",
+      "sizeBytes": 22975,
+      "role": "audit_evidence",
+      "recordCount": null,
+      "originalFilename": "cladovision_amphibian_taxonomic_audit_ASW_6.2_2026-11-20.csv"
+    },
+    {
+      "path": "data/initial_lists/cladovision_amphibian_taxonomic_audit_ASW_6.2_2026-11-20_report.txt",
+      "sha256": "9516ba9725c0d41b5af864bf7d397c07ec8de106c05a27f998249080d5894a3d",
+      "sizeBytes": 3024,
+      "role": "audit_evidence",
+      "recordCount": null,
+      "originalFilename": "cladovision_amphibian_taxonomic_audit_ASW_6.2_2026-11-20_report.txt"
+    },
+    {
+      "path": "data/initial_lists/cladovision_initial_500_cross_source_taxonomic_comparison_NCBI_2026-11-20.csv",
+      "sha256": "56cd8323c7a492bb98640b75004a9dc1da9d8d559d58f0f3b24b4acb8b21284c",
+      "sizeBytes": 336537,
+      "role": "audit_evidence",
+      "recordCount": null,
+      "originalFilename": "cladovision_initial_500_cross_source_taxonomic_comparison_NCBI_2026-11-20.csv"
+    }
+  ],
+  "provenance": {
+    "sourceKey": "asw:6.2:audit:2026-11-20",
+    "sources": [
+      {
+        "providerRelease": "6.2 candidate audit 2026-11-20",
+        "method": "candidate-audit evidence only",
+        "sourceRecordId": "cladovision_amphibian_taxonomic_audit_ASW_6.2_2026-11-20.csv"
+      },
+      {
+        "providerRelease": "6.2 candidate audit 2026-11-20",
+        "method": "candidate-audit evidence only",
+        "sourceRecordId": "cladovision_amphibian_taxonomic_audit_ASW_6.2_2026-11-20_report.txt"
+      },
+      {
+        "providerRelease": "6.2 candidate audit 2026-11-20",
+        "method": "candidate-audit evidence only",
+        "sourceRecordId": "cladovision_initial_500_cross_source_taxonomic_comparison_NCBI_2026-11-20.csv"
+      }
+    ],
+    "transformations": [
+      "No complete source reconstruction claimed. Candidate audits are not provider snapshots."
+    ]
+  },
+  "licensing": {
+    "license": null,
+    "attribution": "Amphibian Species of the World",
+    "redistributionStatus": "unknown",
+    "notes": [
+      "AMNH/ASW terms and redistribution permissions were not verified in the retained evidence; do not bulk-scrape candidate pages as a substitute."
+    ]
+  },
+  "acquisition": {
+    "required": true,
+    "target": "https://amphibiansoftheworld.amnh.org/",
+    "method": "Obtain an AMNH-approved complete, versioned ASW export or documented bulk endpoint; retain the response/body, endpoint, license, access date, and exact ASW version before ingestion.",
+    "checks": [
+      "Verify claimed provider version against response metadata.",
+      "Compute SHA-256 for every acquired raw file.",
+      "Retain acquisition date, URL/endpoint, terms, and exact bytes.",
+      "Record whether redistribution is permitted before publication."
+    ],
+    "restrictions": [
+      "AMNH/ASW terms and redistribution permissions were not verified in the retained evidence; do not bulk-scrape candidate pages as a substitute."
+    ]
+  }
+}

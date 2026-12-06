@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Taxonomic Concept Registry Snapshot",
+  "description": "Persistent concept, name-usage, and external-identifier records. Classification placement is intentionally excluded.",
+  "type": "object",
+  "required": ["schemaVersion", "snapshotId", "createdAt", "concepts", "nameUsages", "externalIdentifiers"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "snapshotId": { "type": "string", "pattern": "^pe:registry-snapshot:" },
+    "createdAt": { "type": "string", "minLength": 20 },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "lifecycleStatus", "circumscription", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:taxon:" },
+          "lifecycleStatus": { "type": "string", "enum": ["active", "provisional", "deprecated"] },
+          "extinct": { "type": ["boolean", "null"] },
+          "circumscription": {
+            "type": "object",
+            "required": ["description", "basis"],
+            "properties": {
+              "description": { "type": "string" },
+              "basis": { "type": "string", "minLength": 1 },
+              "evidenceRefs": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          },
+              "sourceLocator": { "$ref": "source-record-locator.schema.json" },
+              "sourceExtinctValue": { "type": ["string", "null"] },
+              "transformations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["method", "version"],
+                  "properties": {
+                    "method": { "type": "string", "minLength": 1 },
+                    "version": { "type": "string", "minLength": 1 },
+                    "sourceField": { "type": "string" }
+                  },
+                  "additionalProperties": false
+                }
+              },
+          "replacedBy": { "type": ["string", "null"], "pattern": "^pe:taxon:" },
+          "sourceScope": { "type": ["object", "null"] },
+          "provenance": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "nameUsages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "sourceReleaseId", "sourceRecordId", "scientificName", "rank", "status", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:name-usage:" },
+          "sourceReleaseId": { "type": "string", "minLength": 1 },
+          "sourceRecordId": { "type": "string", "minLength": 1 },
+          "scientificName": { "type": "string", "minLength": 1 },
+          "authorship": { "type": ["string", "null"] },
+          "rank": { "type": ["string", "null"] },
+          "status": { "type": "string", "enum": ["accepted", "synonym", "misapplied", "provisional", "unresolved", "rejected", "other"] },
+          "sourceStatus": { "type": ["string", "null"] },
+          "sourceNameStatus": { "type": ["string", "null"] },
+          "sourceDatasetRecordId": { "type": ["string", "null"] },
+          "sourceParentRecordId": { "type": ["string", "null"] },
+          "acceptedSourceRecordId": { "type": ["string", "null"] },
+          "basionymSourceRecordId": { "type": ["string", "null"] },
+          "acceptedNameUsageId": { "type": ["string", "null"], "pattern": "^pe:name-usage:" },
+          "classificationPlacementId": { "type": ["string", "null"], "pattern": "^pe:classification-placement:" },
+          "classificationContext": {
+            "type": "object",
+            "properties": {
+              "classificationId": { "type": ["string", "null"] },
+              "parentSourceRecordId": { "type": ["string", "null"] },
+              "path": { "type": "array", "items": { "type": "object" } }
+            },
+            "additionalProperties": false
+          },
+          "originalSourceValues": { "type": ["object", "null"] },
+          "originalScientificName": { "type": ["string", "null"] },
+          "sourceLocator": { "$ref": "source-record-locator.schema.json" },
+          "transformations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["method", "version"],
+              "properties": {
+                "method": { "type": "string", "minLength": 1 },
+                "version": { "type": "string", "minLength": 1 },
+                "sourceField": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "mappedConceptId": { "type": ["string", "null"], "pattern": "^pe:taxon:" },
+          "mappingStatus": { "type": ["string", "null"], "enum": ["accepted", "provisional", "unresolved", "rejected", null] },
+          "provenance": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "externalIdentifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subjectType", "subjectId", "namespace", "externalId", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:external-id:" },
+          "subjectType": { "type": "string", "enum": ["taxon", "name_usage", "specimen", "phylogeny_node"] },
+          "subjectId": { "type": "string" },
+          "namespace": { "type": "string", "minLength": 1 },
+          "externalId": { "type": "string", "minLength": 1 },
+          "providerRelease": { "type": ["string", "null"] },
+          "reviewStatus": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected"] },
+          "sourceField": { "type": ["string", "null"] },
+          "sourceLocator": { "$ref": "source-record-locator.schema.json" },
+          "provenance": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -12,6 +12,16 @@ PhyloExplorer is designed as a static, single-page application with clear separa
 
 This separation ensures that taxonomy is authoritative and reusable across hypotheses, phylogenetic hypotheses remain distinct and never silently combined, and layouts are interchangeable.
 
+## 1.1 Independent Exploration Modes
+
+CladoVision supports three independent but explicitly connected modes of exploration:
+
+1. **Independent taxonomic classifications.** Provider classifications, initially including Catalogue of Life Base, Mammal Diversity Database, AviList, and Reptile Database, remain separate source hierarchies. Provider placements, names, ranks, synonyms, and release context must not be merged into a composite hierarchy.
+2. **Independent dated phylogenetic hypotheses.** Each hypothesis retains its own topology and dated node records. A hypothesis must not be altered to reproduce a taxonomic classification.
+3. **Explicit navigation overlays.** Defensible correspondence records may connect nodes or concepts between classifications and hypotheses. Cross-dataset navigation never changes either underlying hierarchy.
+
+These modes are connected only by versioned, reviewable correspondence records. A taxonomic concept may correspond to a terminal, a clade, several phylogenetic elements, or no element in a particular hypothesis. A phylogenetic node may have no taxonomic counterpart.
+
 ## 2. Data Architecture
 
 ### 2.1 Organization and Formats
@@ -763,6 +773,28 @@ styles.css
 - Integration tests for data loading and validation.
 - Visual regression tests for layouts (pixel comparison of SVG output).
 - No end-to-end tests initially; defer to later milestones.
+
+### 11.4 Independent classification and hypothesis navigation
+
+Classification switching must be provider- and release-aware. An accepted exact equivalent correspondence permits direct navigation to the matching node. If no exact match exists, the application may offer nearest matching ancestor and nearest matching descendant candidates, but must not choose between them automatically. Equally close descendant alternatives are separate choices and must not be reduced by an arbitrary tie-break.
+
+Exact equivalence excludes candidate, provisional, unresolved, rejected, synonym-only, and weak `node_association` records. Exact navigation additionally requires the source concept, destination concept or node, relationship scope, and review status to support the correspondence defensibly.
+
+Each classification retains its own most recently visited node. Switching away and back restores that classification's remembered node. Viewport zoom/pan and approximate screen position, plus collapse/expand and sampling state where practical, should be restored per classification or per classification/view context.
+
+### 11.5 Comparative visualization
+
+Simultaneous comparison of independent classifications and visualization of their agreement and disagreement are future work. Such work may use different-colored branches and represent divergence, reconvergence, split/lump behavior, and uncertain correspondence. It must preserve source meanings and must not imply that separate hierarchies have been merged.
+
+Comparative rendering is not an initial implementation requirement.
+
+### 11.6 Current implementation status
+
+- The browser application currently renders one phylogenetic hypothesis and primarily uses taxonomy for annotation and detail information.
+- Independent provider placements exist in the multi-source registry, but the application does not yet render separate provider classification trees.
+- Browser correspondence data is not a complete classification-to-classification navigation index.
+- Navigation history and viewport capture/restore are not implemented.
+- Existing correspondence candidates, including computed exact-selected-descendant evidence, are evidence or candidates; they are not accepted equivalences.
 
 ## 12. Unresolved Questions
 

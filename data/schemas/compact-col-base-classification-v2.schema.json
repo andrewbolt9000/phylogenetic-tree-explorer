@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CladoVision Compact CoL Base Classification Prototype v2",
+  "type": "object",
+  "properties": {
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "subjectId",
+          "subjectType",
+          "parentPlacementId",
+          "rank",
+          "displayName",
+          "sourceRecordOccurrenceId"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^pe:classification-placement:" },
+          "subjectId": { "type": "string" },
+          "subjectType": { "type": "string", "enum": ["taxon", "name_usage", "informal_grouping"] },
+          "parentPlacementId": { "type": ["string", "null"], "pattern": "^pe:classification-placement:" },
+          "sourceParentRecordId": { "type": ["string", "null"] },
+          "sourceRecordId": { "type": ["string", "null"] },
+          "rank": { "type": ["string", "null"] },
+          "displayName": { "type": "string", "minLength": 1 },
+          "sourceNameUsageId": { "type": ["string", "null"], "pattern": "^pe:name-usage:" },
+          "classificationReleaseId": { "type": ["string", "null"], "pattern": "^pe:classification-release:" },
+          "sourceParentResolution": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "not_in_bounded_package",
+              "unresolved_provider_id",
+              "missing_source_parent",
+              "source_reference_only"
+            ]
+          },
+          "reviewStatus": { "type": "string", "enum": ["accepted", "provisional", "unresolved", "rejected"] },
+          "evidenceRefs": { "type": "array", "items": { "type": "string" } },
+          "sourceRecordOccurrenceId": { "type": "string", "pattern": "^pe:source-occurrence:" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

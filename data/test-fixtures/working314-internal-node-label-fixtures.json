@@ -1,0 +1,263 @@
+{
+  "status": "temporary_label_test_fixtures_not_production_mappings",
+  "note": "Temporary internal-node label test fixtures from docs review (data/initial_lists/working314_internal_node_mapping_candidates_v1/fixture-specification.md). Review statuses are fixture recommendations pending maintainer decisions recorded there; they are not production mapping review outcomes and must not be imported into production mapping data.",
+  "hypothesis_id": "phylo_working_314",
+  "source_tree_sha256": "91e0ac26eed51f738af365f40f18b05d5433115d250999a0f449dc45f74b4743",
+  "assertions": [
+    {
+      "fixture_id": "F1",
+      "target_node_id": "ancestor_working_1_1_1_0_0",
+      "concept": {
+        "kind": "provider_name_usage",
+        "provider": "NCBI",
+        "source_release": "taxdump snapshot 2026-11-20",
+        "rank": "order",
+        "name": "Crocodylia"
+      },
+      "relationship_type": "clade_correspondence",
+      "review_status": "provisional",
+      "review_justification": "Exact in-dataset correspondence corroborated by Reptile Database (2026-10-01) and COL26.10; crown identity and source rooting unreviewed. Sole recommended candidate for promotion to accepted via an explicit review event.",
+      "evidence": {
+        "supporting": [
+          "data/initial_lists/working314_internal_node_mapping_candidates_v1/report.md#c1"
+        ],
+        "conflicting": [],
+        "contextual": []
+      },
+      "rationale": "Node is the MRCA of all 8 selected crocodylians, spanning Alligatoridae, Crocodylidae, and Gavialidae.",
+      "limitations": "Exact match is within Working 314 only; real-world crocodylian coverage incomplete."
+    },
+    {
+      "fixture_id": "F2",
+      "target_node_id": "ancestor_working_1_1_1_0_1",
+      "concept": {
+        "kind": "provider_name_usage",
+        "provider": "NCBI",
+        "source_release": "taxdump snapshot 2026-11-20",
+        "rank": "class",
+        "name": "Aves"
+      },
+      "relationship_type": "clade_correspondence",
+      "review_status": "provisional",
+      "review_justification": "Exact for NCBI and CoL at class rank; spans the palaeognath-neognath split; rooting and rank-circumscription review outstanding. AviList has no class rank.",
+      "evidence": {
+        "supporting": [
+          "data/initial_lists/working314_internal_node_mapping_candidates_v1/report.md#c3"
+        ],
+        "conflicting": [],
+        "contextual": []
+      },
+      "rationale": "MRCA of all 72 selected birds.",
+      "limitations": "Crown-Aves identity depends on unreviewed source rooting."
+    },
+    {
+      "fixture_id": "F3",
+      "target_node_id": "ancestor_working_1_0_0_1_1_0_0_1_1_1",
+      "concept": {
+        "kind": "provider_name_usage",
+        "provider": "NCBI",
+        "source_release": "taxdump snapshot 2026-11-20",
+        "rank": "order",
+        "name": "Artiodactyla"
+      },
+      "relationship_type": "clade_correspondence",
+      "review_status": "provisional",
+      "review_justification": "Exact for the cetacean-inclusive circumscription (NCBI, corroborated by MDD v2.5).",
+      "evidence": {
+        "supporting": [
+          "data/initial_lists/working314_internal_node_mapping_candidates_v1/report.md#c4"
+        ],
+        "conflicting": [
+          "fixture:F4"
+        ],
+        "contextual": []
+      },
+      "rationale": "MRCA of all 37 selected artiodactyls including the 14 cetaceans.",
+      "limitations": "CoL uses a conflicting cetacean-exclusive circumscription; the disagreement must remain visible."
+    },
+    {
+      "fixture_id": "F4",
+      "target_node_id": "ancestor_working_1_0_0_1_1_0_0_1_1_1",
+      "concept": {
+        "kind": "provider_name_usage",
+        "provider": "col_base",
+        "source_release": "COL26.10, dataset 316595, issued 2026-10-14",
+        "rank": "order",
+        "name": "Artiodactyla"
+      },
+      "relationship_type": "clade_correspondence",
+      "review_status": "rejected",
+      "review_justification": "Temporary fixture rejection pending the maintainer's recorded decision: the node's clade contains 14 taxa (CoL order Cetacea) that this concept excludes, so the correspondence as stated is contradicted. Rejection concerns this correspondence, not CoL's classification.",
+      "evidence": {
+        "supporting": [],
+        "conflicting": [
+          "data/initial_lists/working314_internal_node_mapping_candidates_v1/report.md#c4"
+        ],
+        "contextual": [
+          "fixture:F3",
+          "fixture:F5"
+        ]
+      },
+      "rationale": "Gives the resolver a truthful rejected-status case for conflicting provider circumscriptions.",
+      "limitations": "Not a production review decision."
+    },
+    {
+      "fixture_id": "F5",
+      "target_node_id": "ancestor_working_1_0_0_1_1_0_0_1_1_1_1_1_1_0",
+      "concept": {
+        "kind": "provider_name_usage",
+        "provider": "col_base",
+        "source_release": "COL26.10, dataset 316595, issued 2026-10-14",
+        "rank": "order",
+        "name": "Cetacea"
+      },
+      "relationship_type": "clade_correspondence",
+      "review_status": "provisional",
+      "review_justification": "Exact at the nested 14-terminal node; CoL-only at this rank.",
+      "evidence": {
+        "supporting": [
+          "data/initial_lists/working314_internal_node_mapping_candidates_v1/report.md#c4"
+        ],
+        "conflicting": [],
+        "contextual": [
+          "fixture:F3"
+        ]
+      },
+      "rationale": "MRCA of all 14 selected cetaceans.",
+      "limitations": "NCBI/MDD treat these taxa inside Artiodactyla; no independent corroboration at order rank."
+    },
+    {
+      "fixture_id": "F6",
+      "target_node_id": "ancestor_working_1_1_1_0_1_1_0_0_1_0_1",
+      "concept": {
+        "kind": "provider_name_usage",
+        "provider": "AviList",
+        "source_release": "AviList v2026",
+        "rank": "family",
+        "name": "Anatidae"
+      },
+      "relationship_type": "clade_correspondence",
+      "review_status": "provisional",
+      "review_justification": "Exact for all four selected anatids (corroborated by NCBI and CoL); crown status undetermined because the repository has no subfamily evidence.",
+      "evidence": {
+        "supporting": [
+          "data/initial_lists/working314_internal_node_mapping_candidates_v1/report.md#c5"
+        ],
+        "conflicting": [],
+        "contextual": [
+          "fixture:F7"
+        ]
+      },
+      "rationale": "Family-level correspondence for the duck/goose/swan node.",
+      "limitations": "Intra-family sampling depth unreviewed."
+    },
+    {
+      "fixture_id": "F7",
+      "target_node_id": "ancestor_working_1_1_1_0_1_1_0_0_1_0_1",
+      "concept": {
+        "kind": "provider_name_usage",
+        "provider": "AviList",
+        "source_release": "AviList v2026",
+        "rank": "order",
+        "name": "Anseriformes"
+      },
+      "relationship_type": "node_association",
+      "review_status": "unresolved",
+      "review_justification": "The node is the MRCA of all selected members of the order, but crown-order correspondence is doubtful with Anhimidae and Anseranatidae unsampled; evidence cannot establish which divergence the node represents relative to the order concept.",
+      "evidence": {
+        "supporting": [
+          "data/initial_lists/working314_internal_node_mapping_candidates_v1/report.md#c5"
+        ],
+        "conflicting": [],
+        "contextual": [
+          "fixture:F6"
+        ]
+      },
+      "rationale": "Stated general association: MRCA of all selected members of the order.",
+      "limitations": "Identical sampled descendants do not make Anatidae and Anseriformes equivalent."
+    },
+    {
+      "fixture_id": "F8",
+      "target_node_id": "ancestor_working_1_0_0_1_1_0_1_1_1_0_1_0_1_0_1_0",
+      "concept": {
+        "kind": "provider_name_usage",
+        "provider": "col_base",
+        "source_release": "COL26.10, dataset 316595, issued 2026-10-14",
+        "rank": "subfamily",
+        "name": "Homininae"
+      },
+      "relationship_type": "clade_correspondence",
+      "review_status": "unresolved",
+      "review_justification": "Exact in-dataset, but the concept's membership is incomplete in the roster (Homo absent); crown coincidence depends on Homo's placement, which is not recorded in the repository.",
+      "evidence": {
+        "supporting": [
+          "data/initial_lists/working314_internal_node_mapping_candidates_v1/report.md#c6"
+        ],
+        "conflicting": [],
+        "contextual": []
+      },
+      "rationale": "Partial sampled-coverage case.",
+      "limitations": "Sampled membership incomplete: Homo absent from the Working 314 roster."
+    },
+    {
+      "fixture_id": "F9",
+      "target_node_id": "ancestor_working_1_0_0_1_1_0_1_1_1_0_1_0_1_0_1_0_1_0",
+      "concept": {
+        "kind": "provider_name_usage",
+        "provider": "NCBI",
+        "source_release": "taxdump snapshot 2026-11-20",
+        "rank": "genus",
+        "name": "Pan"
+      },
+      "relationship_type": "node_association",
+      "review_status": "provisional",
+      "review_justification": "MRCA of the selected Pan species (corroborated by CoL genus); whether the selected membership exhausts the genus concept is not recorded in the repository.",
+      "evidence": {
+        "supporting": [
+          "data/initial_lists/working314_internal_node_mapping_candidates_v1/report.md#c7"
+        ],
+        "conflicting": [],
+        "contextual": []
+      },
+      "rationale": "Within-group divergence representation; also the guard case that the unary parent must not inherit this label.",
+      "limitations": "Targets the branching child only; never its unary parent."
+    },
+    {
+      "fixture_id": "F10",
+      "target_node_id": "ancestor_working_1_0_0_1_1_0_0_1_1_0_1_0_1_0_0_1_0_0_1_0_0_0_0_1_1",
+      "concept": {
+        "kind": "provider_name_usage",
+        "provider": "NCBI",
+        "source_release": "taxdump snapshot 2026-11-20",
+        "rank": "genus",
+        "name": "Canis"
+      },
+      "relationship_type": "node_association",
+      "review_status": "provisional",
+      "review_justification": "MRCA of the three selected Canis (corroborated by CoL genus); genus undersampled; surrounding zero-length edges are raw source values and must not be read as simultaneous divergence.",
+      "evidence": {
+        "supporting": [
+          "data/initial_lists/working314_internal_node_mapping_candidates_v1/report.md#c8"
+        ],
+        "conflicting": [],
+        "contextual": []
+      },
+      "rationale": "Within-group divergence representation with zero-length-edge rendering caution.",
+      "limitations": "Not demonstrably the crown-Canis ancestor."
+    }
+  ],
+  "unmapped_nodes": [
+    {
+      "node_id": "ancestor_working_1_0_0_1_1_0_1_1_1_0_1_0_1_0_1_0_1",
+      "reason": "Unary Pan-lineage stem segment; no distinguishing concept; must never display 'Pan'."
+    },
+    {
+      "node_id": "ancestor_working_1_0_0_1_1_0_0_1_1",
+      "reason": "Carnivora + Perissodactyla + Artiodactyla span; no concept in any captured provider field."
+    },
+    {
+      "node_id": "ancestor_working_root",
+      "reason": "Tetrapoda absent from provider fields; root circumscription unverified."
+    }
+  ]
+}

@@ -1,70 +1,104 @@
 # PhyloExplorer Visualization Settings
-# Version: 1.0
-# Generated at: 2026-11-17T18:01:09.068Z
+# Version: 2.3
+# Version 1.0 files remain supported; missing version-2 fields use current defaults.
+# Generated at: 2026-11-30T17:21:57.483Z
 
 # DATASET
-dataset: tetrapods  # Dataset loaded by default (mammals, animals, mammals-600, tetrapods)
+dataset: working-314  # Dataset loaded by default; values mammals, animals, mammals-600, tetrapods, working-314, idealized-cladovision; default mammals
 
 # TREE MANIPULATION
-maxSampledSpecies: 3  # Maximum leaves in a fresh Alt-click sample (1-50)
+maxSampledSpecies: 4  # Maximum number of leaves in a fresh Alt-click sample; range 1..50; default 10
 
 # FORCES
-charge: 450  # Repulsion strength for non-leaf nodes (0-1500)
-leafCharge: 590  # Repulsion strength for leaf/terminal nodes (0-1500)
-linkStrength: 0.10  # Link stiffness (0-1)
-rootLinkStrength: 258  # Root-proximity modifier (UI 0-2000, internal 0-20 via /100)
-ageLinkStrength: 0.00  # Age-based modifier (UI 0-500, per Ma)
-topologyRepulsionX: 0  # Master control; 0 disables (UI 0-100, internal 0-10)
-topologyRepulsionA: 10  # Baseline offset (UI 0-100, internal 0-10)
-topologyRepulsionB: 10  # Force scale (UI 0-100, internal 0-10)
-lockRootPosition: true  # Keep root fixed in place
-windDirection: 0  # Wind direction (0-360°, 0=right, 90=down, 180=left, 270=up)
-windStrength: 38  # Wind force (UI 0-2000, internal 0-1.0 via /2000; 0 disables)
-velocityDecay: 0.15  # Friction on node velocity (0.05-0.9)
-alphaDecay: 0.053  # Simulation cooling rate (0.001-0.1)
+charge: 450  # Repulsion strength for non-leaf nodes; range 0..1500; default 300
+leafCharge: 590  # Repulsion strength for leaf/terminal nodes; range 0..1500; default 300
+linkStrength: 0.1  # Link/edge stiffness (spring strength); range 0..1; default 0.5
+rootLinkStrength: 258  # Root-proximity link strength modifier (UI 0-2000, internal 0-20 via /100 conversion; 0 disables); range 0..2000; default 0
+ageLinkStrength: 0  # Age-based link strength modifier (UI 0-500; produces ageLinkStrength/1000 * divergenceAgeMa contribution; 0 disables); range 0..500; default 0
+topologyRepulsionX: 0  # Topology repulsion master control (UI 0-100, internal 0-10 after /10 conversion; 0 disables); range 0..100; default 0
+topologyRepulsionA: 10  # Topology repulsion baseline/offset (UI 0-100, internal 0-10 after /10 conversion); range 0..100; default 10
+topologyRepulsionB: 10  # Topology repulsion force scale multiplier (UI 0-100, internal 0-10 after /10 conversion); range 0..100; default 10
+edgeElasticityC: 0  # Root elasticity adjustment; range 0..10; default 0
+lockRootPosition: true  # Keep the phylogenetic root fixed in place; default true
+windDirection: 0  # Wind direction in degrees; 0 is right, 90 is down; range 0..360; default 0
+windStrength: 38  # Directional wind force (UI 0-2000, internal 0-1.0 via /2000 conversion; 0 disables wind). Wind applies constant acceleration independent of simulation cooling.; range 0..2000; default 0
+velocityDecay: 0.15  # Friction: fraction of node velocity removed each tick. Higher values stop motion sooner; lower values preserve momentum.; range 0.05..0.9; default 0.4
+alphaDecay: 0.053  # Cooling: how fast the simulation energy (alpha) decays. Higher values settle sooner; lower values keep the layout active longer.; range 0.001..0.1; default 0.02
+
+# FORCE LAYOUT & SPACING
+topologyFalloffModel: inverse  # Topology repulsion distance falloff model; values inverse, linear, exponential, power, inverseSquare, logistic; default inverse
+topologyDistanceMin: 1  # Minimum effective topology distance; range 0.01..1000; default 1
+topologyDistanceMax: 256  # Maximum effective topology distance; range 0.02..10000; default 256
+topologyForceMin: 0  # Minimum topology force magnitude; range 0..1000; default 0
+topologyForceMax: 1000  # Maximum topology force magnitude; range 0..1000; default 1000
+topologyForceBase: 1  # Base topology force magnitude; range 0..100; default 1
+topologyForceMultiplier: 1  # Topology force multiplier; range 0..100; default 1
+topologyLinearEnd: 0  # Linear falloff at maximum distance; range 0..1; default 0
+topologyExponentialDecay: 2  # Exponential decay coefficient; range 0..50; default 2
+topologyPowerExponent: 2  # Power-law exponent; range 0.05..20; default 2
+topologyPowerScale: 1  # Power-law scale; range 0..1000; default 1
+topologyInverseSquareScale: 1  # Inverse-square scale; range 0..10000; default 1
+topologyInverseSquareOffset: 0  # Inverse-square distance offset; range 0..1000; default 0
+topologyLogisticMidpoint: 0.5  # Logistic normalized-distance midpoint; range 0..1; default 0.5
+topologyLogisticSteepness: 10  # Logistic transition steepness; range 0.01..100; default 10
+linkDistance: 30  # Preferred D3 link equilibrium distance in pixels; range 1..1000; default 30
+chargeDistanceMin: 0  # D3 many-body minimum distance in pixels; range 0..1000; default 0
+chargeDistanceMax: 100000  # D3 many-body maximum distance in pixels; 100000 is effectively unbounded; range 1..100000; default 100000
+chargeTheta: 0.9  # Barnes-Hut theta accuracy/performance threshold; range 0..1; default 0.9
+collisionRadiusInternal: 6  # Internal-node collision radius in pixels; range 0..200; default 6
+collisionRadiusLeaf: 8  # Leaf collision radius in pixels; range 0..200; default 8
+collisionStrength: 1  # D3 collision correction strength; range 0..1; default 1
+spawnDisplacementMin: 4  # Minimum initial distance from a newly revealed node parent in pixels; range 0..500; default 4
+spawnDisplacementMax: 14  # Maximum initial distance from a newly revealed node parent in pixels; range 0.01..500; default 14
+temporalDistanceMode: false  # Use resolved temporal differences as exact geometric edge constraints; default false
+temporalXMode: false  # Lock eligible node X coordinates to exact temporal positions; default false
+temporalDistanceInterpretation: adjusted  # Selected scientific interpretation for temporal link distances; values adjusted, source_reported, conditional_position, stored_age_ma; default adjusted
+temporalPixelsPerUnit: 1  # Pixels per resolved temporal unit; range 0.01..10000; default 1
+temporalDistanceMin: 1  # Legacy temporal minimum retained for YAML compatibility and ignored by rigid constraints; range 0..10000; default 1
+temporalDistanceMax: 500  # Legacy temporal maximum retained for YAML compatibility and ignored by rigid constraints; range 0.01..10000; default 500
+temporalZeroPolicy: useMinimumNumericalConstraint  # Legacy setting retained for YAML compatibility; rigid constraints preserve genuine zero; values useMinimumNumericalConstraint, preserveZero; default useMinimumNumericalConstraint
+temporalMissingPolicy: preserveTopology  # Missing or invalid links preserve topology without an ordinary spring target; values preserveTopology; default preserveTopology
 
 # APPEARANCE
-backgroundWhiteLevel: 100  # Background color blend (0=light blue #e8f4f8, 100=white #ffffff)
-edgeThickness: 8.25  # Stroke width (0.5-11)
-nodeCircleSize: 1.60  # Node circle radius (0.5-8)
-graphFontSize: 11  # Node label font (8-38px)
-sidebarFontSize: 15  # Sidebar font (10-24px)
-rootProximityWeighting: 0.00  # Edge thickness near root (0-1)
-edgeElasticityC: 0.00  # Root elasticity adjustment (0-10)
+backgroundWhiteLevel: 100  # Background color blend (0=#e8f4f8 light blue, 100=#ffffff white); range 0..100; default 0
+edgeThickness: 8.25  # Stroke width of phylogenetic edges; range 0.5..32; default 1.5
+nodeCircleSize: 1.6  # Radius multiplier for node background circles; range 0.5..8; default 1
+graphFontSize: 11  # Font size for node labels in pixels; range 8..38; default 11
+sidebarFontSize: 15  # Font size for sidebar controls in pixels; range 10..24; default 14
+nodeDateFontSize: 8  # Font size for node date labels in pixels; range 6..16; default 8
+rootProximityWeighting: 0  # Edge thickness weighting near root; range 0..1; default 0
+showGrid: true  # Display the background grid; default true
+gridSpacing: 20  # Distance between minor grid lines in pixels; range 10..200; default 50
+gridMinorLineWidth: 0.5  # Stroke width of ordinary grid lines; range 0.25..5; default 0.5
+gridMediumLineWidth: 1.5  # Stroke width of every-fifth grid line; range 0.25..5; default 1
+gridMajorLineWidth: 2.75  # Stroke width of every-tenth grid line; range 0.25..5; default 1.5
+gridOpacity: 0.25  # Opacity of grid lines (0-1); range 0..1; default 0.3
+hoverHighlightSize: 58  # Radius of the hover highlight circle in pixels; range 0..200; default 15
+taxonomySpeciesHoverHighlightSize: 58  # Radius for taxonomy species leaf hover circles; range 0..200; default 15
+taxonomyAncestorHoverHighlightSize: 58  # Radius for non-species taxonomy hover circles; range 0..200; default 15
+hoverHighlightXOffset: 0  # Horizontal offset of hover highlight in pixels; range -50..50; default 0
+hoverHighlightYOffset: -23  # Vertical offset of hover highlight in pixels; range -50..50; default 0
+hoverHighlightOpacity: 70  # Opacity of hover highlight in percentage; range 0..100; default 70
+textBackgroundYOffset: -2  # Vertical offset of text backgrounds in pixels; range -50..50; default 0
+textBackgroundHeight: 0.8  # Height multiplier for text background rectangles; range 0.5..2; default 1.2
+silhouetteShadowEnabled: true  # Display shadow effects beneath silhouettes; default true
+silhouetteShadowXOffset: 2  # Horizontal offset of silhouette shadow in pixels; range -20..20; default 2
+silhouetteShadowYOffset: 2  # Vertical offset of silhouette shadow in pixels; range -20..20; default 2
+silhouetteShadowOpacity: 0.3  # Opacity of silhouette shadows (0-1); range 0..1; default 0.3
 
 # SILHOUETTES
-silhouetteSizePercent: 100  # Size relative to default (30-300%)
-silhouetteXOffset: 0  # Horizontal offset (px)
-silhouetteYOffset: -24  # Vertical offset (px)
-silhouetteGrayscale: 90  # Grayscale (0-100, 0=black, 100=white)
-silhouetteOpacity: 1.00  # Opacity (0-1)
-
-# GRID
-showGrid: true  # Display the background grid
-gridSpacing: 20  # Distance between minor lines (10-200 px)
-gridMinorLineWidth: 0.50  # Minor line width (0.25-5 px)
-gridMediumLineWidth: 1.50  # Medium line width (0.25-5 px)
-gridMajorLineWidth: 2.75  # Major line width (0.25-5 px)
-gridOpacity: 0.25  # Grid opacity (0-1)
-
-# HOVER HIGHLIGHT
-hoverHighlightSize: 58  # Highlight circle radius (0-200px)
-hoverHighlightXOffset: 0  # Horizontal offset (px)
-hoverHighlightYOffset: -23  # Vertical offset (px)
-hoverHighlightOpacity: 70  # Highlight opacity (0-100%)
-
-# TEXT BACKGROUNDS
-textBackgroundYOffset: -2  # Vertical offset of text backgrounds (px)
-textBackgroundHeight: 0.8  # Height multiplier (0.5-2.0)
-
-# SILHOUETTE SHADOWS
-silhouetteShadowEnabled: true  # Display shadow effects
-silhouetteShadowXOffset: 2  # Horizontal offset (px)
-silhouetteShadowYOffset: 2  # Vertical offset (px)
-silhouetteShadowOpacity: 0.30  # Shadow opacity (0-1)
+silhouetteSizePercent: 100  # Silhouette size relative to default (%); range 30..300; default 100
+descendantRepresentativeCount: 3  # Verified descendant images around higher-rank taxonomy nodes; range 0..12; default 3
+descendantRepresentativeImageSizePercent: 80  # Descendant representative size relative to its base (%); range 30..200; default 80
+descendantRepresentativeCircleRadius: 24  # Radius of descendant representative image circle in pixels; range 0..200; default 24
+silhouetteXOffset: 0  # Horizontal offset for silhouettes (pixels); range -100..100; default 0
+silhouetteYOffset: -24  # Vertical offset for silhouettes (pixels); range -100..100; default 0
+silhouetteGrayscale: 90  # Grayscale amount (0=black, 50=gray, 100=white); range 0..100; default 50
+silhouetteOpacity: 1  # Opacity of silhouettes; range 0..1; default 1
 
 # TOGGLES
-showNodeDates: true  # Show divergence estimates
-nodeDateFontSize: 8  # Node date font size (6-16px)
-showSpeciesEstablishmentDates: false  # Show species establishment dates (data pending)
-showAncestralLabels: false  # Show clade names
+showNodeDates: true  # Display divergence age estimates on nodes; default true
+showTaxonomyLabels: true  # Display taxonomy correspondence labels on nodes; default true
+reducedTreeView: false  # Display a reversible reduced view of safe unary chains; default false
+showSpeciesEstablishmentDates: false  # Display species/taxon establishment/description dates (data not yet available); default false
+showAncestralLabels: false  # Display clade names on ancestral nodes; default false

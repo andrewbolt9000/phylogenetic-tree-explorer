@@ -148,6 +148,43 @@ class TreeDisplayProjection {
     return result;
   }
 
+  getSamplingRuntimeState() {
+    return {
+      maxSampledSpecies: this.options.maxSampledSpecies,
+      samples: [...this.getAllActiveSamples().values()].map(sample => ({
+        ancestorId: sample.ancestorId,
+        terminalIds: [...sample.terminalIds],
+      })),
+    };
+  }
+
+  restoreActiveSamples(samples, maxSampledSpecies = null) {
+    this._activeSamples.clear();
+    if (Number.isFinite(maxSampledSpecies) && maxSampledSpecies > 0) {
+      this.options.maxSampledSpecies =
+        Math.max(1, Math.min(maxSampledSpecies, 50));
+    }
+    for (const sample of Array.isArray(samples) ? samples : []) {
+      if (!sample ||
+          !this.graph.getNodes().has(sample.ancestorId) ||
+          this.graph.getChildren(sample.ancestorId).length === 0) {
+        continue;
+      }
+      const terminalIds = new Set(
+        (Array.isArray(sample.terminalIds) ? sample.terminalIds : [])
+          .filter(nodeId =>
+            this.graph.getNodes().has(nodeId) &&
+            this.graph.getChildren(nodeId).length === 0 &&
+            this.graph.getPathToRoot(nodeId).includes(sample.ancestorId)
+          )
+      );
+      if (terminalIds.size > 0) {
+        this._activeSamples.set(sample.ancestorId, { terminalIds });
+      }
+    }
+    this._projection = this._generateProjection();
+  }
+
   /**
    * Get list of ancestor IDs that have active samples.
    *
@@ -195,7 +232,15 @@ class TreeDisplayProjection {
       abbreviatedLinks: this._projection.abbreviatedLinks.map(link => ({
         sourceId: link.sourceId,
         targetId: link.targetId,
-        type: link.type
+        type: link.type,
+        compressedSegment: link.compressedSegment
+          ? {
+            ...link.compressedSegment,
+            originalNodeIds: [...link.compressedSegment.originalNodeIds],
+            originalEdges: link.compressedSegment.originalEdges
+              .map(edge => ({ ...edge })),
+          }
+          : null,
       }))
     };
   }
@@ -233,7 +278,15 @@ class TreeDisplayProjection {
     return this._projection.abbreviatedLinks.map(link => ({
       sourceId: link.sourceId,
       targetId: link.targetId,
-      type: link.type
+      type: link.type,
+      compressedSegment: link.compressedSegment
+        ? {
+          ...link.compressedSegment,
+          originalNodeIds: [...link.compressedSegment.originalNodeIds],
+          originalEdges: link.compressedSegment.originalEdges
+            .map(edge => ({ ...edge })),
+        }
+        : null,
     }));
   }
 
@@ -589,7 +642,7 @@ class TreeDisplayProjection {
    * @private
    */
   _generateAbbreviatedLinks(visibleNodeIds) {
-    const linkSet = new Set(); // Deduplicate using "sourceId|targetId" strings
+    const linkMap = new Map();
 
     // Process terminals from ALL active samples
     for (const sample of this._activeSamples.values()) {
@@ -605,9 +658,16 @@ class TreeDisplayProjection {
           const deepestVisibleAncestor = this._findDeepestVisibleAncestor(terminalId, visibleNodeIds);
 
           if (deepestVisibleAncestor && deepestVisibleAncestor !== terminalId) {
-            // Create link key for deduplication
             const linkKey = `${deepestVisibleAncestor}|${terminalId}`;
-            linkSet.add(linkKey);
+            linkMap.set(linkKey, {
+              sourceId: deepestVisibleAncestor,
+              targetId: terminalId,
+              type: 'abbreviated',
+              compressedSegment: this._buildCompressedSegment(
+                deepestVisibleAncestor,
+                terminalId
+              ),
+            });
           }
         }
         // If parent is visible AND expanded, the biological link handles the connection
@@ -615,16 +675,23 @@ class TreeDisplayProjection {
     }
 
     // Convert link keys back to link objects
-    const links = Array.from(linkSet).map(linkKey => {
-      const [sourceId, targetId] = linkKey.split('|');
-      return {
-        sourceId,
-        targetId,
-        type: 'abbreviated'
-      };
-    });
+    return [...linkMap.values()];
+  }
 
-    return links;
+  _buildCompressedSegment(sourceId, targetId) {
+    const targetPath = this.graph.getPathToRoot(targetId);
+    const sourceIndex = targetPath.indexOf(sourceId);
+    if (sourceIndex <= 0) return null;
+    const originalNodeIds = targetPath.slice(0, sourceIndex + 1).reverse();
+    return {
+      startId: sourceId,
+      destinationId: targetId,
+      originalNodeIds,
+      originalEdges: originalNodeIds.slice(0, -1).map((nodeId, index) => ({
+        sourceId: nodeId,
+        targetId: originalNodeIds[index + 1],
+      })),
+    };
   }
 
   /**
@@ -705,6 +772,16 @@ class TreeDisplayProjection {
    * @private
    */
   _getBranchTerminals(ancestorId, includeTerminal = () => true) {
+    const samplingBranches =
+      this.graph.getSamplingBranchTerminals?.(ancestorId);
+    if (samplingBranches) {
+      return samplingBranches
+        .map(branch => ({
+          childId: branch.childId,
+          terminals: branch.terminals.filter(includeTerminal),
+        }))
+        .filter(branch => branch.terminals.length > 0);
+    }
     const branchTerminals = [];
     for (const childId of this.graph.getChildren(ancestorId)) {
       const terminals = this._getTerminalDescendantsOf(childId).filter(includeTerminal);

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cladovision.local/schemas/tree-view-contract.schema.json",
+  "title": "CladoVision Independent Tree View Contract",
+  "type": "object",
+  "required": ["schemaVersion", "views", "relationships"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/taxonomyView" },
+          { "$ref": "#/$defs/phylogenyView" }
+        ]
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/viewRelationship" }
+    }
+  },
+  "$defs": {
+    "availability": {
+      "type": "object",
+      "required": ["presentable", "basis", "correspondenceCoverage"],
+      "additionalProperties": false,
+      "properties": {
+        "presentable": { "type": "boolean" },
+        "basis": { "type": "string", "minLength": 1 },
+        "correspondenceCoverage": {
+          "type": "string",
+          "enum": ["not_declared", "none", "candidate_only", "partial", "fixture_reviewed"]
+        }
+      }
+    },
+    "taxonomyView": {
+      "type": "object",
+      "required": [
+        "viewKey",
+        "viewType",
+        "classificationId",
+        "releaseId",
+        "componentId",
+        "packageId",
+        "provider",
+        "providerRelease",
+        "scientificStatus",
+        "availability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "viewKey": { "type": "string", "pattern": "^taxonomy:" },
+        "viewType": { "const": "taxonomy" },
+        "classificationId": { "type": "string", "minLength": 1 },
+        "releaseId": { "type": "string", "minLength": 1 },
+        "componentId": { "type": "string", "minLength": 1 },
+        "packageId": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "minLength": 1 },
+        "providerRelease": { "type": "string", "minLength": 1 },
+        "displayName": { "type": ["string", "null"] },
+        "scientificStatus": {
+          "type": "string",
+          "enum": ["source_classification", "fictional_fixture", "local_working"]
+        },
+        "availability": { "$ref": "#/$defs/availability" }
+      }
+    },
+    "phylogenyView": {
+      "type": "object",
+      "required": [
+        "viewKey",
+        "viewType",
+        "hypothesisId",
+        "datasetId",
+        "datasetPackageId",
+        "provider",
+        "sourceRelease",
+        "scientificStatus",
+        "availability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "viewKey": { "type": "string", "pattern": "^phylogeny:" },
+        "viewType": { "const": "phylogeny" },
+        "hypothesisId": { "type": "string", "minLength": 1 },
+        "datasetVersionId": { "type": ["string", "null"] },
+        "datasetId": { "type": "string", "minLength": 1 },
+        "datasetPackageId": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "minLength": 1 },
+        "sourceRelease": { "type": "string", "minLength": 1 },
+        "displayName": { "type": ["string", "null"] },
+        "scientificStatus": {
+          "type": "string",
+          "enum": ["source_hypothesis", "fictional_fixture", "local_working"]
+        },
+        "availability": { "$ref": "#/$defs/availability" }
+      }
+    },
+    "viewRelationship": {
+      "type": "object",
+      "required": [
+        "relationshipId",
+        "taxonomyViewKey",
+        "phylogenyViewKey",
+        "scope",
+        "basis",
+        "reviewStatus",
+        "scientificStatus"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "relationshipId": { "type": "string", "minLength": 1 },
+        "taxonomyViewKey": { "type": "string", "pattern": "^taxonomy:" },
+        "phylogenyViewKey": { "type": "string", "pattern": "^phylogeny:" },
+        "scope": { "type": "string", "minLength": 1 },
+        "basis": { "type": "string", "minLength": 1 },
+        "mappingSetRef": { "type": ["string", "null"] },
+        "reviewStatus": {
+          "const": "accepted"
+        },
+        "scientificStatus": {
+          "type": "string",
+          "enum": ["production", "fictional_fixture", "local_working"]
+        }
+      }
+    }
+  }
+}
