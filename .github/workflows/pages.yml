@@ -22,7 +22,6 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - uses: actions/configure-pages@v5
       - run: npm run build
       - run: node --test scripts/test_pages.test.mjs
       - run: npm run check:pages

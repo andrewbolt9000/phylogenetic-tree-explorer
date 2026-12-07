@@ -5,6 +5,16 @@ import { execFileSync } from 'node:child_process';
 
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 
+test('workflow deploys the allowlisted artifact without querying disabled Pages configuration', () => {
+  const workflow = readFileSync('.github/workflows/pages.yml', 'utf8');
+  assert.doesNotMatch(workflow, /actions\/configure-pages@/);
+  assert.match(workflow, /actions\/upload-pages-artifact@v3/);
+  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.match(workflow, /path:\s*\.pages-output/);
+  assert.match(workflow, /pages:\s*write/);
+  assert.match(workflow, /id-token:\s*write/);
+});
+
 test('deployment preserves public-source attribution including contact information', () => {
   const source = read('data/working-314/taxon-details/222.json');
   const publicCopy = read('.pages-output/data/working-314/taxon-details/222.json');
