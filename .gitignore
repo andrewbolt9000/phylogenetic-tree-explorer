@@ -38,3 +38,6 @@ data/time_tree_raw_data/
 # Original source datasets (not committed)
 data/initial_lists/raw_source/
 node_modules
+
+# Explicitly constructed GitHub Pages artifact
+.pages-output/

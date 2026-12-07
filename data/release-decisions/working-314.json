@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "dataset": "working-314",
+  "projectDecision": {
+    "status": "approved_for_public_inclusion",
+    "authority": "project_owner",
+    "date": "2026-12-06",
+    "scope": "The existing Working 314 dataset and the identified runtime data artifacts, as pinned by the inventory fingerprint.",
+    "provenance": "Explicit project-owner approval. This is not a provider-issued license, provider authorization, or independent legal determination."
+  },
+  "sourceRights": {
+    "status": "not_verified_for_public_redistribution",
+    "evidence": "data/full-tree/source-snapshot.json",
+    "note": "The owner decision does not verify or change TimeTree or other third-party rights; rights review remains necessary before publication."
+  },
+  "runtimeData": {
+    "files": [
+      "data/working-314/taxonomy.json",
+      "data/working-314/hypothesis.json",
+      "data/working-314/divergence-estimates.json",
+      "data/working-314/silhouette-mapping.json",
+      "data/working-314/phylopic_inventory.json",
+      "data/working-314/taxon-index.json",
+      "data/working-314/taxonomy-phylogeny-mappings.json",
+      "data/working-314/node-correspondence-evidence.json",
+      "data/working-314/source-node-map.json",
+      "data/working-314/terminal-classifications.json",
+      "data/full-tree/nodes.json",
+      "data/full-tree/edges.json",
+      "data/full-tree/node-metrics/node-metrics.json",
+      "data/full-tree/working-314-reconciliation/working-314-reconciliation.json"
+    ],
+    "candidateIndex": "data/working-314/taxon-index.json",
+    "candidateIndexSha256": "f1ec80e4b55497c260b67b502ae539b887d686298f0ca0d3d4b47c8442561db4",
+    "candidateFileTemplates": [
+      "data/working-314/taxon-details/{candidateId}.json",
+      "data/working-314/classifications/{candidateId}.json"
+    ],
+    "candidateCount": 314,
+    "fileCount": 642,
+    "fingerprintAlgorithm": "sha256 of UTF-8 lines '<file sha256>  <repository-relative path>\\n', sorted by path",
+    "fingerprintSha256": "e54aad4162ee66a88402278e981f133f84ea6e73874b9c710ccea6b031e4e08e"
+  },
+  "supportingRuntimeFiles": [
+    "data/schemas/taxonomy.schema.json",
+    "data/schemas/hypothesis.schema.json",
+    "data/schemas/divergence-estimates.schema.json",
+    "config/default-settings.yaml"
+  ],
+  "provenanceEvidence": [
+    "data/working-314/metadata.json",
+    "data/full-tree/source-snapshot.json",
+    "data/full-tree/build-manifest.json",
+    "data/full-tree/node-metrics/node-metrics-manifest.json",
+    "data/full-tree/working-314-reconciliation/working-314-reconciliation-manifest.json"
+  ],
+  "limitations": [
+    "Source release, retrieval, redistribution rights, branch-length units and biological rooting remain unverified.",
+    "Taxonomic correspondences remain unreviewed candidates, not accepted mappings.",
+    "Provenance and attribution must accompany any release, after review for rights and sensitive local paths.",
+    "The current Working 314 image path can request remote PhyloPic images and does not fully enforce the taxonomy withdrawal registry; this decision does not clear third-party artwork.",
+    "This decision does not approve raw inputs, provider caches, audit evidence, build intermediates, or other datasets for publication."
+  ]
+}

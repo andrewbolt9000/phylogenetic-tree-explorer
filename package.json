@@ -5,6 +5,8 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
+    "build": "node scripts/build_pages.mjs",
+    "check:pages": "node scripts/build_pages.mjs --check",
     "test": "node --test src/**/*.test.js",
     "dev": "node --watch server.js",
     "validate-fixtures": "node tools/validate-fixtures.js"

@@ -22,6 +22,22 @@ Do not treat all `data/` content as runtime input or all `scripts/` content as a
 
 The application is not established as fully offline. D3 and Working 314 images may use external hosts.
 
+### Public testing artifact and GitHub Pages
+
+The project owner approved existing project materials for public testing; this is a project decision, not verification of upstream redistribution rights or a grant of a third-party license. Public-source rights, attribution, creator/uploader identities, contact information, and scientific qualifications remain unchanged. Project-owner/private environment information is handled only by the deployment metadata sanitization described below.
+
+With the required existing data present and npm dependencies installed from the lockfile, run `npm run build`. It creates `.pages-output/` and refuses to overwrite an existing artifact. `npm run check:pages` rechecks that directory; `node --test scripts/test_pages.test.mjs` tests the distribution transformations and rejection behavior. Remove or rename only an artifact you own before rebuilding. No dataset downloads or data-pipeline builds occur.
+
+The artifact contains the application modules, locally bundled D3 and its license, configuration, current CoL browser and PhyloPic runtime partitions and images, Working 314, full-tree records, legacy animals/mammals/mammals-600/tetrapods datasets, source snapshot manifests, supporting schemas, and used artwork and fonts. The runtime depends on relative URLs so the same artifact works at `/phylogenetic-tree-explorer/`. The public test site is not a directory listing of the repository: provider raw files, caches, audit work, fixtures, scripts, environments, and Git internals are excluded.
+
+The application references only `Jost-Medium.ttf` explicitly. The three approved-but-unused font files `13_Misa.TTF`, `BloxBrk-M7Ke.ttf`, and `JuiceAvocado-8M50n.ttf` are excluded from the deployment artifact because they are not runtime assets, not because their embedded public-source/contact metadata is protected information. The original files remain unchanged. Other artwork may still load remotely in the Working view; its withdrawal and license handling remains separate.
+
+The build produces a sanitized Working 314 metadata copy: private or unavailable local paths are replaced with null, their field names and omission reason are recorded, and checksums and other provenance remain. Public-source attribution, creator/uploader identities, source emails, license URLs, and artwork metadata are copied unchanged. The artifact's `data/deployment-provenance/transformations.json` records only project-owner environment sanitization; source records are untouched.
+
+The allowlist and artifact check reject unexpected files and symlinks, project-owner machine/session paths, private credentials and executable SVG content. They do not reject or redact public-source email addresses or creator/uploader metadata. They also verify package partitions, local image references, the Working release fingerprint, and unchanged copied files. These checks are safeguards, not proof that all project-owner private information has been detected.
+
+[The Pages workflow](../.github/workflows/pages.yml) runs on pushes to `main` or manual dispatch, builds and checks the artifact, then uses GitHub's official Pages actions to deploy it. It cannot deploy until all required inputs are available in the checkout: notably `data/full-tree/tip-metrics.json` and the Working release decision are currently untracked. Once the changes and required approved inputs are added to the repository, select **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow does not publish the repository root.
+
 ## 2. Repository structure
 
 ### Application entry points

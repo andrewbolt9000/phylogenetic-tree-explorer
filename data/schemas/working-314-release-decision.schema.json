@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "dataset", "projectDecision", "sourceRights", "runtimeData", "supportingRuntimeFiles", "provenanceEvidence", "limitations"],
+  "properties": {
+    "schemaVersion": { "type": "string", "enum": ["1.0"] },
+    "dataset": { "type": "string", "enum": ["working-314"] },
+    "projectDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "authority", "date", "scope", "provenance"],
+      "properties": {
+        "status": { "type": "string", "enum": ["approved_for_public_inclusion"] },
+        "authority": { "type": "string", "enum": ["project_owner"] },
+        "date": { "type": "string", "format": "date" },
+        "scope": { "type": "string", "pattern": "^.+" },
+        "provenance": { "type": "string", "pattern": "^.+" }
+      }
+    },
+    "sourceRights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence", "note"],
+      "properties": {
+        "status": { "type": "string", "enum": ["not_verified_for_public_redistribution"] },
+        "evidence": { "type": "string", "pattern": "^.+" },
+        "note": { "type": "string", "pattern": "^.+" }
+      }
+    },
+    "runtimeData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "candidateIndex", "candidateIndexSha256", "candidateFileTemplates", "candidateCount", "fileCount", "fingerprintAlgorithm", "fingerprintSha256"],
+      "properties": {
+        "files": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^data/" } },
+        "candidateIndex": { "type": "string", "pattern": "^data/" },
+        "candidateIndexSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "candidateFileTemplates": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^data/" } },
+        "candidateCount": { "type": "integer", "minimum": 1 },
+        "fileCount": { "type": "integer", "minimum": 1 },
+        "fingerprintAlgorithm": { "type": "string", "pattern": "^.+" },
+        "fingerprintSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "supportingRuntimeFiles": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^.+" } },
+    "provenanceEvidence": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^.+" } },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^.+" } }
+  }
+}
