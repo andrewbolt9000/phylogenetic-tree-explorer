@@ -1,0 +1,3148 @@
+{
+  "taxonomy": [
+    {
+      "id": "tax_working_1",
+      "scientificName": "Ornithorhynchus anatinus",
+      "commonName": "Platypus",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_2",
+      "scientificName": "Tachyglossus aculeatus",
+      "commonName": "Short-beaked echidna",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_4",
+      "scientificName": "Didelphis virginiana",
+      "commonName": "Virginia opossum",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_6",
+      "scientificName": "Monodelphis domestica",
+      "commonName": "Gray short-tailed opossum",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_8",
+      "scientificName": "Chironectes minimus",
+      "commonName": "Water opossum",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_10",
+      "scientificName": "Dromiciops gliroides",
+      "commonName": "Monito del monte",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_11",
+      "scientificName": "Macropus giganteus",
+      "commonName": "Eastern grey kangaroo",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_14",
+      "scientificName": "Notamacropus eugenii",
+      "commonName": "Tammar wallaby",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_15",
+      "scientificName": "Wallabia bicolor",
+      "commonName": "Swamp wallaby",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_18",
+      "scientificName": "Phascolarctos cinereus",
+      "commonName": "Koala",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_19",
+      "scientificName": "Vombatus ursinus",
+      "commonName": "Common wombat",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_20",
+      "scientificName": "Lasiorhinus latifrons",
+      "commonName": "Southern hairy-nosed wombat",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_21",
+      "scientificName": "Trichosurus vulpecula",
+      "commonName": "Common brushtail possum",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_22",
+      "scientificName": "Pseudocheirus peregrinus",
+      "commonName": "Common ringtail possum",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_23",
+      "scientificName": "Petaurus breviceps",
+      "commonName": "Sugar glider",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_24",
+      "scientificName": "Acrobates pygmaeus",
+      "commonName": "Feathertail glider",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_26",
+      "scientificName": "Sarcophilus harrisii",
+      "commonName": "Tasmanian devil",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_27",
+      "scientificName": "Dasyurus maculatus",
+      "commonName": "Spotted-tailed quoll",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_28",
+      "scientificName": "Dasyurus viverrinus",
+      "commonName": "Eastern quoll",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_29",
+      "scientificName": "Perameles nasuta",
+      "commonName": "Long-nosed bandicoot",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_30",
+      "scientificName": "Isoodon obesulus",
+      "commonName": "Southern brown bandicoot",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_31",
+      "scientificName": "Macrotis lagotis",
+      "commonName": "Greater bilby",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_32",
+      "scientificName": "Notoryctes typhlops",
+      "commonName": "Southern marsupial mole",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_33",
+      "scientificName": "Balaenoptera musculus",
+      "commonName": "Blue whale",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_34",
+      "scientificName": "Balaenoptera physalus",
+      "commonName": "Fin whale",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_39",
+      "scientificName": "Eubalaena glacialis",
+      "commonName": "North Atlantic right whale",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_40",
+      "scientificName": "Eubalaena australis",
+      "commonName": "Southern right whale",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_41",
+      "scientificName": "Physeter macrocephalus",
+      "commonName": "Sperm whale",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_42",
+      "scientificName": "Kogia breviceps",
+      "commonName": "Pygmy sperm whale",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_43",
+      "scientificName": "Ziphius cavirostris",
+      "commonName": "Cuvier's beaked whale",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_45",
+      "scientificName": "Orcinus orca",
+      "commonName": "Killer whale",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_46",
+      "scientificName": "Delphinus delphis",
+      "commonName": "Common dolphin",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_47",
+      "scientificName": "Tursiops truncatus",
+      "commonName": "Common bottlenose dolphin",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_48",
+      "scientificName": "Grampus griseus",
+      "commonName": "Risso's dolphin",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_49",
+      "scientificName": "Phocoena phocoena",
+      "commonName": "Harbour porpoise",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_50",
+      "scientificName": "Monodon monoceros",
+      "commonName": "Narwhal",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_51",
+      "scientificName": "Delphinapterus leucas",
+      "commonName": "Beluga",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_52",
+      "scientificName": "Trichechus manatus",
+      "commonName": "West Indian manatee",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_53",
+      "scientificName": "Dugong dugon",
+      "commonName": "Dugong",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_54",
+      "scientificName": "Loxodonta africana",
+      "commonName": "African bush elephant",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_55",
+      "scientificName": "Loxodonta cyclotis",
+      "commonName": "African forest elephant",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_56",
+      "scientificName": "Elephas maximus",
+      "commonName": "Asian elephant",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_57",
+      "scientificName": "Procavia capensis",
+      "commonName": "Rock hyrax",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_58",
+      "scientificName": "Orycteropus afer",
+      "commonName": "Aardvark",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_59",
+      "scientificName": "Dasypus novemcinctus",
+      "commonName": "Nine-banded armadillo",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_60",
+      "scientificName": "Priodontes maximus",
+      "commonName": "Giant armadillo",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_61",
+      "scientificName": "Myrmecophaga tridactyla",
+      "commonName": "Giant anteater",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_62",
+      "scientificName": "Tamandua tetradactyla",
+      "commonName": "Southern tamandua",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_63",
+      "scientificName": "Cyclopes didactylus",
+      "commonName": "Silky anteater",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_66",
+      "scientificName": "Oryctolagus cuniculus",
+      "commonName": "European rabbit",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_67",
+      "scientificName": "Lepus europaeus",
+      "commonName": "European hare",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_68",
+      "scientificName": "Sylvilagus floridanus",
+      "commonName": "Eastern cottontail",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_69",
+      "scientificName": "Ochotona princeps",
+      "commonName": "American pika",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_70",
+      "scientificName": "Castor canadensis",
+      "commonName": "North American beaver",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_71",
+      "scientificName": "Castor fiber",
+      "commonName": "Eurasian beaver",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_72",
+      "scientificName": "Hydrochoerus hydrochaeris",
+      "commonName": "Capybara",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_73",
+      "scientificName": "Cavia porcellus",
+      "commonName": "Domestic guinea pig",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_75",
+      "scientificName": "Chinchilla lanigera",
+      "commonName": "Long-tailed chinchilla",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_77",
+      "scientificName": "Dasyprocta punctata",
+      "commonName": "Central American agouti",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_78",
+      "scientificName": "Cuniculus paca",
+      "commonName": "Lowland paca",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_79",
+      "scientificName": "Heterocephalus glaber",
+      "commonName": "Naked mole-rat",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_80",
+      "scientificName": "Bathyergus suillus",
+      "commonName": "Cape mole-rat",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_81",
+      "scientificName": "Rattus norvegicus",
+      "commonName": "Brown rat",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_82",
+      "scientificName": "Rattus rattus",
+      "commonName": "Black rat",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_83",
+      "scientificName": "Mus musculus",
+      "commonName": "House mouse",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_85",
+      "scientificName": "Microtus pennsylvanicus",
+      "commonName": "Meadow vole",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_86",
+      "scientificName": "Ondatra zibethicus",
+      "commonName": "Muskrat",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_88",
+      "scientificName": "Jaculus jaculus",
+      "commonName": "Lesser Egyptian jerboa",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_90",
+      "scientificName": "Sciurus vulgaris",
+      "commonName": "Red squirrel",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_92",
+      "scientificName": "Marmota monax",
+      "commonName": "Groundhog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_93",
+      "scientificName": "Cynomys ludovicianus",
+      "commonName": "Black-tailed prairie dog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_94",
+      "scientificName": "Tamias striatus",
+      "commonName": "Eastern chipmunk",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_95",
+      "scientificName": "Glis glis",
+      "commonName": "Edible dormouse",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_96",
+      "scientificName": "Aplodontia rufa",
+      "commonName": "Mountain beaver",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_97",
+      "scientificName": "Erethizon dorsatum",
+      "commonName": "North American porcupine",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_98",
+      "scientificName": "Hystrix cristata",
+      "commonName": "Crested porcupine",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_101",
+      "scientificName": "Ceratotherium simum",
+      "commonName": "White rhinoceros",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_102",
+      "scientificName": "Diceros bicornis",
+      "commonName": "Black rhinoceros",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_103",
+      "scientificName": "Rhinoceros unicornis",
+      "commonName": "Greater one-horned rhinoceros",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_104",
+      "scientificName": "Dicerorhinus sumatrensis",
+      "commonName": "Sumatran rhinoceros",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_105",
+      "scientificName": "Equus quagga",
+      "commonName": "Plains zebra",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_106",
+      "scientificName": "Equus grevyi",
+      "commonName": "Grevy's zebra",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_109",
+      "scientificName": "Tapirus terrestris",
+      "commonName": "South American tapir",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_111",
+      "scientificName": "Tapirus bairdii",
+      "commonName": "Baird's tapir",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_112",
+      "scientificName": "Sus scrofa",
+      "commonName": "Wild boar",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_113",
+      "scientificName": "Phacochoerus africanus",
+      "commonName": "Common warthog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_114",
+      "scientificName": "Hippopotamus amphibius",
+      "commonName": "Common hippopotamus",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_116",
+      "scientificName": "Camelus dromedarius",
+      "commonName": "Dromedary",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_117",
+      "scientificName": "Camelus bactrianus",
+      "commonName": "Wild Bactrian camel",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_118",
+      "scientificName": "Lama glama",
+      "commonName": "Llama",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_121",
+      "scientificName": "Okapia johnstoni",
+      "commonName": "Okapi",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_122",
+      "scientificName": "Cervus elaphus",
+      "commonName": "Red deer",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_123",
+      "scientificName": "Alces alces",
+      "commonName": "Moose",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_124",
+      "scientificName": "Rangifer tarandus",
+      "commonName": "Reindeer",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_125",
+      "scientificName": "Odocoileus virginianus",
+      "commonName": "White-tailed deer",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_126",
+      "scientificName": "Odocoileus hemionus",
+      "commonName": "Mule deer",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_127",
+      "scientificName": "Capreolus capreolus",
+      "commonName": "Roe deer",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_128",
+      "scientificName": "Antilocapra americana",
+      "commonName": "Pronghorn",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_134",
+      "scientificName": "Ovis aries",
+      "commonName": "Domestic sheep",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_135",
+      "scientificName": "Ovis canadensis",
+      "commonName": "Bighorn sheep",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_136",
+      "scientificName": "Capra ibex",
+      "commonName": "Alpine ibex",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_139",
+      "scientificName": "Aepyceros melampus",
+      "commonName": "Impala",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_140",
+      "scientificName": "Gazella dorcas",
+      "commonName": "Dorcas gazelle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_141",
+      "scientificName": "Connochaetes taurinus",
+      "commonName": "Blue wildebeest",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_142",
+      "scientificName": "Kobus ellipsiprymnus",
+      "commonName": "Waterbuck",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_143",
+      "scientificName": "Tragelaphus strepsiceros",
+      "commonName": "Greater kudu",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_146",
+      "scientificName": "Moschus moschiferus",
+      "commonName": "Siberian musk deer",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_148",
+      "scientificName": "Panthera leo",
+      "commonName": "Lion",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_149",
+      "scientificName": "Panthera tigris",
+      "commonName": "Tiger",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_150",
+      "scientificName": "Panthera pardus",
+      "commonName": "Leopard",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_151",
+      "scientificName": "Panthera onca",
+      "commonName": "Jaguar",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_152",
+      "scientificName": "Panthera uncia",
+      "commonName": "Snow leopard",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_153",
+      "scientificName": "Acinonyx jubatus",
+      "commonName": "Cheetah",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_154",
+      "scientificName": "Puma concolor",
+      "commonName": "Cougar",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_155",
+      "scientificName": "Lynx lynx",
+      "commonName": "Eurasian lynx",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_156",
+      "scientificName": "Lynx canadensis",
+      "commonName": "Canada lynx",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_158",
+      "scientificName": "Leptailurus serval",
+      "commonName": "Serval",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_159",
+      "scientificName": "Caracal caracal",
+      "commonName": "Caracal",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_160",
+      "scientificName": "Neofelis nebulosa",
+      "commonName": "Clouded leopard",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_161",
+      "scientificName": "Prionailurus bengalensis",
+      "commonName": "Leopard cat",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_162",
+      "scientificName": "Canis lupus",
+      "commonName": "Gray wolf",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_163",
+      "scientificName": "Canis latrans",
+      "commonName": "Coyote",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_164",
+      "scientificName": "Canis aureus",
+      "commonName": "Golden jackal",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_165",
+      "scientificName": "Vulpes vulpes",
+      "commonName": "Red fox",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_166",
+      "scientificName": "Vulpes zerda",
+      "commonName": "Fennec fox",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_167",
+      "scientificName": "Lycaon pictus",
+      "commonName": "African wild dog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_168",
+      "scientificName": "Cuon alpinus",
+      "commonName": "Dhole",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_169",
+      "scientificName": "Ursus arctos",
+      "commonName": "Brown bear",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_170",
+      "scientificName": "Ursus maritimus",
+      "commonName": "Polar bear",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_171",
+      "scientificName": "Ursus americanus",
+      "commonName": "American black bear",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_173",
+      "scientificName": "Ailuropoda melanoleuca",
+      "commonName": "Giant panda",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_174",
+      "scientificName": "Procyon lotor",
+      "commonName": "Raccoon",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_175",
+      "scientificName": "Nasua nasua",
+      "commonName": "South American coati",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_176",
+      "scientificName": "Mephitis mephitis",
+      "commonName": "Striped skunk",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_177",
+      "scientificName": "Pan troglodytes",
+      "commonName": "Chimpanzee",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_178",
+      "scientificName": "Pan paniscus",
+      "commonName": "Bonobo",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_179",
+      "scientificName": "Gorilla gorilla",
+      "commonName": "Western gorilla",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_181",
+      "scientificName": "Pongo pygmaeus",
+      "commonName": "Bornean orangutan",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_182",
+      "scientificName": "Pongo abelii",
+      "commonName": "Sumatran orangutan",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_184",
+      "scientificName": "Macaca mulatta",
+      "commonName": "Rhesus macaque",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_185",
+      "scientificName": "Macaca fascicularis",
+      "commonName": "Crab-eating macaque",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_186",
+      "scientificName": "Papio anubis",
+      "commonName": "Olive baboon",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_187",
+      "scientificName": "Mandrillus sphinx",
+      "commonName": "Mandrill",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_188",
+      "scientificName": "Theropithecus gelada",
+      "commonName": "Gelada",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_190",
+      "scientificName": "Ateles geoffroyi",
+      "commonName": "Geoffroy's spider monkey",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_193",
+      "scientificName": "Callithrix jacchus",
+      "commonName": "Common marmoset",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_194",
+      "scientificName": "Saguinus imperator",
+      "commonName": "Emperor tamarin",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_197",
+      "scientificName": "Lemur catta",
+      "commonName": "Ring-tailed lemur",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_199",
+      "scientificName": "Daubentonia madagascariensis",
+      "commonName": "Aye-aye",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_201",
+      "scientificName": "Struthio camelus",
+      "commonName": "Common ostrich",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_202",
+      "scientificName": "Dromaius novaehollandiae",
+      "commonName": "Emu",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_203",
+      "scientificName": "Casuarius casuarius",
+      "commonName": "Southern cassowary",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_204",
+      "scientificName": "Apteryx australis",
+      "commonName": "Southern brown kiwi",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_205",
+      "scientificName": "Rhea americana",
+      "commonName": "Greater rhea",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_206",
+      "scientificName": "Tinamus major",
+      "commonName": "Great tinamou",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_207",
+      "scientificName": "Anser anser",
+      "commonName": "Greylag goose",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_208",
+      "scientificName": "Cygnus olor",
+      "commonName": "Mute swan",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_209",
+      "scientificName": "Aix galericulata",
+      "commonName": "Mandarin duck",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_210",
+      "scientificName": "Anas platyrhynchos",
+      "commonName": "Mallard",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_211",
+      "scientificName": "Meleagris gallopavo",
+      "commonName": "Wild turkey",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_212",
+      "scientificName": "Gallus gallus",
+      "commonName": "Red junglefowl",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_213",
+      "scientificName": "Pavo cristatus",
+      "commonName": "Indian peafowl",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_214",
+      "scientificName": "Numida meleagris",
+      "commonName": "Helmeted guineafowl",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_215",
+      "scientificName": "Alectura lathami",
+      "commonName": "Australian brushturkey",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_217",
+      "scientificName": "Podiceps cristatus",
+      "commonName": "Great crested grebe",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_218",
+      "scientificName": "Tauraco erythrolophus",
+      "commonName": "Red-crested turaco",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_220",
+      "scientificName": "Cuculus canorus",
+      "commonName": "Common cuckoo",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_221",
+      "scientificName": "Pterocles alchata",
+      "commonName": "Pin-tailed sandgrouse",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_222",
+      "scientificName": "Columba livia",
+      "commonName": "Rock dove",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_223",
+      "scientificName": "Caloenas nicobarica",
+      "commonName": "Nicobar pigeon",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_225",
+      "scientificName": "Opisthocomus hoazin",
+      "commonName": "Hoatzin",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_226",
+      "scientificName": "Grus grus",
+      "commonName": "Common crane",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_227",
+      "scientificName": "Fulica atra",
+      "commonName": "Eurasian coot",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_229",
+      "scientificName": "Vanellus vanellus",
+      "commonName": "Northern lapwing",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_230",
+      "scientificName": "Charadrius hiaticula",
+      "commonName": "Common ringed plover",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_231",
+      "scientificName": "Haematopus ostralegus",
+      "commonName": "Eurasian oystercatcher",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_233",
+      "scientificName": "Larus argentatus",
+      "commonName": "European herring gull",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_234",
+      "scientificName": "Sterna hirundo",
+      "commonName": "Common tern",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_235",
+      "scientificName": "Fratercula arctica",
+      "commonName": "Atlantic puffin",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_236",
+      "scientificName": "Diomedea exulans",
+      "commonName": "Wandering albatross",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_237",
+      "scientificName": "Procellaria aequinoctialis",
+      "commonName": "White-chinned petrel",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_238",
+      "scientificName": "Ciconia ciconia",
+      "commonName": "White stork",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_239",
+      "scientificName": "Balaeniceps rex",
+      "commonName": "Shoebill",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_241",
+      "scientificName": "Ardea cinerea",
+      "commonName": "Grey heron",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_244",
+      "scientificName": "Sula nebouxii",
+      "commonName": "Blue-footed booby",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_245",
+      "scientificName": "Phalacrocorax carbo",
+      "commonName": "Great cormorant",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_246",
+      "scientificName": "Anhinga anhinga",
+      "commonName": "Anhinga",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_249",
+      "scientificName": "Podargus strigoides",
+      "commonName": "Tawny frogmouth",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_250",
+      "scientificName": "Upupa epops",
+      "commonName": "Eurasian hoopoe",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_251",
+      "scientificName": "Buceros rhinoceros",
+      "commonName": "Rhinoceros hornbill",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_253",
+      "scientificName": "Merops apiaster",
+      "commonName": "European bee-eater",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_254",
+      "scientificName": "Alcedo atthis",
+      "commonName": "Common kingfisher",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_256",
+      "scientificName": "Megaceryle alcyon",
+      "commonName": "Belted kingfisher",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_257",
+      "scientificName": "Ramphastos toco",
+      "commonName": "Toco toucan",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_258",
+      "scientificName": "Picus viridis",
+      "commonName": "European green woodpecker",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_259",
+      "scientificName": "Dryocopus pileatus",
+      "commonName": "Pileated woodpecker",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_261",
+      "scientificName": "Cariama cristata",
+      "commonName": "Red-legged seriema",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_262",
+      "scientificName": "Caracara plancus",
+      "commonName": "Southern crested caracara",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_263",
+      "scientificName": "Falco peregrinus",
+      "commonName": "Peregrine falcon",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_264",
+      "scientificName": "Haliaeetus leucocephalus",
+      "commonName": "Bald eagle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_265",
+      "scientificName": "Aquila chrysaetos",
+      "commonName": "Golden eagle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_266",
+      "scientificName": "Bubo bubo",
+      "commonName": "Eurasian eagle-owl",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_267",
+      "scientificName": "Strix aluco",
+      "commonName": "Tawny owl",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_268",
+      "scientificName": "Tyto alba",
+      "commonName": "Barn owl",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_269",
+      "scientificName": "Nestor notabilis",
+      "commonName": "Kea",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_272",
+      "scientificName": "Ara macao",
+      "commonName": "Scarlet macaw",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_273",
+      "scientificName": "Psittacus erithacus",
+      "commonName": "African grey parrot",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_274",
+      "scientificName": "Melopsittacus undulatus",
+      "commonName": "Budgerigar",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_276",
+      "scientificName": "Pitta sordida",
+      "commonName": "Hooded pitta",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_277",
+      "scientificName": "Pipra filicauda",
+      "commonName": "Wire-tailed manakin",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_279",
+      "scientificName": "Tyrannus tyrannus",
+      "commonName": "Eastern kingbird",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_288",
+      "scientificName": "Sturnus vulgaris",
+      "commonName": "Common starling",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_289",
+      "scientificName": "Turdus merula",
+      "commonName": "Common blackbird",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_290",
+      "scientificName": "Turdus migratorius",
+      "commonName": "American robin",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_291",
+      "scientificName": "Muscicapa striata",
+      "commonName": "Spotted flycatcher",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_295",
+      "scientificName": "Passer domesticus",
+      "commonName": "House sparrow",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_296",
+      "scientificName": "Motacilla alba",
+      "commonName": "White wagtail",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_297",
+      "scientificName": "Fringilla coelebs",
+      "commonName": "Common chaffinch",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_298",
+      "scientificName": "Carduelis carduelis",
+      "commonName": "European goldfinch",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_299",
+      "scientificName": "Cyanocitta cristata",
+      "commonName": "Blue jay",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_300",
+      "scientificName": "Corvus corax",
+      "commonName": "Common raven",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_301",
+      "scientificName": "Chelonia mydas",
+      "commonName": "Green sea turtle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_302",
+      "scientificName": "Caretta caretta",
+      "commonName": "Loggerhead sea turtle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_303",
+      "scientificName": "Dermochelys coriacea",
+      "commonName": "Leatherback sea turtle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_304",
+      "scientificName": "Eretmochelys imbricata",
+      "commonName": "Hawksbill sea turtle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_305",
+      "scientificName": "Lepidochelys olivacea",
+      "commonName": "Olive ridley sea turtle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_307",
+      "scientificName": "Aldabrachelys gigantea",
+      "commonName": "Aldabra giant tortoise",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_308",
+      "scientificName": "Testudo graeca",
+      "commonName": "Greek tortoise",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_309",
+      "scientificName": "Testudo hermanni",
+      "commonName": "Hermann's tortoise",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_310",
+      "scientificName": "Gopherus agassizii",
+      "commonName": "Desert tortoise",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_311",
+      "scientificName": "Terrapene carolina",
+      "commonName": "Eastern box turtle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_314",
+      "scientificName": "Chelydra serpentina",
+      "commonName": "Common snapping turtle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_316",
+      "scientificName": "Pelodiscus sinensis",
+      "commonName": "Chinese softshell turtle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_317",
+      "scientificName": "Carettochelys insculpta",
+      "commonName": "Pig-nosed turtle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_318",
+      "scientificName": "Chrysemys picta",
+      "commonName": "Painted turtle",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_320",
+      "scientificName": "Chelus fimbriata",
+      "commonName": "Mata mata",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_321",
+      "scientificName": "Crocodylus niloticus",
+      "commonName": "Nile crocodile",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_322",
+      "scientificName": "Crocodylus porosus",
+      "commonName": "Saltwater crocodile",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_323",
+      "scientificName": "Crocodylus acutus",
+      "commonName": "American crocodile",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_325",
+      "scientificName": "Alligator mississippiensis",
+      "commonName": "American alligator",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_326",
+      "scientificName": "Alligator sinensis",
+      "commonName": "Chinese alligator",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_327",
+      "scientificName": "Caiman crocodilus",
+      "commonName": "Spectacled caiman",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_328",
+      "scientificName": "Melanosuchus niger",
+      "commonName": "Black caiman",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_329",
+      "scientificName": "Gavialis gangeticus",
+      "commonName": "Gharial",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_331",
+      "scientificName": "Sphenodon punctatus",
+      "commonName": "Tuatara",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_332",
+      "scientificName": "Iguana iguana",
+      "commonName": "Green iguana",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_333",
+      "scientificName": "Amblyrhynchus cristatus",
+      "commonName": "Marine iguana",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_335",
+      "scientificName": "Varanus komodoensis",
+      "commonName": "Komodo dragon",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_338",
+      "scientificName": "Heloderma suspectum",
+      "commonName": "Gila monster",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_340",
+      "scientificName": "Gekko gecko",
+      "commonName": "Tokay gecko",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_343",
+      "scientificName": "Hemidactylus frenatus",
+      "commonName": "Common house gecko",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_344",
+      "scientificName": "Tarentola mauritanica",
+      "commonName": "Moorish gecko",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_345",
+      "scientificName": "Chamaeleo calyptratus",
+      "commonName": "Veiled chameleon",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_346",
+      "scientificName": "Furcifer pardalis",
+      "commonName": "Panther chameleon",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_348",
+      "scientificName": "Chamaeleo chamaeleon",
+      "commonName": "Common chameleon",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_349",
+      "scientificName": "Anolis carolinensis",
+      "commonName": "Green anole",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_352",
+      "scientificName": "Sceloporus occidentalis",
+      "commonName": "Western fence lizard",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_356",
+      "scientificName": "Plestiodon fasciatus",
+      "commonName": "Common five-lined skink",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_357",
+      "scientificName": "Anguis fragilis",
+      "commonName": "Slow worm",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_359",
+      "scientificName": "Chlamydosaurus kingii",
+      "commonName": "Frilled lizard",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_361",
+      "scientificName": "Pogona vitticeps",
+      "commonName": "Central bearded dragon",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_364",
+      "scientificName": "Lacerta agilis",
+      "commonName": "Sand lizard",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_365",
+      "scientificName": "Podarcis muralis",
+      "commonName": "Common wall lizard",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_366",
+      "scientificName": "Zootoca vivipara",
+      "commonName": "Viviparous lizard",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_369",
+      "scientificName": "Ophiophagus hannah",
+      "commonName": "King cobra",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_379",
+      "scientificName": "Crotalus atrox",
+      "commonName": "Western diamondback rattlesnake",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_380",
+      "scientificName": "Crotalus horridus",
+      "commonName": "Timber rattlesnake",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_385",
+      "scientificName": "Vipera berus",
+      "commonName": "Common European adder",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_388",
+      "scientificName": "Python bivittatus",
+      "commonName": "Burmese python",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_393",
+      "scientificName": "Eunectes murinus",
+      "commonName": "Green anaconda",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_398",
+      "scientificName": "Natrix natrix",
+      "commonName": "Grass snake",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_399",
+      "scientificName": "Heterodon platirhinos",
+      "commonName": "Eastern hognose snake",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_401",
+      "scientificName": "Ambystoma mexicanum",
+      "commonName": "Axolotl",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_402",
+      "scientificName": "Ambystoma tigrinum",
+      "commonName": "Tiger salamander",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_405",
+      "scientificName": "Dicamptodon tenebrosus",
+      "commonName": "Coastal giant salamander",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_406",
+      "scientificName": "Andrias japonicus",
+      "commonName": "Japanese giant salamander",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_407",
+      "scientificName": "Andrias davidianus",
+      "commonName": "Chinese giant salamander",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_408",
+      "scientificName": "Cryptobranchus alleganiensis",
+      "commonName": "Hellbender",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_409",
+      "scientificName": "Salamandra salamandra",
+      "commonName": "Fire salamander",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_411",
+      "scientificName": "Triturus cristatus",
+      "commonName": "Great crested newt",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_412",
+      "scientificName": "Lissotriton vulgaris",
+      "commonName": "Smooth newt",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_413",
+      "scientificName": "Ichthyosaura alpestris",
+      "commonName": "Alpine newt",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_414",
+      "scientificName": "Notophthalmus viridescens",
+      "commonName": "Eastern newt",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_416",
+      "scientificName": "Pleurodeles waltl",
+      "commonName": "Iberian ribbed newt",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_418",
+      "scientificName": "Proteus anguinus",
+      "commonName": "Olm",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_420",
+      "scientificName": "Siren lacertina",
+      "commonName": "Greater siren",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_421",
+      "scientificName": "Amphiuma means",
+      "commonName": "Two-toed amphiuma",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_423",
+      "scientificName": "Plethodon cinereus",
+      "commonName": "Red-backed salamander",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_426",
+      "scientificName": "Desmognathus fuscus",
+      "commonName": "Dusky salamander",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_427",
+      "scientificName": "Eurycea bislineata",
+      "commonName": "Two-lined salamander",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_429",
+      "scientificName": "Pseudotriton ruber",
+      "commonName": "Red salamander",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_431",
+      "scientificName": "Rana temporaria",
+      "commonName": "Common frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_437",
+      "scientificName": "Pelophylax ridibundus",
+      "commonName": "Marsh frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_438",
+      "scientificName": "Pelophylax lessonae",
+      "commonName": "Pool frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_439",
+      "scientificName": "Hyla arborea",
+      "commonName": "European tree frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_443",
+      "scientificName": "Agalychnis callidryas",
+      "commonName": "Red-eyed tree frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_445",
+      "scientificName": "Osteopilus septentrionalis",
+      "commonName": "Cuban tree frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_452",
+      "scientificName": "Bombina orientalis",
+      "commonName": "Oriental fire-bellied toad",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_453",
+      "scientificName": "Alytes obstetricans",
+      "commonName": "Common midwife toad",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_455",
+      "scientificName": "Rhinella marina",
+      "commonName": "Cane toad",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_456",
+      "scientificName": "Bufo bufo",
+      "commonName": "Common toad",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_461",
+      "scientificName": "Phyllobates terribilis",
+      "commonName": "Golden poison frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_462",
+      "scientificName": "Dendrobates tinctorius",
+      "commonName": "Dyeing poison frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_463",
+      "scientificName": "Oophaga pumilio",
+      "commonName": "Strawberry poison-dart frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_467",
+      "scientificName": "Ceratophrys ornata",
+      "commonName": "Argentine horned frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_468",
+      "scientificName": "Lepidobatrachus laevis",
+      "commonName": "Budgett's frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_469",
+      "scientificName": "Pyxicephalus adspersus",
+      "commonName": "African bullfrog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_471",
+      "scientificName": "Xenopus laevis",
+      "commonName": "African clawed frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_472",
+      "scientificName": "Pipa pipa",
+      "commonName": "Surinam toad",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_473",
+      "scientificName": "Rhinophrynus dorsalis",
+      "commonName": "Mexican burrowing toad",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_479",
+      "scientificName": "Craugastor augusti",
+      "commonName": "Barking frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_487",
+      "scientificName": "Theloderma corticale",
+      "commonName": "Mossy frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_488",
+      "scientificName": "Nasikabatrachus sahyadrensis",
+      "commonName": "Purple frog",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    },
+    {
+      "id": "tax_working_492",
+      "scientificName": "Siphonops annulatus",
+      "commonName": "Ringed caecilian",
+      "rank": "unranked",
+      "parent": null,
+      "extinct": null,
+      "source": "working candidate roster",
+      "notes": "Display-only roster reference; not an accepted taxonomic concept or classification."
+    }
+  ],
+  "metadata": {
+    "source": "Original candidate roster",
+    "notes": "Working display roster, not an accepted taxonomy; see taxon-details.json and classification-assertions.json."
+  }
+}

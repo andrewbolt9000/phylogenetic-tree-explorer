@@ -1,0 +1,19 @@
+{
+  "acceptedColTerminalCount": 22273,
+  "classCoverage": {
+    "Amphibia": 5616,
+    "Aves": 6794,
+    "Mammalia": 4255,
+    "Reptilia": 5608
+  },
+  "datasetVersionId": "pe:phylogeny-dataset-version:fbd6a21d-4f7e-49c2-a5a3-d6c26a9564bf",
+  "edgeCount": 46273,
+  "excludedTerminalCount": 2637,
+  "hypothesisId": "phylo_tetrapods_col_filtered_tt6",
+  "nodeCount": 46274,
+  "overlapCount": 308,
+  "sourceTreeSha256": "91e0ac26eed51f738af365f40f18b05d5433115d250999a0f449dc45f74b4743",
+  "unionTerminalCount": 22279,
+  "working314OnlyTerminalCount": 6,
+  "working314TerminalCount": 314
+}
