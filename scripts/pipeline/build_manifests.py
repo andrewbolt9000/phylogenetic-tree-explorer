@@ -112,6 +112,9 @@ def validate_typed_uuid(value: str, prefix: str) -> bool:
 
 def initialize_permanent_identities(
     identities_path: str | Path,
+    hypothesis_id: str | None = None,
+    dataset_id: str | None = None,
+    dataset_version_id: str | None = None,
 ) -> dict:
     identities_path = Path(identities_path)
     if identities_path.exists():
@@ -122,9 +125,21 @@ def initialize_permanent_identities(
     document = {
         "schema": IDENTITIES_SCHEMA,
         "identity_initialization": "explicit_milestone_1",
-        "hypothesis_id": "pe:phylogeny-hypothesis:" + str(uuid.uuid4()),
-        "dataset_id": "pe:phylogeny-dataset:" + str(uuid.uuid4()),
-        "dataset_version_id": "pe:phylogeny-dataset-version:" + str(uuid.uuid4()),
+        "hypothesis_id": (
+            hypothesis_id
+            if hypothesis_id is not None
+            else "pe:phylogeny-hypothesis:" + str(uuid.uuid4())
+        ),
+        "dataset_id": (
+            dataset_id
+            if dataset_id is not None
+            else "pe:phylogeny-dataset:" + str(uuid.uuid4())
+        ),
+        "dataset_version_id": (
+            dataset_version_id
+            if dataset_version_id is not None
+            else "pe:phylogeny-dataset-version:" + str(uuid.uuid4())
+        ),
         "source_snapshot_id": None,
         "source_snapshot_identity_status": "pending_contract_snapshot_record_type",
     }
@@ -174,6 +189,7 @@ def build_source_snapshot_manifest(
     source_path: str | Path,
     metrics_path: str | Path,
     identities_path: str | Path,
+    source_namespace: str = "tt6",
 ) -> dict:
     source_path = Path(source_path)
     metrics_path = Path(metrics_path)
@@ -192,7 +208,7 @@ def build_source_snapshot_manifest(
         "schema": SOURCE_SNAPSHOT_SCHEMA,
         "source_snapshot_id": identities["source_snapshot_id"],
         "source_snapshot_identity_status": identities["source_snapshot_identity_status"],
-        "source_snapshot_key": f"tt6:{source_sha256}:source",
+        "source_snapshot_key": f"{source_namespace}:{source_sha256}:source",
         "source": {
             "provider": "TimeTree",
             "format": "Newick",
@@ -444,6 +460,15 @@ def _argument_parser() -> argparse.ArgumentParser:
         "--tree-sha256",
         default=TT6_TETRAPODS_SHA256,
     )
+    parser.add_argument("--source-namespace", default="tt6")
+    parser.add_argument("--hypothesis-id", default=None)
+    parser.add_argument("--dataset-id", default=None)
+    parser.add_argument("--dataset-version-id", default=None)
+    parser.add_argument("--expected-node-count", type=int, default=None)
+    parser.add_argument("--expected-edge-count", type=int, default=None)
+    parser.add_argument("--expected-terminal-count", type=int, default=None)
+    parser.add_argument("--expected-internal-count", type=int, default=None)
+    parser.add_argument("--expected-metric-count", type=int, default=None)
     return parser
 
 
@@ -451,7 +476,12 @@ def main(argv: Optional[list[str]] = None) -> int:
     args = _argument_parser().parse_args(argv)
     try:
         if args.initialize_identities:
-            document = initialize_permanent_identities(args.identities)
+            document = initialize_permanent_identities(
+                args.identities,
+                args.hypothesis_id,
+                args.dataset_id,
+                args.dataset_version_id,
+            )
             print(
                 "initialized permanent identities:",
                 document["hypothesis_id"],
@@ -474,21 +504,39 @@ def main(argv: Optional[list[str]] = None) -> int:
             args.registry_dir,
             full_tree_dir,
             args.tree_sha256,
+            args.source_namespace,
+            args.hypothesis_id,
+            args.expected_node_count,
+            args.expected_edge_count,
+            args.expected_terminal_count,
+            args.expected_internal_count,
+            args.expected_metric_count,
         )
 
         source_manifest = build_source_snapshot_manifest(
             args.source,
             args.metrics,
             args.identities,
+            args.source_namespace,
         )
         validation = {
             "status": "passed",
             "expected": {
-                "nodes": 49671,
-                "edges": 49670,
-                "terminals": 24916,
-                "internals": 24755,
-                "metrics": 24916,
+                "nodes": args.expected_node_count if args.expected_node_count is not None else (
+                    49671 if args.tree_sha256 == TT6_TETRAPODS_SHA256 else None
+                ),
+                "edges": args.expected_edge_count if args.expected_edge_count is not None else (
+                    49670 if args.tree_sha256 == TT6_TETRAPODS_SHA256 else None
+                ),
+                "terminals": args.expected_terminal_count if args.expected_terminal_count is not None else (
+                    24916 if args.tree_sha256 == TT6_TETRAPODS_SHA256 else None
+                ),
+                "internals": args.expected_internal_count if args.expected_internal_count is not None else (
+                    24755 if args.tree_sha256 == TT6_TETRAPODS_SHA256 else None
+                ),
+                "metrics": args.expected_metric_count if args.expected_metric_count is not None else (
+                    24916 if args.tree_sha256 == TT6_TETRAPODS_SHA256 else None
+                ),
             },
             "actual": counts,
         }

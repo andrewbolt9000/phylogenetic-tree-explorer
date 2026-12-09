@@ -69,7 +69,13 @@ def parent_kind(placement: dict, usage: dict) -> str:
     return "retained_parent"
 
 
-def build(source: Path, output: Path) -> dict:
+def build(
+    source: Path,
+    output: Path,
+    *,
+    source_package: Path | None = None,
+) -> dict:
+    source_package = source_package or source.parent.parent
     placements = {
         item["id"]: item for item in jsonl(source / "placements.jsonl.gz")
     }
@@ -369,7 +375,11 @@ def build(source: Path, output: Path) -> dict:
     manifest = {
         "schemaVersion": "1.0",
         "builder": "col-base-browser-package-builder-v1",
-        "sourcePackage": "data/taxonomy-registry-tetrapod-multi-source-v1",
+        "sourcePackage": (
+            str(source_package.resolve().relative_to(ROOT))
+            if source_package.resolve().is_relative_to(ROOT)
+            else str(source_package.resolve())
+        ),
         "metadata": metadata,
         "files": {
             "componentIndex": {
@@ -401,9 +411,18 @@ def build(source: Path, output: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument(
+        "--source-package",
+        type=Path,
+        help="registry package root recorded as browser package provenance",
+    )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
-    manifest = build(args.source, args.output)
+    manifest = build(
+        args.source,
+        args.output,
+        source_package=args.source_package,
+    )
     print(json.dumps(manifest, indent=2))
 
 

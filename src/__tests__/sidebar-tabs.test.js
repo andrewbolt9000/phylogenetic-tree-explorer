@@ -26,12 +26,11 @@ test('sidebar has accessible General and Configuration tab scaffolding', () => {
 test('navigation remains separate from tab contents', () => {
   assert.match(html, /id="sidebar-navigation-panel"[^>]*aria-label="Tree navigation"/);
   assert.match(html, /moveSectionByHeading\('Dataset', navigation\)/);
-  assert.match(html, /id="dataset-selector"/);
   assert.match(html, /id="taxonomy-component-search"/);
   assert.match(html, /id="taxonomy-dataset-selector"/);
+  assert.match(html, /id="phylogeny-dataset-selector"/);
   assert.match(html, /id="taxonomy-view-button"/);
   assert.match(html, /id="phylogeny-view-button"/);
-  assert.match(html, /id="dataset-selector"/);
 });
 
 test('official view selector exposes enabled taxonomy and Working 314 choices', () => {
@@ -45,7 +44,7 @@ test('official view selector exposes enabled taxonomy and Working 314 choices', 
   );
   const datasetSection = html.slice(
     html.indexOf('<h2>Dataset</h2>'),
-    html.indexOf('<select id="dataset-selector"')
+    html.indexOf('<div class="view-switch"')
   );
   assert.doesNotMatch(datasetSection, /idealized-cladovision/);
   assert.doesNotMatch(datasetSection, /value="mammals"/);
@@ -54,10 +53,10 @@ test('official view selector exposes enabled taxonomy and Working 314 choices', 
 });
 
 test('dataset selection and manual switching use the same selector controller', () => {
-  assert.match(html, /selectDataset\('taxonomy'/);
-  assert.match(html, /selectDataset\('phylogeny'/);
-  assert.match(html, /setActiveView\(viewType\)/);
-  assert.match(html, /settings\.setSetting\('dataset', request\.datasetId\)/);
+  assert.match(html, /selectViewRequest\('taxonomy', event\.target\.value\)/);
+  assert.match(html, /selectViewRequest\('phylogeny', event\.target\.value\)/);
+  assert.match(html, /viewSelector\.restoreSelections\(current\)/);
+  assert.match(html, /settings\.updateSettings\(\{/);
   assert.match(html, /viewSelector\.isCurrent/);
   const initializeBody = html.slice(
     html.indexOf('async function initializeVisualization()'),

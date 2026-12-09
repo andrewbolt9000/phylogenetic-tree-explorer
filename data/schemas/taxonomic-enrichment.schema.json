@@ -21,6 +21,24 @@
           "language": { "type": "string" },
           "description": { "type": ["string", "null"] },
           "extract": { "type": ["string", "null"] },
+          "candidateTitle": { "type": ["string", "null"] },
+          "confidence": { "type": "string", "enum": ["high", "provisional", "low", "none"] },
+          "matchEvidence": {
+            "type": ["object", "null"],
+            "properties": {
+              "basis": { "type": "string" },
+              "scientificName": { "type": "string" },
+              "inputTitle": { "type": "string" },
+              "resolvedTitle": { "type": ["string", "null"] },
+              "redirected": { "type": "boolean" },
+              "disambiguation": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          },
+          "sourceUrl": { "type": ["string", "null"], "format": "uri" },
+          "license": { "type": ["object", "null"] },
+          "retrievedAt": { "type": ["string", "null"], "format": "date-time" },
+          "rawResponseSha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
           "pageId": { "type": ["integer", "null"] },
           "revisionId": { "type": ["string", "integer", "null"] },
           "revisionTimestamp": { "type": ["string", "null"] },

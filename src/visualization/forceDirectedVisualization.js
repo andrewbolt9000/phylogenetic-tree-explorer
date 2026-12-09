@@ -15,11 +15,6 @@ import {
   getAttachedLabelPosition,
   resolveNodeTaxonomicTreatment,
 } from './displayProjection.js';
-import {
-  calculateTopologyForce,
-  topologyForceSamples,
-  validateForceConfig,
-} from '../physics/forceFalloff.js';
 import { initializeNewNodes } from '../physics/nodeSpawn.js';
 import {
   resolveNodeLinkTemporalDistance,
@@ -31,6 +26,7 @@ import {
   representativeCircleGeometry,
   supportsDescendantRepresentatives,
 } from '../navigation/DescendantRepresentativeSelector.js';
+import { ManualLayoutState } from '../layout/ManualLayoutState.js';
 
 // Get d3 from global scope (loaded from CDN in browser)
 let d3;
@@ -82,6 +78,10 @@ class ForceDirectedVisualization {
       onDragEnd: null,    // Optional callback when node drag ends
       ...options
     };
+    this.descendantRepresentativeRenderingEnabled = true;
+    this._alignmentAnchorIds = new Set();
+    this._alignmentAnchorTicksRemaining = 0;
+    this._alignmentTargetPositions = new Map();
 
     // D3 simulation state
     this.simulation = null;
@@ -132,32 +132,28 @@ class ForceDirectedVisualization {
     this.nodeMetricsData = this.options.nodeMetricsData || null;
     this.sourceNodeMap = this.options.sourceNodeMap || null;
     this.geometricConstraintSolver = new GeometricConstraintSolver();
+    this.layoutSeed = Number.isFinite(this.options.layoutSeed)
+      ? this.options.layoutSeed
+      : 2026;
+    let seed = this.layoutSeed >>> 0;
+    const seededRandom = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
     this.positionRandom = typeof this.options.random === 'function'
       ? this.options.random
-      : Math.random;
-
-    // Topology repulsion equation: F_topology = B * (A + X) / D
-    // Internal values are 0-10; UI values are 0-100 (divided by 10 when setting)
-    this.topologyRepulsionX = 0;  // Master control strength (internal: 0, UI: 0 disables)
-    this.topologyRepulsionA = 1;  // Baseline offset parameter (internal: 1, UI: 10)
-    this.topologyRepulsionB = 1;  // Overall force scale multiplier (internal: 1, UI: 10)
-    this.topologyForceConfig = {
-      model: 'inverse',
-      distanceMin: 1,
-      distanceMax: 256,
-      forceMin: 0,
-      forceMax: 1000,
-      baseMagnitude: 1,
-      multiplier: 1,
-      linearEnd: 0,
-      exponentialDecay: 2,
-      powerExponent: 2,
-      powerScale: 1,
-      inverseSquareScale: 1,
-      inverseSquareOffset: 0,
-      logisticMidpoint: 0.5,
-      logisticSteepness: 10,
-    };
+      : seededRandom;
+    this.layoutViewType = this.options.viewType || null;
+    this.layoutDatasetId = this.options.datasetId || null;
+    this.manualLayoutState = new ManualLayoutState(
+      this.options.manualLayoutRecords || '{}'
+    );
+    this.layoutSeed = Number.isFinite(this.options.layoutSeed)
+      ? this.options.layoutSeed
+      : 2026;
+    this.layoutNoise = Number.isFinite(this.options.layoutNoise)
+      ? Math.max(0, Math.min(100, this.options.layoutNoise))
+      : 50;
 
     // Node depth cache for root link strength calculations
     this.nodeDepths = {};   // Map of nodeId to depth from root
@@ -188,6 +184,8 @@ class ForceDirectedVisualization {
     this.silhouetteOpacity = 1.0;  // Opacity (0-1)
     this.silhouetteGrayscale = 50;  // Grayscale (0=black, 50=gray, 100=white)
     this.descendantRepresentativeCount = 3;
+    this.representativeLabelFontSize = 7;
+    this.showRepresentativeLabels = true;
     this.descendantRepresentativeImageSizePercent = 80;
     this.descendantRepresentativeCircleRadius = 24;
 
@@ -251,7 +249,7 @@ class ForceDirectedVisualization {
     this.fullAbbreviatedLinks = [];
     this.lastVisibleNodeIds = new Set(nodes.map(node => node.id));
     this.positionedNodeIds = new Set(nodes.map(node => node.id));
-    this.phyloGraph = null;  // Store graph for label generation and topology repulsion
+    this.phyloGraph = null;  // Store graph for label generation and root-path navigation
     this.ancestralLabelElements = null;
     this.rootNodeId = this.options.rootNodeId;
 
@@ -260,11 +258,6 @@ class ForceDirectedVisualization {
     this.textBackgroundsLayer = null;  // D3 selection for text background rectangles
     this.textBackgroundHeight = 1.2;   // Multiplier for text background rectangle height
     this.foregroundLayer = null;  // Foreground overlay for hovered node and labels
-
-    // Topology-aware repulsion
-    this.graphDistances = null;  // Optional legacy/test all-pairs data
-    this.graphNodeDepths = null;
-    this.topoRepulsionForce = null;
 
     // Asset metadata for diagnostics
     this.assetMetadata = this.options.assetMetadata;
@@ -287,22 +280,18 @@ class ForceDirectedVisualization {
   _initializeGraphAndCache(phyloGraph) {
     // Validate graph
     if (!phyloGraph) {
-      console.warn('[ForceDirectedVisualization] No phyloGraph provided for topology repulsion initialization');
+      console.warn('[ForceDirectedVisualization] No phyloGraph provided for graph initialization');
       this.phyloGraph = null;
-      this.graphDistances = null;
       return;
     }
 
     if (typeof phyloGraph.getNodes !== 'function') {
       console.error('[ForceDirectedVisualization] Invalid phyloGraph: missing getNodes() method');
       this.phyloGraph = null;
-      this.graphDistances = null;
       return;
     }
 
     this.phyloGraph = phyloGraph;
-    this.graphDistances = null;
-    this.graphNodeDepths = null;
   }
 
   /**
@@ -612,8 +601,7 @@ class ForceDirectedVisualization {
         this._moveNodeTextToForeground(d.id, hoveredNodeGroup);
 
         // The highlight sits above ordinary nodes but behind the promoted node.
-        this.hoverHighlightLayer.raise();
-        this.foregroundLayer.raise();
+        this._raiseHoverLayers();
 
         this.hoverHighlightCircle
           .interrupt();
@@ -760,10 +748,22 @@ class ForceDirectedVisualization {
   }
 
   _renderDescendantRepresentatives(nodeGroups) {
-    if (!this.g || this.options.viewType !== 'taxonomy') return;
+    if (!this.g) return;
+    if (!this.descendantRepresentativeRenderingEnabled) {
+      nodeGroups.each((datum, index, elements) => {
+        d3.select(elements[index]).selectAll('g.descendant-representative').remove();
+      });
+      return;
+    }
     nodeGroups.each((datum, index, elements) => {
       const group = d3.select(elements[index]);
-      const representatives = supportsDescendantRepresentatives(datum.rank)
+      const eligibleRank = this.options.viewType === 'taxonomy'
+        ? supportsDescendantRepresentatives(datum.rank)
+        : datum.type === 'internal';
+      const hasDirectArtwork = Boolean(
+        datum.silhouetteUrl || datum.silhouetteFilename
+      );
+      const representatives = eligibleRank && !hasDirectArtwork
         ? (datum.descendantRepresentativeImages || [])
           .slice(0, this.descendantRepresentativeCount)
         : [];
@@ -790,9 +790,20 @@ class ForceDirectedVisualization {
               .attr('preserveAspectRatio', 'xMidYMid meet')
               .attr('opacity', 0.78);
             representative.append('title')
-              .text(d =>
-                `Representative descendant: ${d.scientificName || 'Unnamed'}`
-              );
+               .text(d => `Representative artwork for ${datum.scientificName || datum.label || 'this node'} — depicts ${d.scientificName || d.label || 'an illustrated descendant'}`);
+            representative.append('text')
+               .attr('class', 'descendant-representative-label')
+               .attr('text-anchor', 'middle')
+               .attr('y', imageSize * 0.72)
+               .attr('font-size', this.representativeLabelFontSize)
+               .attr('fill', '#fff')
+               .attr('stroke', '#000')
+               .attr('stroke-width', '1px')
+               .attr('paint-order', 'stroke fill')
+               .attr('filter', 'drop-shadow(0 1px 1px rgba(0,0,0,0.95))')
+               .attr('pointer-events', 'none')
+               .attr('display', this.showRepresentativeLabels ? null : 'none')
+               .text('Representative');
             return representative;
           },
           update => update,
@@ -801,6 +812,16 @@ class ForceDirectedVisualization {
         .attr('transform', d =>
           `translate(${d.position.x},${d.position.y})`
         )
+        .selectAll('text.descendant-representative-label')
+        .attr('font-size', this.representativeLabelFontSize)
+        .attr('fill', '#fff')
+        .attr('stroke', '#000')
+        .attr('stroke-width', '1px')
+        .attr('paint-order', 'stroke fill')
+        .attr('filter', 'drop-shadow(0 1px 1px rgba(0,0,0,0.95))');
+      group.selectAll('text.descendant-representative-label')
+        .attr('display', this.showRepresentativeLabels ? null : 'none');
+      group.selectAll('g.descendant-representative')
         .select('image.descendant-representative-image')
         .attr('href', d => d.silhouetteUrl)
         .attr('x', -imageSize / 2)
@@ -824,8 +845,10 @@ class ForceDirectedVisualization {
     if (!node) return;
     node.silhouetteFilename = null;
     node.silhouetteUrl = url;
+    if (url) node.descendantRepresentativeImages = [];
     const groups = this.g.selectAll('g.node-group').filter(item => item.id === nodeId);
     this._renderSilhouettes(groups);
+    this._renderDescendantRepresentatives(groups);
     this._updateSilhouettesImmediate();
   }
 
@@ -835,7 +858,13 @@ class ForceDirectedVisualization {
       this.fullAllNodes.find(item => item.id === nodeId);
     if (!node) return false;
     node.descendantRepresentativeImages =
-      supportsDescendantRepresentatives(node.rank) &&
+      (
+        (this.options.viewType === 'taxonomy' &&
+          supportsDescendantRepresentatives(node.rank)) ||
+        (this.options.viewType === 'phylogeny' && node.type === 'internal')
+      ) &&
+      !node.silhouetteUrl &&
+      !node.silhouetteFilename &&
       Array.isArray(representatives)
       ? representatives.filter(item =>
         item?.placementId && item?.silhouetteUrl
@@ -848,6 +877,16 @@ class ForceDirectedVisualization {
     return true;
   }
 
+  setDescendantRepresentativeRenderingEnabled(enabled) {
+    this.descendantRepresentativeRenderingEnabled = Boolean(enabled);
+    if (!this.g) return;
+    this.g.selectAll('g.node-group').each((datum, index, elements) => {
+      this._renderDescendantRepresentatives(
+        d3.select(elements[index])
+      );
+    });
+  }
+
   setDescendantRepresentativeCount(count) {
     this.descendantRepresentativeCount = Math.max(
       0,
@@ -858,6 +897,28 @@ class ForceDirectedVisualization {
         this.g.selectAll('g.node-group')
       );
     }
+  }
+
+  setRepresentativeLabelFontSize(size) {
+    this.representativeLabelFontSize = Math.max(
+      6,
+      Math.min(12, Math.round(Number(size) || 7))
+    );
+    if (!this.g) return;
+    this.g.selectAll('text.descendant-representative-label')
+      .attr('font-size', this.representativeLabelFontSize)
+      .attr('fill', '#fff')
+      .attr('stroke', '#000')
+      .attr('stroke-width', '1px')
+      .attr('paint-order', 'stroke fill')
+      .attr('filter', 'drop-shadow(0 1px 1px rgba(0,0,0,0.95))');
+  }
+
+  setShowRepresentativeLabels(show) {
+    this.showRepresentativeLabels = Boolean(show);
+    if (!this.g) return;
+    this.g.selectAll('text.descendant-representative-label')
+      .attr('display', this.showRepresentativeLabels ? null : 'none');
   }
 
   setDescendantRepresentativeImageSize(percent) {
@@ -922,7 +983,7 @@ class ForceDirectedVisualization {
   /**
    * Render text labels for phylogenetic taxa and taxonomy placements.
    * Phylogenetic common names remain above scientific names; taxonomy ranks
-   * occupy the top line and use their source-recorded value.
+   * occupy the top line with uppercase presentation.
    * @private
    */
   _renderLabels() {
@@ -1026,7 +1087,7 @@ class ForceDirectedVisualization {
   _getTopLabel(node) {
     if (node.commonName) return node.commonName;
     if (node.taxonomyKind === 'classification-placement' && node.rank) {
-      return node.rank;
+      return typeof node.rank === 'string' ? node.rank.toUpperCase() : node.rank;
     }
     return '';
   }
@@ -1661,6 +1722,12 @@ class ForceDirectedVisualization {
   _addDragBehavior(selection) {
     selection.call(d3.drag()
       .on('start', (event, d) => {
+        this._alignmentTargetPositions?.delete(d.id);
+        if (this.isNodePositionLocked(d.id)) {
+          d.fx = d.x;
+          d.fy = d.y;
+          return;
+        }
         if (!event.active) this.simulation.alphaTarget(0.3).restart();
         d.fx = this._getTemporalXTarget(d.id) ?? d.x;
         d.x = d.fx;
@@ -1672,11 +1739,24 @@ class ForceDirectedVisualization {
         }
       })
       .on('drag', (event, d) => {
+        if (this.isNodePositionLocked(d.id)) {
+          d.fx = d.x;
+          d.fy = d.y;
+          return;
+        }
         d.fx = this._getTemporalXTarget(d.id) ?? event.x;
         d.x = d.fx;
         d.fy = event.y;
       })
       .on('end', (event, d) => {
+        if (this.isNodePositionLocked(d.id)) {
+          d.fx = d.x;
+          d.fy = d.y;
+          if (typeof this.options.onDragEnd === 'function') {
+            this.options.onDragEnd();
+          }
+          return;
+        }
         if (!event.active) this.simulation.alphaTarget(0);
 
         const temporalXTarget = this._getTemporalXTarget(d.id);
@@ -1691,6 +1771,14 @@ class ForceDirectedVisualization {
         } else {
           d.fx = null;
           d.fy = null;
+        }
+        const existing = this.layoutViewType && this.layoutDatasetId
+          ? this.manualLayoutState.get(this.layoutViewType, this.layoutDatasetId, d.id)
+          : null;
+        if (existing?.locked) {
+          this.setManualNodePosition(d.id, existing.x, existing.y, true);
+        } else if (!Number.isFinite(temporalXTarget)) {
+          this.setManualNodePosition(d.id, d.x, d.fy ?? d.y, false);
         }
 
         // Notify TreeManipulation that dragging has ended
@@ -1749,6 +1837,28 @@ class ForceDirectedVisualization {
   }
 
   _onTick() {
+    if (this._alignmentTargetPositions?.size) {
+      for (const [nodeId, position] of this._alignmentTargetPositions) {
+        const node = (this.nodes || []).find(item => item.id === nodeId);
+        if (!node || node.manualPositionLocked) continue;
+        node.x = position.x;
+        node.y = position.y;
+        node.vx = 0;
+        node.vy = 0;
+      }
+    }
+    if (this._alignmentAnchorTicksRemaining > 0) {
+      this._alignmentAnchorTicksRemaining -= 1;
+      if (this._alignmentAnchorTicksRemaining === 0) {
+        for (const nodeId of this._alignmentAnchorIds || []) {
+          const node = (this.nodes || []).find(item => item.id === nodeId);
+          if (!node || node.manualPositionLocked) continue;
+          node.fx = null;
+          node.fy = null;
+        }
+        this._alignmentAnchorIds = new Set();
+      }
+    }
     if (this.temporalDistanceMode || this.temporalXMode) {
       this.geometricConstraintSolver.solve(this.nodes);
     }
@@ -2908,143 +3018,12 @@ class ForceDirectedVisualization {
     this.showAncestralLabels = show;
     this.hypothesisData = hypothesisData;
 
-    // If a different graph is supplied, update both phyloGraph and graphDistances together
+    // If a different graph is supplied, adopt it
     if (phyloGraph && phyloGraph !== this.phyloGraph) {
       this._initializeGraphAndCache(phyloGraph);
     }
 
     this._renderAncestralLabels();
-  }
-
-  /**
-   * Compute shortest-path distances between all pairs of nodes in the phylogenetic graph.
-   * Uses BFS (breadth-first search) from each node.
-   *
-   * Requires a valid PhyloGraph with getNodes() and getChildren(nodeId) methods.
-   *
-   * @param {PhyloGraph} phyloGraph - The immutable phylogenetic graph object
-   * @returns {Object} Map of node ID -> Map of node ID -> distance
-   * @throws {Error} If phyloGraph is missing required methods
-   * @private
-   */
-  _computeGraphDistances(phyloGraph) {
-    // Validate that we have the correct graph API
-    if (!phyloGraph || typeof phyloGraph.getNodes !== 'function') {
-      throw new Error(
-        'Invalid graph object: must have getNodes() method. ' +
-        'Received: ' + (phyloGraph ? Object.keys(phyloGraph).join(', ') : 'null')
-      );
-    }
-
-    const distances = {};
-    const graphNodes = phyloGraph.getNodes();
-
-    // BFS from each node to compute distances to all other nodes
-    for (const [fromNodeId, fromNode] of graphNodes) {
-      const visited = new Set();
-      const queue = [[fromNodeId, 0]];
-      visited.add(fromNodeId);
-
-      while (queue.length > 0) {
-        const [currentId, dist] = queue.shift();
-
-        if (!distances[fromNodeId]) {
-          distances[fromNodeId] = {};
-        }
-        distances[fromNodeId][currentId] = dist;
-
-        // Find neighbors using the graph API: parent and children
-        const neighbors = [];
-
-        // Get parent
-        try {
-          const parentId = phyloGraph.getParent(currentId);
-          if (parentId) {
-            neighbors.push(parentId);
-          }
-        } catch (e) {
-          // Node may not exist, continue
-        }
-
-        // Get children
-        try {
-          const childrenIds = phyloGraph.getChildren(currentId);
-          if (childrenIds && Array.isArray(childrenIds)) {
-            neighbors.push(...childrenIds);
-          }
-        } catch (e) {
-          // Node may not exist, continue
-        }
-
-        for (const neighborId of neighbors) {
-          if (!visited.has(neighborId)) {
-            visited.add(neighborId);
-            queue.push([neighborId, dist + 1]);
-          }
-        }
-      }
-    }
-
-    return distances;
-  }
-
-  _getGraphNodeDepths() {
-    if (this.graphNodeDepths) return this.graphNodeDepths;
-    if (!this.phyloGraph) return null;
-
-    const depths = {};
-    const rootId = this.phyloGraph.getRoot?.() || this.rootNodeId;
-    if (!rootId || !this.phyloGraph.hasNode?.(rootId)) return null;
-
-    const queue = [rootId];
-    const visited = new Set([rootId]);
-    depths[rootId] = 0;
-    for (let index = 0; index < queue.length; index++) {
-      const nodeId = queue[index];
-      for (const childId of this.phyloGraph.getChildren(nodeId)) {
-        if (visited.has(childId)) continue;
-        visited.add(childId);
-        depths[childId] = depths[nodeId] + 1;
-        queue.push(childId);
-      }
-    }
-
-    this.graphNodeDepths = depths;
-    return depths;
-  }
-
-  _getGraphDistance(firstId, secondId) {
-    if (firstId === secondId) return 0;
-    const cached = (
-      this.graphDistances?.[firstId]?.[secondId] ??
-      this.graphDistances?.[secondId]?.[firstId]
-    );
-    if (Number.isFinite(cached)) return cached;
-    if (!this.phyloGraph) return Infinity;
-
-    const depths = this._getGraphNodeDepths();
-    if (!depths || !Number.isFinite(depths[firstId]) ||
-        !Number.isFinite(depths[secondId])) {
-      return Infinity;
-    }
-
-    let first = firstId;
-    let second = secondId;
-    let distance = 0;
-    while (depths[first] > depths[second]) {
-      first = this.phyloGraph.getParent(first);
-      distance++;
-    }
-    while (depths[second] > depths[first]) {
-      second = this.phyloGraph.getParent(second);
-      distance++;
-    }
-    while (first && second && first !== second) {
-      first = this.phyloGraph.getParent(first);
-      second = this.phyloGraph.getParent(second);
-      distance += 2;
-    }
-    return first && first === second ? distance : Infinity;
   }
 
   /**
@@ -3092,189 +3071,6 @@ class ForceDirectedVisualization {
 
     return depths;
   }
-
-  /**
-   * Calculate topology-aware repulsion force strength based on graph distance.
-   * Uses inverse-square distance decay: strength = scaleFactor / (1 + distance^2)
-   *
-   * This creates stronger repulsion for nodes close in the phylogenetic tree,
-   * and weaker repulsion for nodes farther apart.
-   *
-   * @param {number} graphDistance - Shortest-path distance in the phylogenetic graph
-   * @param {number} scaleFactor - Scaling factor (slider value / 100)
-   * @returns {number} Repulsion force strength
-   * @private
-   */
-  _calculateTopoRepulsion(graphDistance, scaleFactor) {
-    if (graphDistance === 0) return 0;  // Same node, no force
-    if (scaleFactor === 0) return 0;    // Feature disabled
-
-    // Inverse-square distance decay: stronger at small distances, weaker at large
-    // Bounded to prevent numerical instability
-    const decayFactor = 1 + (graphDistance * graphDistance);
-    return scaleFactor / decayFactor;
-  }
-
-  /**
-   * Set topology repulsion baseline parameter (A).
-   * Part of equation: F_topology = B * (A + X) / D
-   *
-   * @param {number} value - UI value (0-100), converted to internal 0-10
-   */
-  setTopologyRepulsionA(value) {
-    const next = value / 10;
-    if (next === this.topologyRepulsionA) return;
-    this.topologyRepulsionA = next;  // Convert from UI (0-100) to internal (0-10)
-    this._updateTopologyRepulsion();
-  }
-
-  /**
-   * Set topology repulsion force scale multiplier (B).
-   * Part of equation: F_topology = B * (A + X) / D
-   *
-   * @param {number} value - UI value (0-100), converted to internal 0-10
-   */
-  setTopologyRepulsionB(value) {
-    const next = value / 10;
-    if (next === this.topologyRepulsionB) return;
-    this.topologyRepulsionB = next;  // Convert from UI (0-100) to internal (0-10)
-    this._updateTopologyRepulsion();
-  }
-
-  /**
-   * Set topology repulsion master strength (X).
-   * Part of equation: F_topology = B * (A + X) / D
-   * When X = 0, topology repulsion is completely disabled.
-   *
-   * @param {number} value - UI value (0-100), converted to internal 0-10
-   */
-  setTopologyRepulsionX(value) {
-    const next = value / 10;
-    if (next === this.topologyRepulsionX) return;
-    this.topologyRepulsionX = next;  // Convert from UI (0-100) to internal (0-10)
-    this._updateTopologyRepulsion();
-  }
-
-  setTopologyForceConfig(partial) {
-    const next = { ...this.topologyForceConfig, ...partial };
-    const errors = validateForceConfig(next);
-    if (errors.length) throw new RangeError(errors.join(' '));
-    if (Object.keys(next).every(key => next[key] === this.topologyForceConfig[key])) return;
-    this.topologyForceConfig = next;
-    this._updateTopologyRepulsion();
-  }
-
-  getTopologyForceDiagnostics() {
-    const config = this._getEffectiveTopologyForceConfig();
-    return {
-      config,
-      errors: validateForceConfig(config),
-      samples: topologyForceSamples(config, 17),
-    };
-  }
-
-  _getEffectiveTopologyForceConfig() {
-    return {
-      ...this.topologyForceConfig,
-      baseMagnitude: this.topologyRepulsionX === 0 ? 0 : this.topologyForceConfig.baseMagnitude
-        * this.topologyRepulsionB
-        * (this.topologyRepulsionA + this.topologyRepulsionX),
-    };
-  }
-
-  /**
-   * Internal helper to update topology repulsion force after any parameter changes.
-   * Recomputes and restarts the simulation if needed.
-   * @private
-   */
-  _updateTopologyRepulsion() {
-    // If X = 0, disable completely
-    if (this.topologyRepulsionX === 0) {
-      if (this.topoRepulsionForce && this.simulation) {
-        this.simulation.force('topoRepulsion', null);
-        this.topoRepulsionForce = null;
-      }
-      return;
-    }
-
-    // If we don't have a simulation yet, can't set up the force
-    if (!this.simulation) {
-      return;
-    }
-
-    if (!this.phyloGraph && !this.graphDistances) {
-      console.warn('[ForceDirectedVisualization] Cannot enable topology repulsion: no scientific graph supplied.');
-      return;
-    }
-
-    // Create custom force using the A/B/X equation
-    this.topoRepulsionForce = (alpha) => {
-      for (let i = 0; i < this.nodes.length; i++) {
-        for (let j = i + 1; j < this.nodes.length; j++) {
-          const a = this.nodes[i];
-          const b = this.nodes[j];
-
-          const graphDist = this._getGraphDistance(a.id, b.id);
-
-          if (graphDist === Infinity) continue;  // Not connected in graph
-
-          const F_magnitude = calculateTopologyForce(
-            graphDist,
-            this._getEffectiveTopologyForceConfig()
-          );
-
-          if (F_magnitude === 0) continue;
-
-          // Calculate spatial vector from b to a
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const spatialDistance = Math.sqrt(dx * dx + dy * dy);
-
-          // Avoid division by zero for coincident nodes
-          if (spatialDistance === 0) continue;
-
-          // Apply repulsion along the spatial direction
-          // Reduce effect with spatial distance to prevent extreme pushes
-          const pixelDistance = Math.max(spatialDistance, 1);
-          const force = F_magnitude * alpha / pixelDistance;
-
-          const fx = (dx / spatialDistance) * force;
-          const fy = (dy / spatialDistance) * force;
-
-          a.vx += fx;
-          a.vy += fy;
-          b.vx -= fx;
-          b.vy -= fy;
-        }
-      }
-    };
-
-    // Update the force in the simulation
-    this.simulation.force('topoRepulsion', this.topoRepulsionForce);
-    this.simulation.alpha(0.3).restart();
-  }
-
-  /**
-   * Legacy: Set topology-aware repulsion strength and reapply the force.
-   *
-   * Topology repulsion adds additional distance-based repulsion on top of
-   * the ordinary D3 many-body charge force. Nodes close together in the
-   * phylogenetic graph experience stronger additional repulsion.
-   *
-   * This method is maintained for backward compatibility but no longer used.
-   * Use setTopologyRepulsionX() instead.
-   *
-   * @param {number} strength - Slider value (0-100), where 0 disables this force
-   * @param {Object} phyloGraph - The immutable PhyloGraph object
-   * @deprecated
-   */
-  setTopologyRepulsion(strength, phyloGraph) {
-    if (phyloGraph && phyloGraph !== this.phyloGraph) {
-      this._initializeGraphAndCache(phyloGraph);
-    }
-    this.setTopologyRepulsionX(strength);
-  }
-
 
   /**
    * Get diagnostic information about asset loading for a specific taxon.
@@ -3756,6 +3552,8 @@ class ForceDirectedVisualization {
    */
   _moveNodeTextToForeground(nodeId, nodeGroup) {
     if (!this.foregroundLayer || !nodeGroup || nodeGroup.empty()) return;
+    if (nodeGroup.node() === this._hoveredNodeGroup &&
+        nodeGroup.node().parentNode === this.foregroundLayer.node()) return;
 
     this._restoreHoveredNodeFromForeground();
 
@@ -3813,6 +3611,14 @@ class ForceDirectedVisualization {
     rememberAndMoveMany(texts, this.foregroundLayer);
   }
 
+  _raiseHoverLayers() {
+    const highlight = this.hoverHighlightLayer.node();
+    const foreground = this.foregroundLayer.node();
+    if (highlight.nextSibling === foreground && !foreground.nextSibling) return;
+    this.hoverHighlightLayer.raise();
+    this.foregroundLayer.raise();
+  }
+
   /**
    * Restore the promoted node and labels to their original DOM positions.
    * @private
@@ -3862,10 +3668,7 @@ class ForceDirectedVisualization {
    * @public
    */
   updateVisibility(visibleNodeIds, allNodes, allLinks, abbreviatedLinks = []) {
-    if (!visibleNodeIds || visibleNodeIds.size === 0) {
-      console.warn('[ForceDirectedVisualization] updateVisibility called with empty visible set');
-      return;
-    }
+    if (!visibleNodeIds) visibleNodeIds = new Set();
 
     this.lastVisibleNodeIds = new Set(visibleNodeIds);
     this.fullAbbreviatedLinks = abbreviatedLinks;
@@ -3944,6 +3747,10 @@ class ForceDirectedVisualization {
       },
     });
 
+    for (const node of filteredNodes) {
+      this.applySavedLayoutPosition(node);
+    }
+
     // Update internal references
     this.nodes = filteredNodes;
     this.links = allFilteredLinks;
@@ -3976,7 +3783,7 @@ class ForceDirectedVisualization {
     }
 
     // Update the existing simulation in place so every registered force (charge, collision,
-    // link strength accessors, topology repulsion, center, wind) and its configuration survive.
+    // link strength accessors, center, wind) and its configuration survive.
     // Links are swapped first; simulation.nodes() then re-initializes every force, including
     // the link force, against the new node indices. buildSimulationLinks() has already resolved
     // endpoints to node objects, so the link force never looks up IDs among stale nodes.
@@ -4090,8 +3897,7 @@ class ForceDirectedVisualization {
         this._moveNodeTextToForeground(d.id, hoveredNodeGroup);
 
         // The highlight sits above ordinary nodes but behind the promoted node.
-        this.hoverHighlightLayer.raise();
-        this.foregroundLayer.raise();
+        this._raiseHoverLayers();
 
         this.hoverHighlightCircle.interrupt();
 
@@ -4252,6 +4058,224 @@ class ForceDirectedVisualization {
     if (typeof onEnd === 'function') {
       this.options.onDragEnd = onEnd;
     }
+  }
+
+  setLayoutContext(viewType, datasetId, options = {}) {
+    this.layoutViewType = viewType;
+    this.layoutDatasetId = datasetId;
+    if (options.manualLayoutRecords !== undefined) {
+      this.manualLayoutState = new ManualLayoutState(options.manualLayoutRecords);
+    }
+    if (Number.isFinite(options.layoutSeed)) this.layoutSeed = options.layoutSeed;
+    if (Number.isFinite(options.layoutNoise)) {
+      this.layoutNoise = Math.max(0, Math.min(100, options.layoutNoise));
+      this.spawnDisplacementMin = this.layoutNoise === 0 ? 0 : 4;
+      this.spawnDisplacementMax = this.layoutNoise === 0
+        ? 0
+        : 14 * (this.layoutNoise / 100);
+    }
+    for (const node of this.nodes || []) {
+      this.applySavedLayoutPosition(node);
+    }
+  }
+
+  applySavedLayoutPosition(node) {
+    if (!node || !this.layoutViewType || !this.layoutDatasetId) return false;
+    const saved = this.manualLayoutState.get(
+      this.layoutViewType,
+      this.layoutDatasetId,
+      node.id
+    );
+    if (!saved) return false;
+    node.x = saved.x;
+    node.y = saved.y;
+    if (saved.locked) {
+      node.fx = saved.x;
+      node.fy = saved.y;
+      node.manualPositionLocked = true;
+    } else {
+      node.fx = null;
+      node.fy = null;
+      node.manualPositionLocked = false;
+    }
+    return true;
+  }
+
+  setManualNodePosition(nodeId, x, y, locked = false) {
+    const node = (this.nodes || []).find(item => item.id === nodeId);
+    if (!node || !Number.isFinite(x) || !Number.isFinite(y)) return false;
+    node.x = x;
+    node.y = y;
+    if (locked) {
+      node.fx = x;
+      node.fy = y;
+      node.manualPositionLocked = true;
+    } else {
+      node.fx = null;
+      node.fy = null;
+      node.manualPositionLocked = false;
+    }
+    if (this.layoutViewType && this.layoutDatasetId) {
+      this.manualLayoutState.set(this.layoutViewType, this.layoutDatasetId, nodeId, {
+        x,
+        y,
+        locked,
+      });
+    }
+    if (typeof this.options.onManualLayoutChange === 'function') {
+      this.options.onManualLayoutChange(this.manualLayoutState.serialize());
+    }
+    if (this.g) {
+      const group = this.g.selectAll('g.node-group')
+        .filter(item => item.id === nodeId);
+      group.selectAll('text.manual-position-lock').remove();
+      if (locked) {
+        group.append('text')
+          .attr('class', 'manual-position-lock')
+          .attr('x', 10)
+          .attr('y', -10)
+          .attr('aria-label', 'Position locked')
+          .text('LOCK');
+      }
+    }
+    this.simulation?.alpha(0.3).restart();
+    return true;
+  }
+
+  setNodePositionLocked(nodeId, locked) {
+    if (locked && (this.temporalXMode || this.temporalDistanceMode)) {
+      return false;
+    }
+    const node = (this.nodes || []).find(item => item.id === nodeId);
+    if (!node) return false;
+    if (locked) {
+      node.fx = Number.isFinite(node.x) ? node.x : node.fx;
+      node.fy = Number.isFinite(node.y) ? node.y : node.fy;
+      node.manualPositionLocked = true;
+    } else {
+      node.fx = null;
+      node.fy = null;
+      node.manualPositionLocked = false;
+    }
+    if (this.layoutViewType && this.layoutDatasetId) {
+      const existing = this.manualLayoutState.get(
+        this.layoutViewType,
+        this.layoutDatasetId,
+        nodeId
+      );
+      this.manualLayoutState.set(this.layoutViewType, this.layoutDatasetId, nodeId, {
+        x: existing?.x ?? node.x,
+        y: existing?.y ?? node.y,
+        locked,
+      });
+    }
+    if (typeof this.options.onManualLayoutChange === 'function') {
+      this.options.onManualLayoutChange(this.manualLayoutState.serialize());
+    }
+    if (this.g) {
+      const group = this.g.selectAll('g.node-group')
+        .filter(item => item.id === nodeId);
+      group.selectAll('text.manual-position-lock').remove();
+      if (locked) {
+        group.append('text')
+          .attr('class', 'manual-position-lock')
+          .attr('x', 10)
+          .attr('y', -10)
+          .attr('aria-label', 'Position locked')
+          .text('LOCK');
+      }
+    }
+    this.simulation?.alpha(0.3).restart();
+    return true;
+  }
+
+  isNodePositionLocked(nodeId) {
+    if (this.layoutViewType && this.layoutDatasetId) {
+      const saved = this.manualLayoutState.get(
+        this.layoutViewType,
+        this.layoutDatasetId,
+        nodeId
+      );
+      if (saved) {
+        if (saved.locked) return true;
+        return false;
+      }
+    }
+    const node = (this.nodes || []).find(item => item.id === nodeId);
+    return Boolean(node?.manualPositionLocked === true);
+  }
+
+  alignRootPath(nodeId, axis = 'horizontal') {
+    if (this.temporalDistanceMode || this.temporalXMode) {
+      return {
+        aligned: [],
+        skippedLocked: [],
+        axis,
+        reason: 'temporal_constraints',
+      };
+    }
+    if (!this.phyloGraph?.getRoot) return { aligned: [], skippedLocked: [], axis };
+    const rootId = this.phyloGraph.getRoot();
+    if (!rootId || rootId === nodeId) {
+      return { aligned: [], skippedLocked: [], axis, reason: 'root_or_missing' };
+    }
+    let path;
+    try {
+      path = this.phyloGraph.getPathToRoot(nodeId).reverse();
+    } catch {
+      return { aligned: [], skippedLocked: [], axis, reason: 'missing_path' };
+    }
+    if (!path.length || path[0] !== rootId) {
+      return { aligned: [], skippedLocked: [], axis, reason: 'missing_path' };
+    }
+    const nodeById = new Map((this.nodes || []).map(node => [node.id, node]));
+    const start = axis === 'vertical'
+      ? { x: nodeById.get(rootId)?.x ?? this.options.width / 2, y: 80 }
+      : { x: 80, y: nodeById.get(rootId)?.y ?? this.options.height / 2 };
+    const end = axis === 'vertical'
+      ? { x: start.x, y: this.options.height - 80 }
+      : { x: this.options.width - 80, y: start.y };
+    this._alignmentTargetPositions.clear();
+    const aligned = [];
+    const skippedLocked = [];
+    for (let index = 0; index < path.length; index += 1) {
+      const node = nodeById.get(path[index]);
+      if (!node) continue;
+      if (node.id === rootId && this.lockRootPosition) {
+        skippedLocked.push(node.id);
+        continue;
+      }
+      if (this.isNodePositionLocked(node.id)) {
+        skippedLocked.push(node.id);
+        continue;
+      }
+      const fraction = path.length === 1 ? 0 : index / (path.length - 1);
+      const x = start.x + (end.x - start.x) * fraction;
+      const y = start.y + (end.y - start.y) * fraction;
+      node.x = x;
+      node.y = y;
+      node.fx = null;
+      node.fy = null;
+      this._alignmentTargetPositions.set(node.id, { x, y });
+      if (this.layoutViewType && this.layoutDatasetId) {
+        this.manualLayoutState.set(this.layoutViewType, this.layoutDatasetId, node.id, {
+          x,
+          y,
+          locked: false,
+        });
+      }
+      aligned.push(node.id);
+    }
+    this.simulation?.alpha(0.3).restart();
+    return { aligned, skippedLocked, axis };
+  }
+
+  setLayoutNoise(percent) {
+    const value = Math.max(0, Math.min(100, Number(percent) || 0));
+    this.layoutNoise = value;
+    this.spawnDisplacementMin = value === 0 ? 0 : 4;
+    this.spawnDisplacementMax = value === 0 ? 0 : 14 * (value / 100);
+    this.simulation?.alpha(0.3).restart();
   }
 
   /**

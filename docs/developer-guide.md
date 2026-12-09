@@ -18,9 +18,45 @@ CladoVision is a static browser application with:
 
 The browser coordinates application state in `index.html` and imports focused modules for graph operations, taxonomy loading, settings, rendering, navigation, image loading, and detail presentation. The HTML is substantial; it is an application orchestrator, not only a presentation shell.
 
+Settings YAML version 2.4 stores `taxonomyDatasetId`, `phylogenyDatasetId`,
+and `activeViewType` independently. Versions 1.0 through 2.3 remain
+importable: a recognized legacy `dataset` selects its corresponding view,
+while the other selection uses the application default. Unknown, unavailable,
+ambiguous, and conflicting legacy identifiers are rejected with an import error.
+Older applications do not understand the version 2.4 format.
+At startup, [config/default-settings.yaml](../config/default-settings.yaml)
+uses the same validation and migration as imports. Its dataset selections and
+active view are applied before the first dataset load; absent fields use the
+in-code defaults. Invalid startup settings are logged and leave those defaults
+in place.
+
+### Manual force-layout state
+
+Manual layout coordinates and locks are presentation state, not scientific
+graph data. `ManualLayoutState` keys records by view type, active dataset
+identifier, and stable node identifier. `manualLayoutRecords` is exported in
+YAML as JSON, while `layoutSeed` and `layoutNoise` provide deterministic
+initial placement and bounded spawn jitter.
+
+`ForceDirectedVisualization` applies saved records after node initialization
+and keeps locked nodes in `fx`/`fy`. Unlocked nodes return to ordinary force
+behavior on drag release. Root-path alignment walks the active `PhyloGraph`
+by `getParent()`/`getChildren()` edges and skips locked nodes. Temporal
+distance and time-locked-X hard constraints deliberately reject manual locks
+and root-path alignment rather than silently overriding scientific geometry.
+
 Do not treat all `data/` content as runtime input or all `scripts/` content as a supported pipeline. Raw provider downloads and caches are outside the committed runtime baseline. A source snapshot, prepared provider index, generated browser package, and audit report can represent different stages and must not be merged as an authoritative fact.
 
 The application is not established as fully offline. D3 and Working 314 images may use external hosts.
+
+### Filtered Tetrapod phylogeny
+
+The phylogeny selector includes the separate
+`taxonomy-filtered-tetrapod-tt6` dataset. It loads the 22,279-terminal
+TT6 Tetrapods union package under [data/taxonomy-filtered-tetrapod-tt6-v1](../data/taxonomy-filtered-tetrapod-tt6-v1).
+Its terminals contain 22,273 accepted CoL-to-TT6 mappings and six
+Working314-only terminals. The package and formal mapping set remain separate
+from the existing Working314 hypothesis.
 
 ### Public testing artifact and GitHub Pages
 
@@ -65,7 +101,8 @@ Important source areas are:
 - [src/visualization/](../src/visualization): D3 renderer, display projection, and force/temporal layout.
 - [src/scientific/](../src/scientific): scientific resolution status and qualification helpers.
 - [src/annotation/](../src/annotation): classification paths and internal-node annotation resolution.
-- [src/physics/](../src/physics): force falloff and geometric constraint helpers.
+- [src/physics/](../src/physics): geometric constraint and node-spawn helpers.
+- [src/motion/](../src/motion): **experimental** Phase 0 constrained-motion harness; not imported by the application. See its [technical note](../src/motion/README.md).
 
 Colocated `*.test.js` files are the focused JavaScript test surface.
 

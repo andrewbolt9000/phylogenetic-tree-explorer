@@ -83,7 +83,7 @@ The current application is a static browser application with a D3-based force-di
 
 The browser also implements settings, view-state handling in memory, search and detail navigation, in-browser graph interaction, local image preferences, and a rights-information interface.
 
-The Working 314 package is a bounded local-working dataset rather than a complete four-source or global biodiversity release. The corresponding internal-node evidence is computed and preserved as candidate evidence. No retained correspondence is an accepted full taxonomy-to-phylogeny mapping.
+The Working 314 package is a bounded local-working dataset rather than a complete four-source or global biodiversity release. The project owner has approved public inclusion of the existing dataset and identified runtime artifacts; [the release decision](../data/release-decisions/working-314.json) does not establish source redistribution rights or scientific validation. The corresponding internal-node evidence is computed and preserved as candidate evidence. No retained correspondence is an accepted full taxonomy-to-phylogeny mapping.
 
 Temporal and branch-length data are likewise not uniform scientific measurements. The interface can retain source fields, adjusted values, derived distances, synthesized estimates, and unverified branch contexts separately. Only information present in the retained data can be shown.
 

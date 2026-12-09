@@ -62,6 +62,29 @@ export class ViewSelectorController {
     return this.beginLoad();
   }
 
+  restoreSelections({ taxonomyDatasetId, phylogenyDatasetId, activeViewType }) {
+    this._assertViewType(activeViewType);
+    for (const [viewType, datasetId] of [
+      ['taxonomy', taxonomyDatasetId],
+      ['phylogeny', phylogenyDatasetId],
+    ]) {
+      if (!this._choices(viewType).some(choice => choice.datasetId === datasetId)) {
+        throw new Error(`Unavailable ${viewType} dataset: ${datasetId}`);
+      }
+    }
+    const previousViewType = this.activeViewType;
+    const previousDatasetId = this.getActiveDatasetId();
+    this.taxonomyDatasetId = taxonomyDatasetId;
+    this.phylogenyDatasetId = phylogenyDatasetId;
+    this.activeViewType = activeViewType;
+    if (previousViewType !== activeViewType ||
+        previousDatasetId !== this.getActiveDatasetId()) {
+      this.beginLoad();
+      return true;
+    }
+    return false;
+  }
+
   beginLoad() {
     this.generation += 1;
     return this.snapshot();

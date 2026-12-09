@@ -1,6 +1,6 @@
 # CladoVision data pipeline and reproducibility guide
 
-This guide is for developers and scientific-data contributors who need to understand how CladoVision acquires, preserves, transforms, reconciles, validates, and packages data for the browser. It describes current implementation and retained evidence; it is not an end-to-end rebuild recipe.
+This guide is for developers and scientific-data contributors who need to understand how CladoVision acquires, preserves, transforms, reconciles, validates, and packages data for the browser. It documents the supported local taxonomy build and distinguishes it from historical, optional, and unavailable products.
 
 Start with [the developer guide](developer-guide.md), [the data policy](DATA_POLICY.md), [the architecture overview](ARCHITECTURE.md), and [the independent review](discovery/independent-review.md). The independent review controls when it qualifies or supersedes an earlier architecture claim.
 
@@ -28,7 +28,7 @@ flowchart LR
     Z --> U
 ```
 
-Solid stages exist as scripts or retained artifacts. The diagram does not imply a fully automated or one-command workflow. The implementation has separate providers, separate outputs, and manual or incomplete publication steps.
+The supported local taxonomy route now has a single-command orchestrator. The diagram still includes separate research and phylogeny products that are not dependencies of that build; their publication remains manual, deferred, or incomplete.
 
 Not every dataset follows every stage:
 
@@ -104,16 +104,9 @@ Source facts remain source objects or source-record fields. Candidate concepts, 
 
 It can create provider indexes and diagnostics under [data/providers/catalogue-of-life-base-26.10/](../data/providers/catalogue-of-life-base-26.10). The exact source tables and index roles are described in [the CoL ingestion specification](architecture/catalogue-of-life-26.10-ingestion-spec-v1.0.md).
 
-The implementation has a confirmed parser defect: [scripts/source_record_locator.py](../scripts/source_record_locator.py) and the CoL ingestion route use quote-aware `csv.reader` behavior on ColDP TSV data. Some unterminated quote spans can absorb following physical rows.
+The CoL TSV route now parses physical lines literally; quote characters are field content rather than CSV quoting syntax. The retained Base `NameUsage.tsv` source accounting is pinned to SHA-256 `4e75d91bd324153fc7eb02888fb0cf0b5bdd2bf70a82f0db8589d05954dd5caa`: 5,466,019 physical data lines, 74 header fields, zero wrong-width rows, zero missing provider IDs, and zero duplicate provider IDs.
 
-The independent review found:
-
-- 559 tetrapod rows absent from the prepared registry;
-- 143 accepted rows, 407 synonyms, and 9 ambiguous synonyms affected;
-- 348 browser components labelled `unresolved_external_parent` that represent parser-induced detachments; and
-- a browser package that remains a partial representation despite its manifest prose.
-
-Do not run the CoL builder expecting complete source ingestion until this defect is addressed. Correcting the parser can shift record ordinals and derived UUIDs.
+The corrected four-source registry contains 143,467 CoL source records and placements, including 559 restored provider-native IDs. Its versioned hybrid identity migration preserved 29,266 records whose snapshot, file, ordinal, and raw-record hash were unchanged; migrated 113,642 records whose ordinals shifted; restored 559 records; and found zero ambiguous or review-required identities. The old 349 components resolve to one connected component: placement-by-placement evidence maps 348 previously detached roots to newly resolved parent placements, while the Tetrapoda parent `8VVWB` remains outside the package. The detailed mappings and package hashes are retained under the corrected registry staging package's `parser-repair-reports/` directory.
 
 ### Four-source tetrapod registry
 
@@ -211,7 +204,19 @@ It:
 - preserves unary nodes and branch lengths; and
 - creates a local Working display roster rather than accepted taxonomy.
 
-[data/working-314/metadata.json](../data/working-314/metadata.json) records this dataset as `local_working_dataset_not_for_redistribution`. It also states unverified source-tree units and biological rooting.
+[data/working-314/metadata.json](../data/working-314/metadata.json) retains the historical designation `local_working_dataset_not_for_redistribution`, unverified source-tree units, and unverified biological rooting. On 2026-12-06, the project owner approved public inclusion of the existing Working 314 dataset and its identified runtime artifacts, recorded separately in [the release decision](../data/release-decisions/working-314.json). This project decision is not a provider license or legal determination and does not change the unverified TimeTree or other third-party rights assessment. Rights and attribution review remains necessary before publication.
+
+The historical Working builder still emits the local, non-redistribution designation. The decision applies to the fingerprinted existing artifacts, not automatically to a rebuild; the runtime's `local_working` scientific status also remains unchanged.
+
+The decision pins 642 runtime data files by their combined SHA-256 fingerprint:
+
+- `data/working-314/`: `taxonomy.json`, `hypothesis.json`, `divergence-estimates.json`, `silhouette-mapping.json`, `phylopic_inventory.json`, `taxon-index.json`, `taxonomy-phylogeny-mappings.json`, `node-correspondence-evidence.json`, `source-node-map.json`, and `terminal-classifications.json`; plus the 314 `taxon-details/<candidateId>.json` and 314 `classifications/<candidateId>.json` records selected by the pinned taxon index.
+- `data/full-tree/`: `nodes.json`, `edges.json`, `node-metrics/node-metrics.json`, and `working-314-reconciliation/working-314-reconciliation.json`, which the Working view requests. This does not approve the rest of the full-tree package.
+- The view also uses the taxonomy, hypothesis, and divergence-estimates schemas and `config/default-settings.yaml`. These supporting application files are listed separately from the pinned scientific runtime data.
+
+Provenance and attribution must accompany any release: the decision identifies the Working metadata, full-tree source snapshot, build manifest, node-metrics manifest, and reconciliation manifest as retained evidence. Review them before publication: the Working metadata contains machine-specific paths, and neither its inclusion nor a passing validator establishes provider permission. Preserve source identifiers, checksums, attribution, and qualifications in an appropriately reviewed release record.
+
+The Working builder's raw TimeTree, provider, roster, and review inputs are development inputs, not runtime files. Selection CSVs and the induced Newick are build/intermediate artifacts; validation reports, candidate reviews, source audits, and cached provider records are evidence, not automatically deployable runtime files. The current Working image inventory reports no downloaded images and the view can use remote PhyloPic URLs; artwork rights and withdrawal handling remain separate release concerns. No image, raw input, audit directory, or other dataset is approved by this decision merely through proximity to Working 314.
 
 The published layout mismatch is confirmed:
 
@@ -335,10 +340,10 @@ Creator withdrawal contact configuration is pending.
 | Stage | Builder | Current inputs | Output | Existing-output behavior |
 | --- | --- | --- | --- | --- |
 | Source manifests | [scripts/build_source_snapshot_manifests.py](../scripts/build_source_snapshot_manifests.py) | Retained raw/provider directories and authored source metadata | [data/source-snapshots/](../data/source-snapshots) | Implemented; XR and network-free checks can be large |
-| CoL provider ingestion | [scripts/pipeline/ingest_catalogue_of_life_base.py](../scripts/pipeline/ingest_catalogue_of_life_base.py) | Ignored CoL Base raw directory | [data/providers/catalogue-of-life-base-26.10/](../data/providers/catalogue-of-life-base-26.10) | Known parser defect; output procedure partly outside the current repository |
-| Tetrapod registry | [scripts/build_multi_source_tetrapod_registry.py](../scripts/build_multi_source_tetrapod_registry.py) | Source manifests plus CoL/MDD/AviList/Reptile source files | Staging then [data/taxonomy-registry-tetrapod-multi-source-v1/](../data/taxonomy-registry-tetrapod-multi-source-v1) | Refuses existing final output and uses sibling staging |
-| Registry validation/publication | [scripts/validate_multi_source_tetrapod_registry.py](../scripts/validate_multi_source_tetrapod_registry.py) | Staging package | Published final package or validation report | `--publish` moves staging; validation writes package-local report |
-| CoL browser | [scripts/build_col_base_browser_package.py](../scripts/build_col_base_browser_package.py) | Four-source CoL registry component streams | [data/col-base-taxonomy-browser-v1/](../data/col-base-taxonomy-browser-v1) | Writes directly to default output; stale shards may survive |
+| CoL provider index | [scripts/pipeline/ingest_catalogue_of_life_base.py](../scripts/pipeline/ingest_catalogue_of_life_base.py) | Ignored CoL Base raw directory | [data/providers/catalogue-of-life-base-26.10/](../data/providers/catalogue-of-life-base-26.10) | Physical-line TSV parsing is fixed; this separate provider-index output is not required by the registry builder |
+| Tetrapod registry | [scripts/build_multi_source_tetrapod_registry.py](../scripts/build_multi_source_tetrapod_registry.py) | Pinned source manifests/files and prior registry identity evidence | Fresh sibling staging directory under the build run | Refuses existing final/staging paths; records builder and identity-policy versions |
+| Registry validation | [scripts/validate_multi_source_tetrapod_registry.py](../scripts/validate_multi_source_tetrapod_registry.py) | Staging registry | Validation report | Writes into its target, so orchestration validates a disposable copy and preserves the actual staging package |
+| CoL browser | [scripts/build_col_base_browser_package.py](../scripts/build_col_base_browser_package.py) | Validated CoL registry component streams | Fresh browser package in the build run | Orchestrator supplies a new output directory and checks package partitions, sizes, and JSON/GZIP readability |
 | PhyloPic browser package | [scripts/build_col_phylopic_package.py](../scripts/build_col_phylopic_package.py) | CoL browser, catalogue, withdrawals, SVG assets | [data/col-base-phylopic-v1/](../data/col-base-phylopic-v1) | `--build` and download/resume options; may require network |
 | Full tree | [scripts/pipeline/build_full_tree.py](../scripts/pipeline/build_full_tree.py) | Ignored TT6 Newick and persistent registries | [data/full-tree/nodes.json](../data/full-tree/nodes.json), edges, and registry | Refuses unsafe publication/identity mismatch; uses staging/atomic publication |
 | Full-tree metrics | [scripts/pipeline/build_full_tree_node_metrics.py](../scripts/pipeline/build_full_tree_node_metrics.py) | Full tree and inputs | [data/full-tree/node-metrics/](../data/full-tree/node-metrics) | Implemented as a pinned package stage |
@@ -367,9 +372,9 @@ The browser and data modules also have colocated Node tests under [src/](../src)
 ### Important limitations
 
 - A passing validator establishes structural integrity for the package it examines, not scientific correctness or redistribution permission.
-- The retained tetrapod registry validation report is stale relative to some newer CoL streams.
+- The validation report retained with the original tetrapod package predates the corrected parser migration.
 - Registry validation can overwrite `validation-report.json` in the supplied package.
-- CoL browser component counts include parser-induced incomplete boundaries.
+- Historical CoL browser packages may contain parser-induced incomplete boundaries; the corrected registry is a new, separately staged package.
 - The current snapshot and package manifests can be internally consistent while the underlying source pipeline remains incomplete.
 - The Working and full-tree validators do not establish TimeTree or provider rights.
 
@@ -377,61 +382,69 @@ Do not run an in-place validator merely as documentation verification. Existing 
 
 ## 10. Rebuilding datasets
 
-The repository does not contain one reliable end-to-end rebuild command. The following classifications use existing evidence only; no rebuild was executed while writing this guide.
+### Canonical supported build
 
-### Historical or known procedures
-
-| Procedure | Status | Evidence and hazard |
-| --- | --- | --- |
-| [scripts/build_source_snapshot_manifests.py](../scripts/build_source_snapshot_manifests.py) | **Implemented, unverified as a rerun** | Reads local source/provider files and writes manifests; XR hashing is large and source metadata includes authored release/rights fields |
-| CoL Base ingestion | **Known broken/incomplete** | Raw ColDP input is ignored/local; quote-aware TSV parsing drops rows |
-| Multi-source tetrapod registry | **Implemented, unverified from a clean environment** | Requires local source snapshots/manifests, staging disk, and exact existing output conditions |
-| Registry publication | **Implemented, unverified** | Use staging validator with `--publish` after review; do not run the validator in place |
-| CoL browser package | **Implemented, unverified** | Reads registry component streams and writes default browser package; stale shards are not necessarily cleared |
-| PhyloPic package | **Implemented, unverified and potentially network-dependent** | Requires `--build`, browser package, and image catalogue/SVG acquisition behavior |
-| Full-tree build | **Implemented with pinned identity requirements** | Existing identity/registry artifacts must be preserved; losing or reinitializing them breaks identity continuity |
-| Working 314 | **Known broken/incomplete publication** | Requires Python/Biopython and a private/session-dependent previous-package path; no script produces the published split layout |
-| Node correspondence | **Implemented, unverified here** | No external query required; reads existing Working package inputs and validates before writing |
-| Terminal classifications | **Implemented, unverified here** | Reads pinned classification inputs and validates before writing |
-| Working divergence estimates | **Implemented, unverified here** | Reads retained inventory and Working identity package; distinguishes values and validates |
-| Working/full reconciliation | **Implemented, pinned** | Existing evidence found audited input hashes match; regeneration of pinned inputs breaks checks |
-
-No `python` command listed here is a guaranteed setup-independent invocation. Python 3.13.7, Python 3.11.9, pytest, and Biopython availability differ between retained environments.
-
-Node scripts with source comments expose exact usage patterns, such as:
+From the repository root, run:
 
 ```sh
-node scripts/build_node_correspondences.mjs
-node scripts/build_terminal_classifications.mjs
-node scripts/build_working314_divergence_estimates.mjs
-node scripts/validate_node_correspondences.mjs
-node scripts/validate_terminal_classifications.mjs
-node scripts/validate_working314_divergence_estimates.mjs
+./build_pipeline.sh
 ```
 
-These are only script usage patterns established by source comments or builders. They were not executed in this documentation task.
+The thin Bash entry point delegates orchestration to [scripts/build_pipeline.py](../scripts/build_pipeline.py). The default builds the supported local taxonomy stages in dependency order: the corrected multi-source registry, followed by its CoL browser package. The pipeline does not run the source-manifest generator, download data, publish to a fixed package path, or include independent phylogeny products.
 
-The registry publication pattern identified by existing evidence is:
+The supported selective commands are:
 
-1. build into a staging package;
-2. inspect its manifest/audit and source limitations;
-3. validate staging; and
-4. publish to a final path with `--publish`.
+```sh
+./build_pipeline.sh --help
+./build_pipeline.sh --check
+./build_pipeline.sh --list-stages
+./build_pipeline.sh --only taxonomy
+./build_pipeline.sh --only browser --registry <validated-registry-package>
+```
 
-The exact staging and final paths depend on builder arguments and are not a clean-clone command because raw inputs and publication procedure may be unavailable.
+`--only browser` requires an existing registry package using the current parser-repair builder and identity policy. The pipeline verifies its component hashes and performs full registry validation on a disposable copy before building the browser package. Selective builds report `partial` completion (exit code 2); they do not imply that omitted stages ran.
+
+### Stages, dependencies, and reproducibility
+
+| Stage | Status | Inputs and builder | Output and validation | Overwrite / network behavior |
+| --- | --- | --- | --- | --- |
+| Source snapshots and prerequisite checks | Required input stage | Existing source snapshot manifests plus CoL Base `NameUsage.tsv`, MDD species/synonym CSVs, AviList short workbook, and Reptile Database workbook | `--check` verifies exact file sizes and SHA-256 checksums before processing | Read-only; no acquisition or manifest regeneration |
+| Taxonomy registry | Supported, required | `python3 scripts/build_multi_source_tetrapod_registry.py --output <fresh-path> --identity-source <prior-package>` | Fresh sibling `.staging`; validator checks schemas, source locators, relationships, and manifests on a disposable copy | Existing outputs are refused; staged package and logs are retained; no network |
+| CoL browser package | Supported, required in the default build | `python3 scripts/build_col_base_browser_package.py --source <registry>/components/col_base --source-package <registry> --output <fresh-path>` | Fresh output; checks component/index counts, declared sizes, gzip streams, and JSON payloads | Builder writes directly, so orchestration only supplies a fresh path; no network |
+| PhyloPic associations/assets | Optional, deferred | Existing [scripts/build_col_phylopic_package.py](../scripts/build_col_phylopic_package.py) can use acquisition/download behavior and requires asset-specific rights review | Not part of the automatic offline build | Never invoked implicitly |
+| Full tree and Working 314 | Separate / unavailable or incomplete | TimeTree and Working 314 inputs and persistent identifiers | Excluded from the taxonomy dependency graph; see the phylogeny sections above | Never rebuilt by this command |
+| Terminal classifications, correspondences, temporal estimates, reconciliation | Deferred | Existing scripts consume separate Working/full-tree products | Not a required taxonomy output | Not run by this command |
+
+The build requires Bash and Python 3.10 or newer. The supported stages use Python standard-library modules only; Node.js is not required by this pipeline. A clean checkout may lack the raw source files and previous identity package because they are excluded or local. In that case, `--check` reports the missing input and stops without substituting a snapshot or downloading one.
+
+The source manifests pin these inputs: CoL Base `NameUsage.tsv` SHA-256 `4e75d91bd324153fc7eb02888fb0cf0b5bdd2bf70a82f0db8589d05954dd5caa`; the other required file hashes are checked from their retained source manifests. The prior registry is also a required input for the hybrid migration; the builder verifies its relevant package components before preserving any IDs.
+
+### Staging, validation, reports, and recovery
+
+Each invocation creates a unique run directory under `data/.cladovision-builds/<run-id>/`. The registry builder writes to a fresh hidden sibling staging directory; the browser builder writes to a separate fresh package directory. The pipeline does not publish to or overwrite the legacy registry/browser package. Publication remains an explicit reviewed operation after validation.
+
+The registry validator writes `validation-report.json` into its target. The pipeline therefore validates a temporary copy, removes that copy only after successful validation, and preserves it with its log if validation fails. Browser package checksums and the registry's manifest/component checksums are recorded in the machine-readable report.
+
+Each completed run contains:
+
+- `reports/build-report.json` and `reports/build-report.md`;
+- `logs/taxonomy.log`, `logs/taxonomy-validation.log`, and `logs/browser.log` as applicable;
+- generated staging packages and their package/component hashes.
+
+Exit codes are 0 for a complete default supported build, 2 for a selective/partial build, 3 for preflight failure, and 4 for a required build or validation failure. Failure reports identify the stage and reason. Failed staging outputs, validation copies, and logs remain available for diagnosis; reruns use a new run ID and do not delete previous output.
+
+If a stage fails, inspect the run report and corresponding log, correct the missing or mismatched input, and start a new run. Do not delete the failed staging package to make the next build pass. `--check` performs preflight only and does not create or modify generated packages.
 
 ## 11. Reproducibility and release boundaries
 
 A committed runtime package is a retained application artifact, not proof that the package can be rebuilt from Git.
 
-The repository does not establish complete clean-clone reproduction because:
+The supported taxonomy core has a one-command local build, but a clean checkout is not sufficient to reproduce it because:
 
-- provider and TimeTree raw inputs are excluded or absent;
-- the CoL ingestion parser has a completeness defect;
+- required provider raw inputs and the prior identity package are local/ignored rather than committed;
 - persistent full-tree identities are required;
 - Working 314 publication has an undocumented split-layout transformation;
-- Python dependencies are incomplete;
-- registry publication requires staging and a separate validator step;
+- the pipeline does not build/publish phylogeny, Working 314, or historical products;
 - source snapshot rights and retrieval metadata can remain unresolved;
 - and some provider evidence is audit-only.
 
@@ -448,8 +461,9 @@ Preserve exact source bytes, SHA-256 values, provider releases, generated IDs, m
 
 ## 12. Troubleshooting and safe operation
 
-- Do not run the CoL builder expecting complete source ingestion until the TSV parser defect is corrected.
+- Run `./build_pipeline.sh --check` first when inputs or disk state are uncertain; it verifies source hashes without building.
 - Do not run a validator in place unless you have reviewed its validation-report and publication behavior.
+- Do not resume a staging package unless its builder, identity policy, source manifests, identity source, and checkpoint component hashes match.
 - Do not expect `build_registry()` to overwrite an existing output; it refuses existing final paths and staging conflicts.
 - Do not place the Working 314 builder output inside the repository; the builder refuses repository-root outputs.
 - Do not substitute a similarly named CoL or intermediate directory for the exact retained snapshot path.

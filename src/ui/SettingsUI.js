@@ -9,9 +9,6 @@
  */
 
 import { VisualizationSettings } from '../settings/VisualizationSettings.js';
-import {
-  FORCE_FALLOFF_MODELS,
-} from '../physics/forceFalloff.js';
 
 class SettingsUI {
   constructor(settings, visualization) {
@@ -36,8 +33,17 @@ class SettingsUI {
   static getControlMap() {
     return {
       // Dataset and tree manipulation controls (applied by index.html via settings.onChange)
-      'dataset-selector': { setting: 'dataset', transform: v => v },
+      'taxonomy-dataset-selector': { setting: 'taxonomyDatasetId', transform: v => v, applicationManaged: true },
+      'phylogeny-dataset-selector': { setting: 'phylogenyDatasetId', transform: v => v, applicationManaged: true },
+      'taxonomy-filter-phylopic-toggle': { setting: 'taxonomyFilterPhylopic', transform: v => v.checked, isToggle: true },
+      'taxonomy-filter-wikipedia-toggle': { setting: 'taxonomyFilterWikipedia', transform: v => v.checked, isToggle: true },
+      'taxonomy-filter-shared-toggle': { setting: 'taxonomyFilterShared', transform: v => v.checked, isToggle: true },
+      'phylogeny-filter-phylopic-toggle': { setting: 'phylogenyFilterPhylopic', transform: v => v.checked, isToggle: true },
+      'phylogeny-filter-wikipedia-toggle': { setting: 'phylogenyFilterWikipedia', transform: v => v.checked, isToggle: true },
+      'phylogeny-filter-shared-toggle': { setting: 'phylogenyFilterShared', transform: v => v.checked, isToggle: true },
       'max-sampled-species': { setting: 'maxSampledSpecies', transform: v => parseInt(v), display: 'max-species-value' },
+      'layout-noise-slider': { setting: 'layoutNoise', transform: v => parseInt(v), display: 'layout-noise-value', suffix: '%' },
+      'root-path-axis': { setting: 'rootPathAxis', transform: v => v },
 
       // Force/physics controls
       'charge-slider': { setting: 'charge', transform: v => parseInt(v), display: 'charge-value' },
@@ -47,38 +53,19 @@ class SettingsUI {
       'age-link-strength-slider': { setting: 'ageLinkStrength', transform: v => parseFloat(v), display: 'age-link-strength-value', suffix: '' },
       'edge-thickness-slider': { setting: 'edgeThickness', transform: v => parseFloat(v), display: 'edge-thickness-value' },
 
-      // Topology repulsion equation: F = B * (A + X) / D
-      'topology-repulsion-a-slider': { setting: 'topologyRepulsionA', transform: v => parseFloat(v), display: 'topology-repulsion-a-value' },
-      'topology-repulsion-b-slider': { setting: 'topologyRepulsionB', transform: v => parseFloat(v), display: 'topology-repulsion-b-value' },
-      'topology-repulsion-x-slider': { setting: 'topologyRepulsionX', transform: v => parseInt(v), display: 'topology-repulsion-x-value' },
-      'topology-falloff-model': { setting: 'topologyFalloffModel', transform: v => v },
-      'topology-distance-min': { setting: 'topologyDistanceMin', transform: v => parseFloat(v), display: 'topology-distance-min-value' },
-      'topology-distance-max': { setting: 'topologyDistanceMax', transform: v => parseFloat(v), display: 'topology-distance-max-value' },
-      'topology-force-min': { setting: 'topologyForceMin', transform: v => parseFloat(v), display: 'topology-force-min-value' },
-      'topology-force-max': { setting: 'topologyForceMax', transform: v => parseFloat(v), display: 'topology-force-max-value' },
-      'topology-force-base': { setting: 'topologyForceBase', transform: v => parseFloat(v), display: 'topology-force-base-value' },
-      'topology-force-multiplier': { setting: 'topologyForceMultiplier', transform: v => parseFloat(v), display: 'topology-force-multiplier-value' },
-      'topology-linear-end': { setting: 'topologyLinearEnd', transform: v => parseFloat(v), display: 'topology-linear-end-value' },
-      'topology-exponential-decay': { setting: 'topologyExponentialDecay', transform: v => parseFloat(v), display: 'topology-exponential-decay-value' },
-      'topology-power-exponent': { setting: 'topologyPowerExponent', transform: v => parseFloat(v), display: 'topology-power-exponent-value' },
-      'topology-power-scale': { setting: 'topologyPowerScale', transform: v => parseFloat(v), display: 'topology-power-scale-value' },
-      'topology-inverse-square-scale': { setting: 'topologyInverseSquareScale', transform: v => parseFloat(v), display: 'topology-inverse-square-scale-value' },
-      'topology-inverse-square-offset': { setting: 'topologyInverseSquareOffset', transform: v => parseFloat(v), display: 'topology-inverse-square-offset-value' },
-      'topology-logistic-midpoint': { setting: 'topologyLogisticMidpoint', transform: v => parseFloat(v), display: 'topology-logistic-midpoint-value' },
-      'topology-logistic-steepness': { setting: 'topologyLogisticSteepness', transform: v => parseFloat(v), display: 'topology-logistic-steepness-value' },
-      'link-distance': { setting: 'linkDistance', transform: v => parseFloat(v), display: 'link-distance-value' },
-      'charge-distance-min': { setting: 'chargeDistanceMin', transform: v => parseFloat(v), display: 'charge-distance-min-value' },
-      'charge-distance-max': { setting: 'chargeDistanceMax', transform: v => parseFloat(v), display: 'charge-distance-max-value' },
-      'charge-theta': { setting: 'chargeTheta', transform: v => parseFloat(v), display: 'charge-theta-value' },
-      'collision-radius-internal': { setting: 'collisionRadiusInternal', transform: v => parseFloat(v), display: 'collision-radius-internal-value' },
-      'collision-radius-leaf': { setting: 'collisionRadiusLeaf', transform: v => parseFloat(v), display: 'collision-radius-leaf-value' },
-      'collision-strength': { setting: 'collisionStrength', transform: v => parseFloat(v), display: 'collision-strength-value' },
-      'spawn-displacement-min': { setting: 'spawnDisplacementMin', transform: v => parseFloat(v), display: 'spawn-displacement-min-value' },
-      'spawn-displacement-max': { setting: 'spawnDisplacementMax', transform: v => parseFloat(v), display: 'spawn-displacement-max-value' },
+      'link-distance': { setting: 'linkDistance', transform: v => parseFloat(v) },
+      'charge-distance-min': { setting: 'chargeDistanceMin', transform: v => parseFloat(v) },
+      'charge-distance-max': { setting: 'chargeDistanceMax', transform: v => parseFloat(v) },
+      'charge-theta': { setting: 'chargeTheta', transform: v => parseFloat(v) },
+      'collision-radius-internal': { setting: 'collisionRadiusInternal', transform: v => parseFloat(v) },
+      'collision-radius-leaf': { setting: 'collisionRadiusLeaf', transform: v => parseFloat(v) },
+      'collision-strength': { setting: 'collisionStrength', transform: v => parseFloat(v) },
+      'spawn-displacement-min': { setting: 'spawnDisplacementMin', transform: v => parseFloat(v) },
+      'spawn-displacement-max': { setting: 'spawnDisplacementMax', transform: v => parseFloat(v) },
       'temporal-distance-mode-toggle': { setting: 'temporalDistanceMode', transform: v => v.checked, isToggle: true },
       'temporal-x-mode-toggle': { setting: 'temporalXMode', transform: v => v.checked, isToggle: true },
       'temporal-distance-interpretation': { setting: 'temporalDistanceInterpretation', transform: v => v },
-      'temporal-pixels-per-unit': { setting: 'temporalPixelsPerUnit', transform: v => parseFloat(v), display: 'temporal-pixels-per-unit-value' },
+      'temporal-pixels-per-unit': { setting: 'temporalPixelsPerUnit', transform: v => parseFloat(v) },
       'temporal-missing-policy': { setting: 'temporalMissingPolicy', transform: v => v },
 
       // Root positioning and wind controls
@@ -99,6 +86,9 @@ class SettingsUI {
       // Silhouette controls
       'silhouette-size-slider': { setting: 'silhouetteSizePercent', transform: v => parseInt(v), display: 'silhouette-size-value', suffix: '%' },
       'descendant-representative-count-slider': { setting: 'descendantRepresentativeCount', transform: v => parseInt(v), display: 'descendant-representative-count-value' },
+      'representative-label-font-size-slider': { setting: 'representativeLabelFontSize', transform: v => parseInt(v), display: 'representative-label-font-size-value', suffix: 'px' },
+      'representative-label-font-size-input': { setting: 'representativeLabelFontSize', transform: v => parseInt(v) },
+      'show-representative-labels-toggle': { setting: 'showRepresentativeLabels', transform: v => v.checked, isToggle: true },
       'descendant-representative-size-slider': { setting: 'descendantRepresentativeImageSizePercent', transform: v => parseInt(v), display: 'descendant-representative-size-value', suffix: '%' },
       'descendant-representative-radius-slider': { setting: 'descendantRepresentativeCircleRadius', transform: v => parseFloat(v), display: 'descendant-representative-radius-value', suffix: 'px' },
       'silhouette-x-offset-slider': { setting: 'silhouetteXOffset', transform: v => parseInt(v), display: 'silhouette-x-offset-value', suffix: 'px' },
@@ -145,12 +135,9 @@ class SettingsUI {
   /**
    * Initialize UI by loading defaults and wiring controls
    */
-  async initialize({ preserveDataset = null } = {}) {
+  async initialize() {
     // Load default settings from repository config
     await this._loadDefaultSettings();
-    if (preserveDataset) {
-      this.settings.setSetting('dataset', preserveDataset);
-    }
     this.applicationDefaults = this.settings.getSettings();
 
     // Wire all existing controls to the settings system
@@ -190,7 +177,11 @@ class SettingsUI {
       }
 
       const yamlText = await response.text();
-      const defaultSettings = VisualizationSettings.parseYAML(yamlText);
+      const { settings: defaultSettings, errors, ignored } = this.settings.prepareImport(yamlText);
+      if (errors.length) throw new Error(errors.join('\n'));
+      if (ignored.length) {
+        console.warn(`[Settings] Ignored ${ignored.length} obsolete setting(s) in config/default-settings.yaml: ${ignored.map(item => item.key).join(', ')}`);
+      }
 
       // Apply all defaults atomically in a single update
       this.settings.updateSettings(defaultSettings);
@@ -221,6 +212,8 @@ class SettingsUI {
       }
 
       wiredCount++;
+
+      if (config.applicationManaged) return;
 
       // Wire control to settings (<select> also fires 'input' on change)
       element.addEventListener('input', (e) => {
@@ -274,8 +267,7 @@ class SettingsUI {
     button.addEventListener('click', () => {
       const defaults = VisualizationSettings.getDefaults();
       const keys = Object.keys(defaults).filter(key =>
-        key.startsWith('topology')
-        || key === 'linkDistance'
+        key === 'linkDistance'
         || key.startsWith('spawnDisplacement')
         || key.startsWith('chargeDistance')
         || key === 'chargeTheta'
@@ -285,60 +277,6 @@ class SettingsUI {
       this.settings.updateSettings(reset);
       this._updateUIFromSettings(this.settings.getSettings());
     });
-  }
-
-  _updateForceDiagnostics() {
-    if (typeof document?.getElementById !== 'function') return;
-    const equation = document.getElementById('force-layout-equation');
-    const variables = document.getElementById('force-layout-variables');
-    const bounds = document.getElementById('force-layout-bounds');
-    const samples = document.getElementById('force-layout-samples');
-    const validation = document.getElementById('force-layout-validation');
-    const curve = document.getElementById('force-layout-curve');
-    const diagnostics = this.viz?.getTopologyForceDiagnostics?.();
-    if (!diagnostics) return;
-
-    const model = FORCE_FALLOFF_MODELS[diagnostics.config.model];
-    if (equation && model) equation.textContent = model.equation;
-    if (variables && model) {
-      const common =
-        'D: graph distance (dimensionless edge count); d_min/d_max: effective distance bounds; ' +
-        't = clamp((D - d_min) / (d_max - d_min), 0, 1); F: force magnitude (simulation units/tick).';
-      variables.textContent = `${common} Increasing decay, exponent, or steepness generally reduces or sharpens longer-distance influence. Scale and multiplier increase magnitude.`;
-    }
-    if (bounds) {
-      bounds.textContent =
-        `Force ${diagnostics.config.forceMin}–${diagnostics.config.forceMax}; ` +
-        `distance ${diagnostics.config.distanceMin}–${diagnostics.config.distanceMax}; ` +
-        `base ${diagnostics.config.baseMagnitude.toFixed(3)}; multiplier ${diagnostics.config.multiplier}.`;
-    }
-    if (samples) {
-      const useful = [0, .25, .5, .75, 1].map(ratio =>
-        diagnostics.samples[Math.round(ratio * (diagnostics.samples.length - 1))]
-      ).filter(Boolean);
-      samples.textContent = useful.map(point =>
-        `D=${point.distance.toFixed(2)}: ${point.force.toFixed(4)}`
-      ).join(' · ');
-    }
-    if (validation) {
-      validation.textContent = diagnostics.errors.length
-        ? diagnostics.errors.join(' ')
-        : 'Valid configuration. Force, topology, link, many-body, and collision changes reheat the simulation; curve and equation updates are display-only.';
-      if (validation.dataset) {
-        validation.dataset.state = diagnostics.errors.length ? 'error' : 'valid';
-      }
-    }
-    if (curve && typeof curve.setAttribute === 'function' && diagnostics.samples.length) {
-      const width = 260;
-      const height = 92;
-      const maxForce = Math.max(...diagnostics.samples.map(point => point.force), 1);
-      const points = diagnostics.samples.map((point, index) => {
-        const x = 4 + index * (width - 8) / Math.max(1, diagnostics.samples.length - 1);
-        const y = height - 4 - point.force / maxForce * (height - 8);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(' ');
-      curve.setAttribute('points', points);
-    }
   }
 
   /**
@@ -401,20 +339,21 @@ class SettingsUI {
    * Missing fields use the application defaults; if any present value is
    * invalid, nothing is changed.
    * @param {string} yamlContent
-   * @returns {{success: boolean, errors: string[]}}
+   * Retired settings in older files are not applied; they are listed in `ignored`.
+   * @returns {{success: boolean, errors: string[], ignored: Array<{key: string, value: string, reason: string}>}}
    */
   importYAML(yamlContent) {
-    const { settings, errors } = this.settings.prepareImport(yamlContent, this.applicationDefaults);
+    const { settings, errors, ignored } = this.settings.prepareImport(yamlContent, this.applicationDefaults);
     if (errors.length > 0) {
-      return { success: false, errors };
+      return { success: false, errors, ignored };
     }
     this.settings.updateSettings(settings);
-    return { success: true, errors: [] };
+    return { success: true, errors: [], ignored };
   }
 
   /**
    * Apply settings to visualization.
-   * dataset, maxSampledSpecies, showNodeDates and showAncestralLabels need
+   * Dataset selections, maxSampledSpecies, showNodeDates and showAncestralLabels need
    * application state (loaded data, TreeManipulation) and are applied by index.html.
    * @private
    */
@@ -453,34 +392,6 @@ class SettingsUI {
       this.viz.setAlphaDecay(settings.alphaDecay);
     }
 
-    // Apply topology repulsion parameters (A, B, X)
-    if (settings.topologyRepulsionA !== undefined) {
-      this.viz.setTopologyRepulsionA(settings.topologyRepulsionA);
-    }
-    if (settings.topologyRepulsionB !== undefined) {
-      this.viz.setTopologyRepulsionB(settings.topologyRepulsionB);
-    }
-    if (settings.topologyRepulsionX !== undefined) {
-      this.viz.setTopologyRepulsionX(settings.topologyRepulsionX);
-    }
-    const topologyConfig = {
-      model: settings.topologyFalloffModel,
-      distanceMin: settings.topologyDistanceMin,
-      distanceMax: settings.topologyDistanceMax,
-      forceMin: settings.topologyForceMin,
-      forceMax: settings.topologyForceMax,
-      baseMagnitude: settings.topologyForceBase,
-      multiplier: settings.topologyForceMultiplier,
-      linearEnd: settings.topologyLinearEnd,
-      exponentialDecay: settings.topologyExponentialDecay,
-      powerExponent: settings.topologyPowerExponent,
-      powerScale: settings.topologyPowerScale,
-      inverseSquareScale: settings.topologyInverseSquareScale,
-      inverseSquareOffset: settings.topologyInverseSquareOffset,
-      logisticMidpoint: settings.topologyLogisticMidpoint,
-      logisticSteepness: settings.topologyLogisticSteepness,
-    };
-    this.viz.setTopologyForceConfig(topologyConfig);
     this.viz.setLinkDistance(settings.linkDistance);
     if (typeof this.viz.setTemporalDistanceMode === 'function') {
       this.viz.setTemporalDistanceMode(settings.temporalDistanceMode, {
@@ -514,7 +425,6 @@ class SettingsUI {
       minimum: settings.spawnDisplacementMin,
       maximum: settings.spawnDisplacementMax,
     });
-    this._updateForceDiagnostics();
 
     // Apply appearance parameters
     if (settings.backgroundWhiteLevel !== undefined) {
@@ -738,7 +648,7 @@ class SettingsUI {
       const reader = new FileReader();
       reader.onload = (event) => {
         try {
-          const { success, errors } = this.importYAML(event.target.result);
+          const { success, errors, ignored } = this.importYAML(event.target.result);
 
           if (!success) {
             alert('Settings import cancelled due to validation errors:\n' + errors.join('\n'));
@@ -746,7 +656,10 @@ class SettingsUI {
             return;
           }
 
-          alert('Settings imported successfully!');
+          alert(ignored.length
+            ? `Settings imported. ${ignored.length} obsolete setting(s) were ignored and not applied:\n`
+              + ignored.map(item => `${item.key}: ${item.value}`).join('\n')
+            : 'Settings imported successfully!');
           console.log('[SettingsUI] Settings imported from file');
         } catch (error) {
           alert('Error parsing YAML file: ' + error.message);

@@ -130,35 +130,8 @@ The user-facing controls use a 10× scaling for better UI granularity, while int
 - **Units**: Addition factor per million years
 - **Effect**: Older edges become thicker
 
-#### Topology Repulsion - X (Master Control)
-- **UI Range**: 0 to 100 (multiplied by 10 from 0-10 internal)
-- **Internal Range**: 0 to 10
-- **Conversion**: `internal = uiValue / 10`
-- **Default**: 0 (disabled)
-- **Step**: 5
-- **Equation**: `F = B * (A + X) / D`
-- **Units**: Unitless multiplier
-- **Effect**: Master control for topology repulsion (X=0 disables)
-
-#### Topology Repulsion - A (Baseline/Offset)
-- **UI Range**: 0 to 100 (multiplied by 10 from 0-10 internal)
-- **Internal Range**: 0 to 10
-- **Conversion**: `internal = uiValue / 10`
-- **Default**: 10 (= 1.0 internal)
-- **Step**: 5
-- **Equation**: `F = B * (A + X) / D`
-- **Units**: Baseline offset
-- **Effect**: Minimum repulsion when X=0
-
-#### Topology Repulsion - B (Force Multiplier)
-- **UI Range**: 0 to 100 (multiplied by 10 from 0-10 internal)
-- **Internal Range**: 0 to 10
-- **Conversion**: `internal = uiValue / 10`
-- **Default**: 10 (= 1.0 internal)
-- **Step**: 5
-- **Equation**: `F = B * (A + X) / D`
-- **Units**: Overall force scale
-- **Effect**: Scales all topology repulsion forces
+#### Topology Repulsion (retired)
+Topology repulsion (the `F = B * (A + X) / D` force and its X, A, and B controls, plus the falloff-model settings) was removed in settings version 2.5. Settings files that still contain `topologyRepulsionX/A/B` or the other `topology*` force keys import with those entries reported as ignored; they are not applied or mapped to any other control.
 
 ### Toggle Parameters
 

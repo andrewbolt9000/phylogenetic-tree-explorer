@@ -32,12 +32,14 @@ function panel() {
         };
       }
       return {
-        addEventListener: (_, handler) => handlers.set(selector, handler),
+        addEventListener: (event, handler) => handlers.set(`${selector}:${event}`, handler),
+        setAttribute() {},
         focus: () => { state.focused = selector; },
       };
     },
     querySelectorAll: () => [],
-    click: selector => handlers.get(selector)(),
+    click: selector => handlers.get(`${selector}:click`)(),
+    keydown: (selector, event) => handlers.get(`${selector}:keydown`)(event),
   };
   return result;
 }
@@ -56,6 +58,106 @@ function fixture() {
     ],
   };
 }
+
+function tabContent(root, tab) {
+  const marker = `<div id="detail-panel-${tab}"`;
+  const content = root.innerHTML.split(marker)[1];
+  return tab === 'general' ? content.split('<div id="detail-panel-developer"')[0] : content;
+}
+
+test('taxonomy tabs separate readable content from complete source and image details', () => {
+  const root = panel();
+  const sidebar = new TaxonDetailSidebar(root, new ImagePreferenceStore(storage()));
+  sidebar.showTaxonomyPlacement({
+    placement: { id: 'placement-secret', sourceRecordId: 'source-secret', rank: 'species',
+      reviewStatus: 'provisional', parentResolution: 'outside_package' },
+    usage: { id: 'usage-secret', scientificName: 'Panthera leo', rank: 'species', sourceStatus: 'accepted' },
+    synonymDetails: [{
+      usage: { id: 'synonym-secret', scientificName: 'Old name', sourceStatus: 'synonym' },
+      provenance: { sourceFile: 'source-secret.tsv', sourceRecordSha256: 'hash-secret' },
+    }],
+  }, null, [{
+    kind: 'representative', scientificName: 'Panthera leo', silhouetteUrl: 'blob:art',
+    creatorName: 'Artist', licenseLabel: 'CC BY', image: { imageId: 'image-secret' },
+  }], {
+    matchStatus: 'matched', articleTitle: 'Lion',
+    canonicalUrl: 'https://en.wikipedia.org/wiki/Lion',
+    extract: 'The lion is a cat.',
+    license: { name: 'CC BY-SA 4.0', url: 'https://example.test/license' },
+  });
+  assert.match(root.innerHTML, /id="detail-tab-general"[^>]*aria-selected="true"/);
+  assert.match(root.innerHTML, /id="detail-tab-developer"[^>]*aria-selected="false"/);
+  assert.match(root.innerHTML, /id="detail-panel-developer"[^>]* hidden/);
+  const general = tabContent(root, 'general');
+  const developer = tabContent(root, 'developer');
+  for (const text of ['Panthera leo', 'species', 'The lion is a cat.', 'https://en.wikipedia.org/wiki/Lion',
+    'Representative descendant animal', 'Artist', 'CC BY', 'Image credits and usage rights',
+    'Placement review status: provisional', 'ancestry beyond it is unavailable']) {
+    assert.ok(general.includes(text), text);
+  }
+  assert.doesNotMatch(general, /placement-secret|source-secret|usage-secret|synonym-secret|hash-secret|image-secret/);
+  for (const text of ['placement-secret', 'source-secret', 'usage-secret', 'synonym-secret',
+    'hash-secret', 'Source classification', 'Review status', 'Provenance', 'Wikipedia context',
+    'Image credits and usage rights']) {
+    assert.ok(developer.includes(text), text);
+  }
+});
+
+test('detail tab selection persists between nodes, supports keyboard, and resets on close', () => {
+  const root = panel();
+  const sidebar = new TaxonDetailSidebar(root, new ImagePreferenceStore(storage()));
+  const placement = name => ({
+    placement: { id: name, rank: 'family' },
+    usage: { id: `${name}-usage`, scientificName: name, rank: 'family' },
+  });
+  sidebar.showTaxonomyPlacement(placement('First'));
+  root.click('#detail-tab-developer');
+  assert.equal(sidebar.activeTab, 'developer');
+  sidebar.showTaxonomyPlacement(placement('Second'));
+  assert.match(root.innerHTML, /id="detail-tab-developer"[^>]*aria-selected="true"/);
+  assert.match(root.innerHTML, /id="detail-panel-general"[^>]* hidden/);
+  let prevented = false;
+  root.keydown('#detail-tab-developer', { key: 'Home', preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(sidebar.activeTab, 'general');
+  assert.equal(root.focused, '#detail-tab-general');
+  root.click('#detail-tab-developer');
+  root.click('#detail-close');
+  sidebar.showTaxonomyPlacement(placement('Third'));
+  assert.match(root.innerHTML, /id="detail-tab-general"[^>]*aria-selected="true"/);
+});
+
+test('phylogeny and partial details keep readable summaries separate from diagnostics', async () => {
+  const root = panel();
+  const sidebar = new TaxonDetailSidebar(root, new ImagePreferenceStore(storage()));
+  await sidebar.show(fixture(), { providers: {
+    NCBI: { NCBI_rank: 'species', NCBI_family: 'Felidae', NCBI_taxid: 'secret-taxid' },
+    ASW: { ASW_family: 'Other family' },
+  } }, {}, null);
+  assert.match(tabContent(root, 'general'), /Animal[\s\S]*Species example/);
+  assert.match(tabContent(root, 'general'), /NCBI[\s\S]*Rank: species[\s\S]*Family: Felidae/);
+  assert.match(tabContent(root, 'general'), /ASW[\s\S]*Family: Other family/);
+  assert.match(tabContent(root, 'general'), /separate source assertions are unreviewed/);
+  assert.doesNotMatch(tabContent(root, 'general'), /tax_working_1|source-node|secret-taxid|specific.node.uuid/i);
+  assert.match(tabContent(root, 'developer'), /tax_working_1/);
+  assert.match(tabContent(root, 'developer'), /source-node/);
+  assert.match(tabContent(root, 'developer'), /license-one/);
+  sidebar.showInternalNode({
+    workingNodeId: 'node-secret', fullTreePersistentNodeId: 'uuid-secret',
+    taxonomyCandidates: [], estimates: [],
+    summary: { taxonomicPath: ['Mammalia'], taxonomicStatus: 'Candidate',
+      qualification: 'Membership remains uncertain.', defaultAge: 'Unavailable' },
+  });
+  assert.match(tabContent(root, 'general'), /Mammalia/);
+  assert.match(tabContent(root, 'general'), /Membership remains uncertain/);
+  assert.doesNotMatch(tabContent(root, 'general'), /node-secret|uuid-secret/);
+  assert.match(tabContent(root, 'developer'), /node-secret/);
+  assert.match(tabContent(root, 'developer'), /Normalized temporal information/);
+  sidebar.showTaxonomyPlacement(null);
+  assert.match(tabContent(root, 'general'), /placement unavailable/);
+  sidebar.showInternalNode({});
+  assert.match(tabContent(root, 'developer'), /No source-backed age estimate/);
+});
 
 test('taxonomy Details includes direct and representative image credits', () => {
   const root = panel();
@@ -107,9 +209,75 @@ test('taxonomy Details includes direct and representative image credits', () => 
   assert.match(root.innerHTML, /Representative Artist/);
   assert.match(
     root.innerHTML,
-    /Representative descendant animal; not an image of the higher-rank taxon/
+    /Representative descendant animal/
   );
   assert.match(root.innerHTML, /Image credits and usage rights/);
+});
+
+test('representative details preserve target and depicted identity and Google Images', () => {
+  const root = panel();
+  const sidebar = new TaxonDetailSidebar(
+    root,
+    new ImagePreferenceStore(storage())
+  );
+  sidebar.showTaxonomyPlacement({
+    placement: { id: 'target-placement', rank: 'family' },
+    usage: {
+      id: 'target-usage',
+      scientificName: 'Example family',
+      commonName: 'Example common',
+      rank: 'family',
+    },
+  }, null, [{
+    kind: 'representative',
+    targetName: 'Example family',
+    depictedPlacementId: 'depicted-placement',
+    scientificName: 'Example species',
+    silhouetteUrl: 'blob:representative',
+    creatorName: 'Example Artist',
+    licenseLabel: 'CC BY-NC 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+    image: {
+      imageId: 'representative-image',
+      creator: { name: 'Example Artist' },
+    },
+  }]);
+  const general = tabContent(root, 'general');
+  assert.match(general, /Representative artwork/);
+  assert.match(general, /Target: Example family/);
+  assert.match(general, /Depicts:/);
+  assert.match(general, /Example species/);
+  assert.match(general, /Search Google Images/);
+  assert.match(general, /google\.com\/search\?tbm=isch/);
+  assert.doesNotMatch(general, /target-placement|depicted-placement|representative-image/);
+  assert.match(tabContent(root, 'developer'), /target-placement/);
+});
+
+test('Wikipedia General text excludes URL-only and ambiguous records', () => {
+  const root = panel();
+  const sidebar = new TaxonDetailSidebar(
+    root,
+    new ImagePreferenceStore(storage())
+  );
+  sidebar.showTaxonomyPlacement({
+    placement: { id: 'placement', rank: 'species' },
+    usage: { id: 'usage', scientificName: 'Example species', rank: 'species' },
+  }, null, [], {
+    matchStatus: 'matched',
+    matchEvidence: { disambiguation: false },
+    extract: '',
+    canonicalUrl: 'https://en.wikipedia.org/wiki/Example_species',
+  });
+  assert.match(root.innerHTML, /en\.wikipedia\.org\/wiki\/Example_species/);
+
+  sidebar.showTaxonomyPlacement({
+    placement: { id: 'placement', rank: 'species' },
+    usage: { id: 'usage', scientificName: 'Example species', rank: 'species' },
+  }, null, [], {
+    matchStatus: 'review_required',
+    extract: 'Ambiguous summary should not appear',
+  });
+  assert.doesNotMatch(tabContent(root, 'general'), /Ambiguous summary should not appear/);
 });
 
 test('taxonomy synonym navigation retains searched name and accepted target context', () => {
@@ -279,7 +447,8 @@ test('classification path renders loaded path and ignores stale selection', () =
         { placementId: 'leaf', scientificName: 'Panthera leo', rank: 'species', parentPlacementId: 'middle' },
       ],
     });
-    assert.ok(root.innerHTML.indexOf('Tetrapoda') < root.innerHTML.indexOf('Panthera leo'));
+    const path = root.innerHTML.match(/<section id="taxonomy-classification-path">[\s\S]*?<\/section>/)[0];
+    assert.ok(path.indexOf('Tetrapoda') < path.indexOf('Panthera leo'));
     assert.match(root.innerHTML, /aria-current="location"/);
     assert.match(root.innerHTML, /not complete source ancestry/);
     const before = root.innerHTML;
@@ -318,6 +487,43 @@ test('classification path shows explicit resolution errors', () => {
       new Error('missing parent detail')
     );
     assert.match(root.innerHTML, /Classification path unavailable: missing parent detail/);
+});
+
+test('stored Wikipedia enrichment renders alongside taxonomy without changing placement', () => {
+  const root = panel();
+  const sidebar = new TaxonDetailSidebar(
+    root,
+    new ImagePreferenceStore(storage())
+  );
+  sidebar.showTaxonomyPlacement({
+    placement: {
+      id: 'placement',
+      subjectId: 'pe:taxon:subject',
+      displayName: 'Homo sapiens',
+      rank: 'species',
+      sourceRecordId: 'source',
+    },
+    usage: {
+      id: 'usage',
+      scientificName: 'Homo sapiens',
+      rank: 'species',
+      status: 'accepted',
+      mappedConceptId: 'pe:taxon:subject',
+    },
+  }, null, [], {
+    matchStatus: 'matched',
+    confidence: 'high',
+    articleTitle: 'Homo sapiens',
+    canonicalUrl: 'https://en.wikipedia.org/wiki/Homo_sapiens',
+    extract: 'Homo sapiens is a species of great ape.',
+    license: {
+      name: 'Creative Commons Attribution-ShareAlike 4.0',
+      url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    },
+  });
+  assert.match(root.innerHTML, /Wikipedia context/);
+  assert.match(root.innerHTML, /Homo sapiens is a species of great ape/);
+  assert.match(root.innerHTML, /Creative Commons Attribution-ShareAlike/);
 });
 
 test('unresolved source usage is presented as detail-only', () => {

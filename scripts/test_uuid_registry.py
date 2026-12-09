@@ -237,3 +237,28 @@ def test_pinned_tt6_initialization(tmp_path):
     nodes, edges = registry.initialize_registries(source, tmp_path / "registry", checksum)
     assert len(nodes["entries"]) == 49671
     assert len(edges["entries"]) == 49670
+
+
+def test_gymnosperms_initialization_uses_separate_namespace(tmp_path):
+    source = (
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "time_tree_raw_data"
+        / "TT6_Gymnosperms.nwk"
+    )
+    checksum = registry.sha256_file(source)
+    nodes, edges = registry.initialize_registries(
+        source,
+        tmp_path / "gymnosperms-registry",
+        checksum,
+        source_namespace="tt6-gymnosperms",
+        expected_nodes=2004,
+        expected_edges=2003,
+    )
+    assert len(nodes["entries"]) == 2004
+    assert len(edges["entries"]) == 2003
+    assert nodes["source"]["source_namespace"] == "tt6-gymnosperms"
+    assert all(
+        entry["source_key"].startswith(f"tt6-gymnosperms:{checksum}:")
+        for entry in nodes["entries"]
+    )

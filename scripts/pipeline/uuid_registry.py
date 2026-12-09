@@ -51,7 +51,11 @@ def sha256_file(path: str | Path) -> str:
     return digest.hexdigest()
 
 
-def node_source_key(tree_sha256: str, structural_path: tuple[int, ...] | str) -> str:
+def node_source_key(
+    tree_sha256: str,
+    structural_path: tuple[int, ...] | str,
+    source_namespace: str = "tt6",
+) -> str:
     if isinstance(structural_path, str):
         path_text = structural_path.strip()
         if path_text != "root" and not path_text.startswith("root/"):
@@ -60,31 +64,37 @@ def node_source_key(tree_sha256: str, structural_path: tuple[int, ...] | str) ->
         path_text = "root" if not structural_path else (
             "root" + "".join(f"/{index}" for index in structural_path)
         )
-    return f"tt6:{tree_sha256}:{path_text}"
+    return f"{source_namespace}:{tree_sha256}:{path_text}"
 
 
 def edge_source_key(
     tree_sha256: str,
     parent_source_key: str,
     child_source_key: str,
+    source_namespace: str = "tt6",
 ) -> str:
-    parent_path = _source_key_path(tree_sha256, parent_source_key)
-    child_path = _source_key_path(tree_sha256, child_source_key)
-    return f"tt6:{tree_sha256}:edge:{parent_path}->{child_path}"
+    parent_path = _source_key_path(tree_sha256, parent_source_key, source_namespace)
+    child_path = _source_key_path(tree_sha256, child_source_key, source_namespace)
+    return f"{source_namespace}:{tree_sha256}:edge:{parent_path}->{child_path}"
 
 
 def edge_source_key_for_paths(
     tree_sha256: str,
     parent_path: tuple[int, ...] | str,
     child_path: tuple[int, ...] | str,
+    source_namespace: str = "tt6",
 ) -> str:
-    parent_key = node_source_key(tree_sha256, parent_path)
-    child_key = node_source_key(tree_sha256, child_path)
-    return edge_source_key(tree_sha256, parent_key, child_key)
+    parent_key = node_source_key(tree_sha256, parent_path, source_namespace)
+    child_key = node_source_key(tree_sha256, child_path, source_namespace)
+    return edge_source_key(tree_sha256, parent_key, child_key, source_namespace)
 
 
-def _source_key_path(tree_sha256: str, source_key: str) -> str:
-    prefix = f"tt6:{tree_sha256}:"
+def _source_key_path(
+    tree_sha256: str,
+    source_key: str,
+    source_namespace: str = "tt6",
+) -> str:
+    prefix = f"{source_namespace}:{tree_sha256}:"
     if not source_key.startswith(prefix):
         raise RegistryError(
             f"source key {source_key!r} does not belong to checksum {tree_sha256}"
@@ -141,6 +151,7 @@ def build_node_registry(
     parse_result: LexicalParseResult,
     tree_sha256: str,
     source_file: str,
+    source_namespace: str = "tt6",
 ) -> dict:
     entries = []
     seen_source_keys: set[str] = set()
@@ -150,7 +161,7 @@ def build_node_registry(
         parse_result.nodes.items(),
         key=lambda item: item[0],
     ):
-        source_key = node_source_key(tree_sha256, structural_path)
+        source_key = node_source_key(tree_sha256, structural_path, source_namespace)
         persistent_id = NODE_ID_PREFIX + str(uuid.uuid4())
         if source_key in seen_source_keys:
             raise RegistryError(f"duplicate node source key: {source_key}")
@@ -180,6 +191,7 @@ def build_node_registry(
             "source_file": source_file,
             "source_release": "unverified",
             "sha256": tree_sha256,
+            "source_namespace": source_namespace,
         },
         "entries": entries,
     }
@@ -190,6 +202,7 @@ def build_edge_registry(
     tree_sha256: str,
     source_file: str,
     node_registry: Mapping[str, str] | dict,
+    source_namespace: str = "tt6",
 ) -> dict:
     if hasattr(node_registry, "entries"):
         node_entries = node_registry.entries
@@ -214,9 +227,11 @@ def build_edge_registry(
     seen_ids: set[str] = set()
 
     for edge in parse_result.edges:
-        parent_key = node_source_key(tree_sha256, edge.parent_path)
-        child_key = node_source_key(tree_sha256, edge.child_path)
-        source_key = edge_source_key(tree_sha256, parent_key, child_key)
+        parent_key = node_source_key(tree_sha256, edge.parent_path, source_namespace)
+        child_key = node_source_key(tree_sha256, edge.child_path, source_namespace)
+        source_key = edge_source_key(
+            tree_sha256, parent_key, child_key, source_namespace
+        )
         persistent_id = EDGE_ID_PREFIX + str(uuid.uuid4())
 
         if source_key in seen_source_keys:
@@ -241,7 +256,7 @@ def build_edge_registry(
                 "child_order": edge.child_order,
                 "provenance": _entry_provenance(
                     source_key,
-                    f"{_source_key_path(tree_sha256, parent_key)}->{_source_key_path(tree_sha256, child_key)}",
+                    f"{_source_key_path(tree_sha256, parent_key, source_namespace)}->{_source_key_path(tree_sha256, child_key, source_namespace)}",
                     "lexical_newick_edge_identity",
                 ),
             }
@@ -255,6 +270,7 @@ def build_edge_registry(
             "source_file": source_file,
             "source_release": "unverified",
             "sha256": tree_sha256,
+            "source_namespace": source_namespace,
         },
         "entries": entries,
     }
@@ -264,6 +280,9 @@ def initialize_registries(
     source_path: str | Path,
     registry_dir: str | Path,
     tree_sha256: Optional[str] = None,
+    source_namespace: str = "tt6",
+    expected_nodes: Optional[int] = None,
+    expected_edges: Optional[int] = None,
 ) -> tuple[dict, dict]:
     """Explicitly seed authoritative node and edge registries.
 
@@ -290,22 +309,45 @@ def initialize_registries(
         parse_result,
         computed_sha256,
         source_path.name,
+        source_namespace,
     )
     edge_registry = build_edge_registry(
         parse_result,
         computed_sha256,
         source_path.name,
         node_registry,
+        source_namespace,
     )
 
-    expected_nodes = 49671
-    expected_edges = 49670
-    if computed_sha256 == TT6_TETRAPODS_SHA256 and len(node_registry["entries"]) != expected_nodes:
+    if expected_nodes is not None and len(node_registry["entries"]) != expected_nodes:
         raise RegistryError(
             f"node coverage mismatch: expected {expected_nodes}, got "
             f"{len(node_registry['entries'])}"
         )
-    if computed_sha256 == TT6_TETRAPODS_SHA256 and len(edge_registry["entries"]) != expected_edges:
+    if expected_edges is not None and len(edge_registry["entries"]) != expected_edges:
+        raise RegistryError(
+            f"edge coverage mismatch: expected {expected_edges}, got "
+            f"{len(edge_registry['entries'])}"
+        )
+
+    if (
+        expected_nodes is None
+        and source_namespace == "tt6"
+        and computed_sha256 == TT6_TETRAPODS_SHA256
+    ):
+        expected_nodes = 49671
+    if (
+        expected_edges is None
+        and source_namespace == "tt6"
+        and computed_sha256 == TT6_TETRAPODS_SHA256
+    ):
+        expected_edges = 49670
+    if expected_nodes is not None and len(node_registry["entries"]) != expected_nodes:
+        raise RegistryError(
+            f"node coverage mismatch: expected {expected_nodes}, got "
+            f"{len(node_registry['entries'])}"
+        )
+    if expected_edges is not None and len(edge_registry["entries"]) != expected_edges:
         raise RegistryError(
             f"edge coverage mismatch: expected {expected_edges}, got "
             f"{len(edge_registry['entries'])}"
@@ -349,6 +391,7 @@ def load_registries(
     edges_path: str | Path,
     tree_sha256: str,
     parse_result: Optional[LexicalParseResult] = None,
+    source_namespace: str = "tt6",
 ) -> tuple[dict, dict]:
     nodes_path = Path(nodes_path)
     edges_path = Path(edges_path)
@@ -363,17 +406,25 @@ def load_registries(
     except json.JSONDecodeError as error:
         raise RegistryError(f"invalid registry JSON: {error}") from error
 
-    _validate_registry_document(node_registry, "node", tree_sha256)
-    _validate_registry_document(edge_registry, "edge", tree_sha256)
+    _validate_registry_document(
+        node_registry, "node", tree_sha256, source_namespace
+    )
+    _validate_registry_document(
+        edge_registry, "edge", tree_sha256, source_namespace
+    )
 
     node_entries = node_registry["entries"]
     edge_entries = edge_registry["entries"]
-    node_by_source, node_ids = _validate_node_entries(node_entries, tree_sha256)
-    edge_by_source, edge_ids = _validate_edge_entries(edge_entries, tree_sha256)
+    node_by_source, node_ids = _validate_node_entries(
+        node_entries, tree_sha256, source_namespace
+    )
+    edge_by_source, edge_ids = _validate_edge_entries(
+        edge_entries, tree_sha256, source_namespace
+    )
 
     if parse_result is not None:
         expected_node_keys = {
-            node_source_key(tree_sha256, path)
+            node_source_key(tree_sha256, path, source_namespace)
             for path in parse_result.nodes
         }
         if set(node_by_source) != expected_node_keys:
@@ -405,7 +456,7 @@ def load_registries(
 
     if parse_result is not None:
         expected_node_keys = {
-            node_source_key(tree_sha256, path)
+            node_source_key(tree_sha256, path, source_namespace)
             for path in parse_result.nodes
         }
         if set(node_by_source) != expected_node_keys:
@@ -417,9 +468,15 @@ def load_registries(
 
         expected_edge_keys = set()
         for edge in parse_result.edges:
-            parent_key = node_source_key(tree_sha256, edge.parent_path)
-            child_key = node_source_key(tree_sha256, edge.child_path)
-            expected_edge_keys.add(edge_source_key(tree_sha256, parent_key, child_key))
+            parent_key = node_source_key(
+                tree_sha256, edge.parent_path, source_namespace
+            )
+            child_key = node_source_key(
+                tree_sha256, edge.child_path, source_namespace
+            )
+            expected_edge_keys.add(edge_source_key(
+                tree_sha256, parent_key, child_key, source_namespace
+            ))
         if set(edge_by_source) != expected_edge_keys:
             missing = expected_edge_keys - set(edge_by_source)
             extra = set(edge_by_source) - expected_edge_keys
@@ -430,7 +487,12 @@ def load_registries(
     return node_registry, edge_registry
 
 
-def _validate_registry_document(document: dict, kind: str, tree_sha256: str) -> None:
+def _validate_registry_document(
+    document: dict,
+    kind: str,
+    tree_sha256: str,
+    source_namespace: str = "tt6",
+) -> None:
     if not isinstance(document, dict):
         raise RegistryError(f"{kind} registry must be a JSON object")
     expected_schema = (
@@ -448,11 +510,21 @@ def _validate_registry_document(document: dict, kind: str, tree_sha256: str) -> 
             f"{kind} registry source checksum differs: "
             f"registry={source.get('sha256')}, source={tree_sha256}"
         )
+    if source.get("source_namespace") not in (None, source_namespace):
+        raise RegistryError(
+            f"{kind} registry source namespace differs: "
+            f"registry={source.get('source_namespace')}, "
+            f"source={source_namespace}"
+        )
     if not isinstance(document.get("entries"), list):
         raise RegistryError(f"{kind} registry entries must be an array")
 
 
-def _validate_node_entries(entries: list, tree_sha256: str) -> tuple[dict, set]:
+def _validate_node_entries(
+    entries: list,
+    tree_sha256: str,
+    source_namespace: str = "tt6",
+) -> tuple[dict, set]:
     by_source: dict[str, str] = {}
     persistent_ids: set[str] = set()
     for entry in entries:
@@ -465,7 +537,9 @@ def _validate_node_entries(entries: list, tree_sha256: str) -> tuple[dict, set]:
         structural_path = entry.get("structural_path")
         if not isinstance(structural_path, str):
             raise RegistryError("node registry entry has malformed structural_path")
-        expected_key = node_source_key(tree_sha256, structural_path)
+        expected_key = node_source_key(
+            tree_sha256, structural_path, source_namespace
+        )
         if source_key != expected_key:
             raise RegistryError(
                 f"inconsistent node source key: {source_key} != {expected_key}"
@@ -483,7 +557,11 @@ def _validate_node_entries(entries: list, tree_sha256: str) -> tuple[dict, set]:
     return by_source, persistent_ids
 
 
-def _validate_edge_entries(entries: list, tree_sha256: str) -> tuple[dict, set]:
+def _validate_edge_entries(
+    entries: list,
+    tree_sha256: str,
+    source_namespace: str = "tt6",
+) -> tuple[dict, set]:
     by_source: dict[str, str] = {}
     persistent_ids: set[str] = set()
     required = {
@@ -506,6 +584,7 @@ def _validate_edge_entries(entries: list, tree_sha256: str) -> tuple[dict, set]:
             tree_sha256,
             entry["parent_source_key"],
             entry["child_source_key"],
+            source_namespace,
         )
         if source_key != expected_source_key:
             raise RegistryError(
@@ -546,6 +625,13 @@ def _load_argument_parser() -> argparse.ArgumentParser:
         default=TT6_TETRAPODS_SHA256,
     )
     parser.add_argument(
+        "--source-namespace",
+        default="tt6",
+        help="independent source namespace used in source keys",
+    )
+    parser.add_argument("--expected-nodes", type=int, default=None)
+    parser.add_argument("--expected-edges", type=int, default=None)
+    parser.add_argument(
         "--validate",
         action="store_true",
         help="Validate existing registries; this is the default ordinary operation.",
@@ -561,6 +647,9 @@ def main(argv: Optional[list[str]] = None) -> int:
                 args.source,
                 args.registry_dir,
                 args.tree_sha256,
+                args.source_namespace,
+                args.expected_nodes,
+                args.expected_edges,
             )
             print(
                 f"initialized {len(node_registry['entries'])} node entries and "
@@ -581,6 +670,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             edges_path,
             args.tree_sha256,
             parse_result,
+            args.source_namespace,
         )
         print("registry validation passed")
         return 0

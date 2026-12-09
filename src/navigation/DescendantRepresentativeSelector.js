@@ -20,6 +20,24 @@ export function supportsDescendantRepresentatives(rank) {
   return normalized.length > 0 && !LOWER_RANKS.has(normalized);
 }
 
+export function resolveDirectThenRepresentative({
+  directImage = null,
+  candidates = [],
+  ...selection
+}) {
+  if (directImage?.silhouetteUrl || directImage?.url) {
+    return { role: 'direct', representatives: [], directImage };
+  }
+  return {
+    role: 'representative',
+    directImage: null,
+    representatives: selectDescendantRepresentatives({
+      candidates,
+      ...selection,
+    }),
+  };
+}
+
 function biologicalIdentity(candidate) {
   return candidate.conceptId || candidate.taxonId || candidate.placementId;
 }

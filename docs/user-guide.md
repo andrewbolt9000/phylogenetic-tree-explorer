@@ -73,6 +73,8 @@ The sidebar can be resized with the **Resize sidebar** separator.
 
 Selecting a node or taxonomy item opens [the selected-item detail panel](../index.html). Terminal and internal nodes can show different sections. In taxonomy mode, placement details, names, status, source context, and image associations may appear. In Working 314 phylogeny mode, terminal details and internal-node reconciliation, taxonomy candidates, temporal context, and image credits may appear.
 
+The panel opens on **General**, which presents available names, artwork, summaries, and qualifications. **Developer** retains source records, identifiers, classification and correspondence evidence, temporal details, and image and Wikipedia diagnostics. The selected tab stays active while selecting other nodes; closing the panel or switching datasets resets it to General.
+
 Use **Close** to clear the selected animal detail.
 
 ## 3. Exploring the taxonomy
@@ -157,6 +159,16 @@ Use normal graph interaction:
 Use **Collapse Entire Tree** to reduce the view to the root or its retained structure. Use **Max Sampled Species** to set the sampling target between 1 and 50.
 
 Some node interactions depend on the graph's expanded/collapsed state. The exact behavior may differ for terminal and internal nodes.
+Holding a modifier shows its tree command at the bottom right. Expanding a large taxonomy subtree with Shift can require loading many nodes.
+
+#### Manual layout and root-path alignment
+
+- Drag a node to move it. Release it to preserve the dragged coordinate while returning it to normal force behavior.
+- Select a node and use **Lock selected node** to keep its X and Y coordinates fixed. Use **Unlock selected node** to release it.
+- Choose **Horizontal** or **Vertical** under **Root path alignment**, then use **Align root path** for the currently selected node.
+- Locked nodes are kept fixed by alignment. If temporal-distance or time-locked-X layout is active, manual locking and root-path alignment communicate that hard temporal constraints take precedence.
+- Manual positions are kept separately for taxonomy and phylogeny datasets. Original and pruned Working314 layouts do not share records.
+- **Initial placement jitter** in Force Layout & Spacing controls spawn jitter. Set it to `0%` for the least initial positional noise; collision avoidance and force settling remain active.
 
 ### Select nodes
 
@@ -340,13 +352,14 @@ Ordinary appearance controls include:
 
 These controls affect the rendering only; they do not change the underlying graph or data.
 
-The Configuration tab contains developer-oriented force, spacing, temporal, import/export, and layout controls. This includes **Force Layout & Spacing (Developer)**, topology repulsion settings, temporal geometry, and YAML settings management.
+The Configuration tab contains developer-oriented force, spacing, temporal, import/export, and layout controls. This includes **Force Layout & Spacing (Developer)**, temporal geometry, and YAML settings management.
 
 For configuration:
 
 - **Export Settings as YAML** downloads the current settings.
 - **Import Settings from YAML** loads a `.yaml` or `.yml` file.
 - Invalid import values cancel the import rather than partially changing settings.
+- Settings files are version 2.5. The legacy topology-repulsion force and its controls (Topology A/B/X and the falloff-model settings) were removed. Older files that still contain `topologyRepulsion*`, `topologyFalloffModel`, or other `topology*` force settings still import: those entries are listed as ignored, never applied, and never reinterpreted as another setting. All other settings in the file are imported normally.
 
 Exported settings preserve the interface configuration. They do not export scientific data or accepted research relationships.
 

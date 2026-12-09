@@ -245,7 +245,7 @@
       z-index: 20;
       top: 12px;
       right: 12px;
-      width: 340px;
+      width: min(340px, calc(100% - 24px));
       max-height: calc(100% - 24px);
       overflow-y: auto;
       background: rgba(255, 255, 255, 0.98);
@@ -260,6 +260,33 @@
       display: block;
     }
 
+    .modifier-indicator {
+      position: absolute;
+      z-index: 19;
+      right: 12px;
+      bottom: 12px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: rgba(25, 25, 25, 0.88);
+      color: #ccc;
+      font-size: 13px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s, color 1s, text-shadow 1s, box-shadow 1s;
+    }
+
+    .modifier-indicator.is-visible { opacity: 1; }
+    .modifier-indicator.is-flashing {
+      color: white;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.7);
+      transition: opacity 0.5s, color 0s, text-shadow 0s, box-shadow 0s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .modifier-indicator, .modifier-indicator.is-flashing { transition: none; }
+    }
+
     .detail-header {
       display: flex;
       justify-content: space-between;
@@ -270,6 +297,41 @@
 
     .detail-header h2 {
       margin: 0;
+    }
+
+    .detail-tabs {
+      display: flex;
+      border-bottom: 1px solid #cfd8dc;
+      margin-bottom: 10px;
+    }
+
+    .detail-tab {
+      flex: 1;
+      width: auto;
+      margin: 0;
+      padding: 8px;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .detail-tab[aria-selected="true"] {
+      border-bottom-color: #2E86AB;
+      background: #eef6f9;
+      color: #172f3d;
+      font-weight: 600;
+    }
+
+    .detail-tab:focus-visible {
+      outline: 3px solid #246c91;
+      outline-offset: -3px;
+    }
+
+    .taxon-detail-panel [role="tabpanel"][hidden] {
+      display: none;
     }
 
     .detail-header button,
@@ -396,6 +458,17 @@
       gap: 6px;
       margin-top: 10px;
       flex-wrap: wrap;
+    }
+
+    .manual-position-lock {
+      fill: #222;
+      stroke: #fff;
+      stroke-width: 1;
+      paint-order: stroke fill;
+      font-size: 8px;
+      font-family: 'Jost', Arial, sans-serif;
+      font-weight: 700;
+      pointer-events: none;
     }
 
     .graph-container {
@@ -527,7 +600,6 @@
       font-size: 0.78em;
       line-height: 1.35;
     }
-    .force-equation-card,
     .force-validation {
       margin-top: 8px;
       padding: 7px;
@@ -539,15 +611,6 @@
       color: #8f1d1d;
       background: #fff0f0;
     }
-    #force-layout-curve-svg {
-      display: block;
-      width: 100%;
-      height: 100px;
-      margin-top: 8px;
-      background: white;
-      border: 1px solid #d6e0e4;
-    }
-
     .control-label {
       display: flex;
       justify-content: space-between;
@@ -561,26 +624,6 @@
     .control-value {
       font-weight: 600;
       color: #2E86AB;
-    }
-
-    .equation-display {
-      background: #f5f5f5;
-      border-left: 3px solid #2E86AB;
-      padding: 12px;
-      margin-bottom: 12px;
-      border-radius: 3px;
-      font-size: 0.95em;
-    }
-
-    .equation-display code {
-      background: white;
-      padding: 2px 6px;
-      border-radius: 2px;
-      font-family: 'Courier New', monospace;
-      font-size: 0.9em;
-      display: block;
-      margin-top: 6px;
-      color: #333;
     }
 
     .subcontrol {
@@ -803,6 +846,18 @@
             style="width: 100%; cursor: pointer;">
         </div>
 
+        <div style="margin-bottom:12px;">
+          <button type="button" id="lock-selected-node" style="margin-bottom:6px;">Lock selected node</button>
+          <button type="button" id="unlock-selected-node" style="margin-bottom:6px;">Unlock selected node</button>
+          <label for="root-path-axis" style="display:block;margin:6px 0 4px;">Root path alignment:</label>
+          <select id="root-path-axis" style="width:100%;margin-bottom:6px;">
+            <option value="horizontal">Horizontal</option>
+            <option value="vertical">Vertical</option>
+          </select>
+          <button type="button" id="align-root-path">Align root path</button>
+          <p id="layout-operation-status" class="info-text" aria-live="polite"></p>
+        </div>
+
         <h2>Interaction</h2>
         <div class="info-text">
           <p><strong>Drag Node:</strong> Click and drag node to reposition</p>
@@ -836,6 +891,8 @@
             <select id="taxonomy-dataset-selector"
                     style="width:100%; padding:8px; border:1px solid #ddd; border-radius:3px;">
               <option value="col-base-taxonomy">CoL Base 26.10</option>
+              <option value="phylopic-filtered-col-tetrapod-unpruned">CoL Tetrapods — PhyloPic filtered, unpruned</option>
+              <option value="phylopic-filtered-col-tetrapod-pruned">CoL Tetrapods — PhyloPic filtered, pruned</option>
             </select>
           </div>
           <div class="control-group">
@@ -843,17 +900,10 @@
             <select id="phylogeny-dataset-selector"
                     style="width:100%; padding:8px; border:1px solid #ddd; border-radius:3px;">
               <option value="working-314">Working 314 animals</option>
+              <option value="working-314-pruned">Working 314 animals — unary-pruned</option>
+              <option value="taxonomy-filtered-tetrapod-tt6">CoL-filtered tetrapods</option>
             </select>
           </div>
-          <select id="dataset-selector" hidden aria-hidden="true">
-            <option value="mammals">Mammals (21 species)</option>
-            <option value="animals">Animals (593 species)</option>
-            <option value="mammals-600">Mammals (156)</option>
-            <option value="tetrapods">Tetrapods (57 species)</option>
-            <option value="working-314">Working 314 animals</option>
-            <option value="idealized-cladovision">Idealized CladoVision</option>
-            <option value="col-base-taxonomy">CoL Base 26.10 taxonomy</option>
-          </select>
           <div class="view-switch" role="group" aria-label="Active independent tree view">
             <button type="button" id="taxonomy-view-button" aria-pressed="true">Taxonomy</button>
             <button type="button" id="phylogeny-view-button" aria-pressed="false">Phylogeny</button>
@@ -867,6 +917,28 @@
           <select id="taxonomy-component-select"
                   style="width:100%; max-height:220px;"
                   size="8"></select>
+        </div>
+        <div id="scientific-visibility-filters" class="control-group">
+          <h3 style="margin:8px 0 6px;">Scientific visibility filters</h3>
+          <p class="info-text" style="margin-top:0;">Active filters use AND intersection. Filtered ancestors are shown only for connectivity.</p>
+          <div id="taxonomy-scientific-filter-controls">
+            <label class="checkbox-label"><input type="checkbox" id="taxonomy-filter-phylopic-toggle"><span>PhyloPic artwork</span></label>
+            <p class="info-text">Direct, verified, usable artwork association; substitutes do not qualify.</p>
+            <label class="checkbox-label"><input type="checkbox" id="taxonomy-filter-wikipedia-toggle"><span>Wikipedia summary</span></label>
+            <p class="info-text">Matched and resolved article with a usable extract.</p>
+            <label class="checkbox-label"><input type="checkbox" id="taxonomy-filter-shared-toggle"><span>Shared taxonomy/phylogeny representation</span></label>
+            <p class="info-text">Accepted exact representation in the active phylogeny dataset.</p>
+          </div>
+          <div id="phylogeny-scientific-filter-controls" style="display:none;">
+            <label class="checkbox-label"><input type="checkbox" id="phylogeny-filter-phylopic-toggle"><span>PhyloPic artwork</span></label>
+            <p class="info-text">Direct, verified, usable artwork association; substitutes do not qualify.</p>
+            <label class="checkbox-label"><input type="checkbox" id="phylogeny-filter-wikipedia-toggle"><span>Wikipedia summary</span></label>
+            <p class="info-text">Matched and resolved article with a usable extract.</p>
+            <label class="checkbox-label"><input type="checkbox" id="phylogeny-filter-shared-toggle"><span>Shared taxonomy/phylogeny representation</span></label>
+            <p class="info-text">Accepted exact representation in the active taxonomy dataset.</p>
+          </div>
+          <div id="scientific-filter-counts" class="info-text" aria-live="polite">No filters active.</div>
+          <button type="button" id="clear-scientific-filters" style="width:100%; margin-top:6px;">Clear all filters</button>
         </div>
         <div class="stats">
           <div>
@@ -901,6 +973,7 @@
           </p>
         </div>
 
+
         <div class="control-group">
           <div class="control-label">
             <span>Leaf Repulsion (Charge)</span>
@@ -911,52 +984,6 @@
           <p class="info-text">
             Repulsion for terminal/leaf nodes only. Use different values to separate leaves from internal nodes.
           </p>
-        </div>
-
-        <div class="control-group">
-          <div class="equation-display">
-            <strong>Topology Repulsion Equation:</strong>
-            <code>F<sub>topology</sub> = B × (A + X) / D</code>
-          </div>
-          <p class="info-text">
-            Where: A = baseline offset, B = force scale, X = master control, D = graph distance
-          </p>
-
-          <div class="subcontrol">
-            <div class="control-label">
-              <span>Topology Baseline (A)</span>
-              <span class="control-value" id="topology-repulsion-a-value">1</span>
-            </div>
-            <input type="range" id="topology-repulsion-a-slider"
-                   min="0" max="100" value="10" step="1">
-            <p class="info-text" style="font-size: 0.9em;">
-              Baseline contribution. At A=0, repulsion depends entirely on X.
-            </p>
-          </div>
-
-          <div class="subcontrol">
-            <div class="control-label">
-              <span>Topology Multiplier (B)</span>
-              <span class="control-value" id="topology-repulsion-b-value">1</span>
-            </div>
-            <input type="range" id="topology-repulsion-b-slider"
-                   min="0" max="100" value="10" step="1">
-            <p class="info-text" style="font-size: 0.9em;">
-              Overall force scale. Larger values amplify the topology repulsion effect.
-            </p>
-          </div>
-
-          <div class="subcontrol">
-            <div class="control-label">
-              <span>Topology Strength (X)</span>
-              <span class="control-value" id="topology-repulsion-x-value">0</span>
-            </div>
-            <input type="range" id="topology-repulsion-x-slider"
-                   min="0" max="100" value="0" step="1">
-            <p class="info-text" style="font-size: 0.9em;">
-              Master control strength. Zero disables topology repulsion completely.
-            </p>
-          </div>
         </div>
 
         <div class="control-group">
@@ -1057,24 +1084,20 @@
 
         <h2>Force Layout &amp; Spacing (Developer)</h2>
         <div class="force-layout-section">
-          <p class="info-text">Controls below modify the active simulation. Force and topology changes reheat it; this preview does not.</p>
+          <p class="info-text">Controls below modify the active simulation. Force changes reheat it.</p>
 
-          <div class="force-layout-group">
-            <h3>Topology force magnitude</h3>
-            <div class="force-layout-grid">
-              <label>Minimum magnitude<input type="number" id="topology-force-min" min="0" max="1000" step="0.01" value="0"></label>
-              <label>Maximum magnitude<input type="number" id="topology-force-max" min="0" max="1000" step="0.01" value="1000"></label>
-              <label>Base magnitude<input type="number" id="topology-force-base" min="0" max="100" step="0.01" value="1"></label>
-              <label>Force multiplier<input type="number" id="topology-force-multiplier" min="0" max="100" step="0.01" value="1"></label>
-            </div>
-            <p class="info-text">Topology magnitude is separate from the A/B/X activation and scale controls above. D3 many-body attraction/repulsion remains configured independently as non-leaf and leaf charge.</p>
+          <div class="subcontrol">
+            <label for="layout-noise-slider" class="control-label">
+              <span>Initial placement jitter</span>
+              <span id="layout-noise-value">50%</span>
+            </label>
+            <input type="range" id="layout-noise-slider" min="0" max="100" value="50" step="1">
+            <p class="info-text">0 reduces initial spawn jitter while retaining force and collision resolution.</p>
           </div>
 
           <div class="force-layout-group">
             <h3>Distance and spacing</h3>
             <div class="force-layout-grid">
-              <label>Minimum effective distance<input type="number" id="topology-distance-min" min="0.01" max="1000" step="0.01" value="1"></label>
-              <label>Maximum effective distance<input type="number" id="topology-distance-max" min="0.02" max="10000" step="1" value="256"></label>
               <label>Preferred link distance<input type="number" id="link-distance" min="1" max="1000" step="1" value="30"></label>
               <label>Many-body minimum distance<input type="number" id="charge-distance-min" min="0" max="1000" step="1" value="0"></label>
               <label>Many-body maximum distance<input type="number" id="charge-distance-max" min="1" max="100000" step="1" value="100000"></label>
@@ -1142,55 +1165,6 @@
             </div>
           </div>
 
-          <div class="force-layout-group">
-            <h3>Falloff model</h3>
-            <label>Model
-              <select id="topology-falloff-model">
-                <option value="inverse">Inverse distance (existing)</option>
-                <option value="linear">Linear</option>
-                <option value="exponential">Exponential</option>
-                <option value="power">Power law</option>
-                <option value="inverseSquare">Inverse square</option>
-                <option value="logistic">Logistic/sigmoid</option>
-              </select>
-            </label>
-            <div class="force-layout-grid">
-              <label>Linear end ratio<input type="number" id="topology-linear-end" min="0" max="1" step="0.01" value="0"></label>
-              <label>Exponential decay k<input type="number" id="topology-exponential-decay" min="0" max="50" step="0.1" value="2"></label>
-              <label>Power exponent p<input type="number" id="topology-power-exponent" min="0.05" max="20" step="0.05" value="2"></label>
-              <label>Power scale<input type="number" id="topology-power-scale" min="0" max="1000" step="0.1" value="1"></label>
-              <label>Inverse-square scale<input type="number" id="topology-inverse-square-scale" min="0" max="10000" step="0.1" value="1"></label>
-              <label>Inverse-square offset<input type="number" id="topology-inverse-square-offset" min="0" max="1000" step="0.1" value="0"></label>
-              <label>Logistic midpoint<input type="number" id="topology-logistic-midpoint" min="0" max="1" step="0.01" value="0.5"></label>
-              <label>Logistic steepness<input type="number" id="topology-logistic-steepness" min="0.01" max="100" step="0.1" value="10"></label>
-            </div>
-          </div>
-
-          <div class="force-equation-card">
-            <strong>Active equation</strong>
-            <div><code id="force-layout-equation">f(D) = 1 / max(D, d_min)</code></div>
-            <p id="force-layout-variables" class="info-text"></p>
-            <p id="force-layout-bounds" class="info-text"></p>
-            <details>
-              <summary>Equation and coefficient reference</summary>
-              <ul class="info-text">
-                <li><code>inverse</code>: <code>f(D)=1/max(D,d_min)</code>. D is graph edge count (dimensionless). d_min &gt; 0.</li>
-                <li><code>linear</code>: <code>f(t)=1-(1-end)t</code>. end is dimensionless in 0–1; larger end preserves more force at d_max.</li>
-                <li><code>exponential</code>: <code>f(t)=exp(-k t)</code>. k is dimensionless and ≥0; increasing k shortens the falloff.</li>
-                <li><code>power</code>: <code>f(t)=scale·max(1-t,0)^p</code>. scale ≥0; p ≥0.05. Increasing p suppresses farther nodes.</li>
-                <li><code>inverseSquare</code>: <code>f(D)=scale/(D+offset)^2</code>. scale ≥0; offset ≥0 graph-distance units.</li>
-                <li><code>logistic</code>: <code>f(t)=1/(1+exp(k(t-midpoint)))</code>. midpoint is dimensionless 0–1; k &gt;0. Increasing k sharpens the transition.</li>
-                <li><code>t=clamp((D-d_min)/(d_max-d_min),0,1)</code>. D, d_min, and d_max use graph distance units. F, base, multiplier, and force bounds are simulation units per tick; scale factors are dimensionless.</li>
-                <li>The final magnitude is <code>F=clamp(base·B·(A+X)·multiplier·f, forceMin, forceMax)</code>. Increasing base, multiplier, A, B, or X strengthens topology repulsion. Spatial separation still divides by pixel distance in the active force.</li>
-              </ul>
-            </details>
-            <svg id="force-layout-curve-svg" viewBox="0 0 260 92" aria-label="Force versus distance preview">
-              <line x1="4" y1="88" x2="256" y2="88" stroke="#9aa" stroke-width="1"></line>
-              <line x1="4" y1="4" x2="4" y2="88" stroke="#9aa" stroke-width="1"></line>
-              <polyline id="force-layout-curve" fill="none" stroke="#246c91" stroke-width="2" points=""></polyline>
-            </svg>
-            <p id="force-layout-samples" class="info-text"></p>
-          </div>
           <p id="force-layout-validation" class="force-validation" data-state="valid">Valid configuration.</p>
           <button type="button" id="force-layout-reset">Reset Force Layout &amp; Spacing</button>
         </div>
@@ -1278,6 +1252,25 @@
                  min="0" max="12" value="3" step="1">
           <p class="info-text">
             Number of verified descendant animal images shown around higher-rank taxonomy nodes. Set to zero to disable.
+          </p>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Representative label size</span>
+            <span class="control-value" id="representative-label-font-size-value">7px</span>
+          </div>
+          <input type="range" id="representative-label-font-size-slider"
+                 min="6" max="12" value="7" step="1">
+          <label for="representative-label-font-size-input" style="display:block;margin-top:6px;">Text size (px)</label>
+          <input type="number" id="representative-label-font-size-input"
+                 min="6" max="12" value="7" step="1" style="width:100%;">
+          <label class="checkbox-label" style="margin-top:8px;">
+            <input type="checkbox" id="show-representative-labels-toggle" checked>
+            <span>Show Representative labels</span>
+          </label>
+          <p class="info-text">
+            Controls only the text size of the Representative artwork indicator.
           </p>
         </div>
 
@@ -1654,6 +1647,7 @@
 
     <div class="main">
       <div id="graph" class="graph-container"></div>
+      <div id="modifier-indicator" class="modifier-indicator" aria-hidden="true"></div>
       <aside id="taxon-detail-panel" class="taxon-detail-panel" aria-label="Selected animal details"></aside>
     </div>
   </div>
@@ -1666,9 +1660,16 @@
     import { VisualizationAdapter } from './src/visualization/visualizationAdapter.js';
     import { ForceDirectedVisualization } from './src/visualization/forceDirectedVisualization.js';
     import { VisualizationSettings } from './src/settings/VisualizationSettings.js';
+    import {
+      TAXONOMY_DATASET_IDS,
+      PHYLOGENY_DATASET_IDS,
+      getDatasetDirectory,
+    } from './src/data/datasetCatalog.js';
     import SettingsUI from './src/ui/SettingsUI.js';
     import { TreeVisibilityState } from './src/graph/TreeVisibilityState.js';
     import { TreeManipulation } from './src/interaction/TreeManipulation.js';
+    import { resolveModifierAction } from './src/interaction/modifierAction.js';
+    import { ModifierIndicator } from './src/ui/ModifierIndicator.js';
     import { ImagePreferenceStore } from './src/data/ImagePreferenceStore.js';
     import { GraphImageLoader } from './src/data/GraphImageLoader.js';
     import { TaxonDetailSidebar } from './src/ui/TaxonDetailSidebar.js';
@@ -1692,14 +1693,22 @@
     import {
       buildPhylogenyLandingCandidates,
       buildTaxonomyLandingCandidates,
+      buildFilteredTetrapodLandingCandidates,
       derivePhylogenySelection,
       resolveCrossViewLanding,
     } from './src/navigation/CrossViewLandingResolver.js';
+    import {
+      isUsableDirectPhyloPicAssociation,
+      isUsableWikipediaSummary,
+      isAcceptedExactCorrespondence,
+      classifySharedRepresentation,
+      projectScientificVisibility,
+    } from './src/visualization/scientificVisibilityFilters.js';
 
     const schemaDir = './data/schemas';
     let working314Context = null;
     let taxonomyForest = null;
-    const taxonomyBrowserLoader = new TaxonomyBrowserLoader();
+    let taxonomyBrowserLoader = new TaxonomyBrowserLoader();
     const taxonomyComponentContexts = new Map();
     let taxonomyOpenGeneration = 0;
     const viewRuntimeStates = new ViewRuntimeStateStore();
@@ -1716,31 +1725,41 @@
     let currentGraphImageLoader = null;
     let currentTaxonomyRepresentativeLoader = null;
     let refreshTaxonomyRepresentatives = null;
+    let taxonomyFilteredCorrespondenceIndex = null;
+    let taxonomyFilteredTaxonomy = null;
+    let currentFilterContext = null;
+    let scientificFilterGeneration = 0;
     const imagePreferenceStore = new ImagePreferenceStore();
     const taxonomySvgCache = new SvgAssetCache();
     let taxonDetailSidebar = null;
+    const modifierIndicator = new ModifierIndicator(
+      document.getElementById('modifier-indicator'),
+      document.querySelector('.main'),
+      document.getElementById('taxon-detail-panel')
+    );
 
     // One settings instance for the page lifetime, so imported settings
     // (including the dataset choice) survive dataset switches.
     const settings = new VisualizationSettings();
-    settings.setSetting('dataset', currentDataset);
     let datasetContext = null;       // Loaded data needed by dataset-dependent settings
     let appliedAppSettings = {};     // Values last applied by applyApplicationSettings()
     let datasetSwitchInProgress = false;
+    let datasetLoadPending = false;
     let currentViewLoadRequest = null;
     let currentSelectionContext = null;
     let pendingCrossViewLanding = null;
+    let lastScientificFilterSignature = null;
+    let lastScientificFilterViewType = null;
     const viewSelector = new ViewSelectorController({
-      taxonomyChoices: [{ datasetId: 'col-base-taxonomy' }],
-      phylogenyChoices: [{ datasetId: 'working-314' }],
+      taxonomyChoices: TAXONOMY_DATASET_IDS.map(datasetId => ({ datasetId })),
+      phylogenyChoices: PHYLOGENY_DATASET_IDS.map(datasetId => ({ datasetId })),
       activeViewType: 'taxonomy',
     });
 
     async function ensureSettingsUI(visualization = null) {
       if (!currentSettingsUI) {
-        const selectedDataset = currentDataset;
         currentSettingsUI = new SettingsUI(settings, visualization);
-        await currentSettingsUI.initialize({ preserveDataset: selectedDataset });
+        await currentSettingsUI.initialize();
         settings.onChange(applyApplicationSettings);
       } else {
         currentSettingsUI.setVisualization(visualization);
@@ -1770,18 +1789,18 @@
         phylogenySelector.value = viewSelector.phylogenyDatasetId;
         phylogenySelector.disabled = false;
       }
+      document.getElementById('taxonomy-scientific-filter-controls').style.display =
+        viewSelector.activeRendererViewType === 'taxonomy' ? 'block' : 'none';
+      document.getElementById('phylogeny-scientific-filter-controls').style.display =
+        viewSelector.activeRendererViewType === 'phylogeny' ? 'block' : 'none';
     }
 
     function selectViewRequest(viewType, datasetId = null) {
       try {
-        const request = datasetId
-          ? viewSelector.selectDataset(viewType, datasetId)
-          : viewSelector.setActiveView(viewType);
-        updateViewSelectorControls();
-        settings.setSetting('dataset', request.datasetId);
-        if (settings.getSettings().dataset === currentDataset) {
-          updateSidebarControlAvailability();
-        }
+        settings.updateSettings({
+          ...(datasetId ? { [`${viewType}DatasetId`]: datasetId } : {}),
+          activeViewType: viewType,
+        });
       } catch (error) {
         const errorContainer = document.getElementById('error-container');
         errorContainer.textContent = error.message;
@@ -1800,7 +1819,101 @@
       .addEventListener('click', () => selectViewRequest('taxonomy'));
     document.getElementById('phylogeny-view-button')
       .addEventListener('click', () => selectViewRequest('phylogeny'));
+    document.getElementById('clear-scientific-filters')
+      .addEventListener('click', () => {
+        const prefix = viewSelector.activeRendererViewType === 'taxonomy'
+          ? 'taxonomy'
+          : 'phylogeny';
+        settings.updateSettings({
+          [`${prefix}FilterPhylopic`]: false,
+          [`${prefix}FilterWikipedia`]: false,
+          [`${prefix}FilterShared`]: false,
+        });
+      });
+    document.getElementById('lock-selected-node')
+      ?.addEventListener('click', () => {
+        const nodeId = currentViz?.getSelectedNodeId();
+        if (!nodeId) {
+          document.getElementById('layout-operation-status').textContent =
+            'Select a node before locking a position.';
+          return;
+        }
+        const success = currentViz.setNodePositionLocked(nodeId, true);
+        document.getElementById('layout-operation-status').textContent =
+          success
+            ? 'Selected node position locked.'
+            : 'Position locking is incompatible with active temporal hard constraints.';
+      });
+    document.getElementById('unlock-selected-node')
+      ?.addEventListener('click', () => {
+        const nodeId = currentViz?.getSelectedNodeId();
+        if (!nodeId) {
+          document.getElementById('layout-operation-status').textContent =
+            'Select a node before unlocking a position.';
+          return;
+        }
+        const success = currentViz.setNodePositionLocked(nodeId, false);
+        document.getElementById('layout-operation-status').textContent =
+          success ? 'Selected node returned to normal force behavior.' : 'Node position unavailable.';
+      });
+    document.getElementById('align-root-path')
+      ?.addEventListener('click', () => {
+        const nodeId = currentViz?.getSelectedNodeId();
+        if (!nodeId) {
+          document.getElementById('layout-operation-status').textContent =
+            'Select a node before aligning its root path.';
+          return;
+        }
+        const axis = document.getElementById('root-path-axis')?.value || 'horizontal';
+        const result = currentViz.alignRootPath(nodeId, axis);
+        if (result.reason === 'root_or_missing') {
+          document.getElementById('layout-operation-status').textContent =
+            'Root selection has no root-to-descendant path to align.';
+        } else if (result.reason === 'temporal_constraints') {
+          document.getElementById('layout-operation-status').textContent =
+            'Root-path alignment is unavailable while temporal hard constraints are active.';
+        } else if (result.skippedLocked?.length) {
+          document.getElementById('layout-operation-status').textContent =
+            `Aligned ${result.aligned.length} nodes; ${result.skippedLocked.length} locked node(s) kept fixed.`;
+        } else {
+          document.getElementById('layout-operation-status').textContent =
+            `Aligned ${result.aligned.length} root-path node(s) ${axis === 'vertical' ? 'vertically' : 'horizontally'}.`;
+        }
+      });
     updateViewSelectorControls();
+
+    const representativeLabelSlider =
+      document.getElementById('representative-label-font-size-slider');
+    const representativeLabelInput =
+      document.getElementById('representative-label-font-size-input');
+    const representativeLabelValue =
+      document.getElementById('representative-label-font-size-value');
+    const clampRepresentativeLabelSize = value => {
+      const numeric = Number.parseInt(String(value), 10);
+      if (!Number.isFinite(numeric)) return settings.getSettings().representativeLabelFontSize;
+      return Math.max(6, Math.min(12, numeric));
+    };
+    const synchronizeRepresentativeLabelSize = value => {
+      const clamped = clampRepresentativeLabelSize(value);
+      if (representativeLabelSlider) representativeLabelSlider.value = String(clamped);
+      if (representativeLabelInput) representativeLabelInput.value = String(clamped);
+      if (representativeLabelValue) representativeLabelValue.textContent = `${clamped}px`;
+      settings.setSetting('representativeLabelFontSize', clamped);
+    };
+    representativeLabelSlider?.addEventListener('input', event =>
+      synchronizeRepresentativeLabelSize(event.target.value)
+    );
+    representativeLabelInput?.addEventListener('change', event =>
+      synchronizeRepresentativeLabelSize(event.target.value)
+    );
+    representativeLabelInput?.addEventListener('input', event => {
+      if (event.target.value === '') return;
+      const numeric = Number.parseInt(event.target.value, 10);
+      if (!Number.isFinite(numeric)) return;
+      if (numeric >= 6 && numeric <= 12) {
+        synchronizeRepresentativeLabelSize(numeric);
+      }
+    });
 
     function moveSectionByHeading(headingText, destination) {
       const heading = Array.from(
@@ -1946,6 +2059,11 @@
      * take the same path.
      */
     function applyApplicationSettings(current) {
+      if (currentViz &&
+          current.layoutNoise !== appliedAppSettings.layoutNoise) {
+        currentViz.setLayoutNoise(current.layoutNoise);
+        appliedAppSettings.layoutNoise = current.layoutNoise;
+      }
       if (currentViz && datasetContext) {
         if (current.showNodeDates !== appliedAppSettings.showNodeDates) {
           currentViz.setShowNodeDates(current.showNodeDates, datasetContext.divergenceData);
@@ -2031,28 +2149,341 @@
         appliedAppSettings.descendantRepresentativeCount =
           current.descendantRepresentativeCount;
       }
-
-      if (current.dataset !== currentDataset) {
-        syncDatasetWithSettings();
+      if (
+        current.representativeLabelFontSize !==
+          appliedAppSettings.representativeLabelFontSize
+      ) {
+        currentViz.setRepresentativeLabelFontSize(
+          current.representativeLabelFontSize
+        );
+        appliedAppSettings.representativeLabelFontSize =
+          current.representativeLabelFontSize;
       }
+      if (
+        current.showRepresentativeLabels !==
+          appliedAppSettings.showRepresentativeLabels
+      ) {
+        currentViz.setShowRepresentativeLabels(
+          current.showRepresentativeLabels
+        );
+        appliedAppSettings.showRepresentativeLabels =
+          current.showRepresentativeLabels;
+      }
+
+      const filterSignature = [
+        current.activeViewType,
+        current.taxonomyFilterPhylopic,
+        current.taxonomyFilterWikipedia,
+        current.taxonomyFilterShared,
+        current.phylogenyFilterPhylopic,
+        current.phylogenyFilterWikipedia,
+        current.phylogenyFilterShared,
+      ].join('|');
+      if (filterSignature !== lastScientificFilterSignature) {
+        if (lastScientificFilterViewType !== null &&
+            lastScientificFilterViewType !== current.activeViewType) {
+          filterProjectionBaseline = null;
+        }
+        lastScientificFilterViewType = current.activeViewType;
+        lastScientificFilterSignature = filterSignature;
+        refreshScientificVisibilityFilters();
+      }
+
+      if (viewSelector.restoreSelections(current)) {
+        datasetLoadPending = true;
+        syncDatasetWithSettings().catch(error => {
+          console.error('[PhyloExplorer] Dataset switch failed:', error);
+          document.getElementById('error-container').textContent = error.message;
+        });
+      }
+      updateViewSelectorControls();
     }
 
+     let filterProjectionBaseline = null;
+
+     async function resolvePhylopicFilterTargets(context) {
+       if (context.viewType === 'taxonomy') {
+         const records = await taxonomyBrowserLoader.loadAllComponentRecords(
+           context.componentId
+         );
+         const withdrawals = await taxonomyBrowserLoader.loadWithdrawals();
+         const targetIds = new Set();
+         let unknownCount = 0;
+         for (const record of records) {
+           if (record.id) {
+             if (isUsableDirectPhyloPicAssociation(record, withdrawals)) {
+               targetIds.add(record.id);
+             } else if (!record.directImageAssociations) {
+               unknownCount += 1;
+             }
+           }
+         }
+         return { targetIds, unknownCount };
+       }
+
+       if (context.viewType === 'phylogeny') {
+         const records = context.correspondenceIndex?.records || [];
+         const targetIds = new Set();
+         let unknownCount = 0;
+         for (const record of records) {
+           if (!isAcceptedExactCorrespondence(record)) continue;
+           const placementId =
+             record.taxonomyPlacementId ?? record.taxonomy_placement_id;
+           const nodeId = record.phylogenyNodeId ?? record.phylogeny_node_id;
+           try {
+             const association = await taxonomyBrowserLoader.loadImageAssociation(
+               placementId
+             );
+             if (
+               association?.outcome === 'verified_direct' &&
+               association.association?.validation?.status === 'valid_svg' &&
+               association.association?.localPath
+             ) {
+               targetIds.add(nodeId);
+             }
+           } catch (error) {
+             unknownCount += 1;
+           }
+         }
+         if (!context.correspondenceIndex) unknownCount =
+           context.allNodes?.filter(node => node.type === 'terminal').length || 0;
+         return { targetIds, unknownCount };
+       }
+       return { targetIds: new Set(), unknownCount: 0 };
+     }
+
+     async function resolveWikipediaFilterTargets(context) {
+       if (context.viewType === 'taxonomy') {
+         const records = await taxonomyBrowserLoader.loadAllComponentRecords(
+           context.componentId
+         );
+         const targetIds = new Set();
+         let unknownCount = 0;
+         for (const record of records) {
+           if (!record.taxonId) {
+             unknownCount += 1;
+             continue;
+           }
+           try {
+             const recordData =
+               await taxonomyBrowserLoader.loadWikipediaRecord(record.taxonId);
+             if (isUsableWikipediaSummary(recordData) && record.id) {
+               targetIds.add(record.id);
+             } else if (!recordData) {
+               unknownCount += 1;
+             } else if (recordData.matchStatus === 'review_required' ||
+                        recordData.matchStatus === 'retrieval_failed') {
+               unknownCount += 1;
+             }
+           } catch (error) {
+             unknownCount += 1;
+           }
+         }
+         return { targetIds, unknownCount };
+       }
+
+       if (context.viewType === 'phylogeny') {
+         const records = context.correspondenceIndex?.records || [];
+         const targetIds = new Set();
+         let unknownCount = 0;
+         for (const record of records) {
+           if (!isAcceptedExactCorrespondence(record)) continue;
+           const placementId =
+             record.taxonomyPlacementId ?? record.taxonomy_placement_id;
+           const nodeId = record.phylogenyNodeId ?? record.phylogeny_node_id;
+           try {
+             const detail = await taxonomyBrowserLoader.loadDetails(placementId);
+             const taxonId =
+               detail?.navigation?.taxonId ||
+               detail?.placement?.taxonId ||
+               detail?.usage?.taxonId ||
+               null;
+             if (!taxonId) {
+               unknownCount += 1;
+               continue;
+             }
+             const wiki = await taxonomyBrowserLoader.loadWikipediaRecord(taxonId);
+             if (isUsableWikipediaSummary(wiki)) targetIds.add(nodeId);
+             else unknownCount += 1;
+           } catch (error) {
+             unknownCount += 1;
+           }
+         }
+         if (!context.correspondenceIndex) unknownCount =
+           context.allNodes?.filter(node => node.type === 'terminal').length || 0;
+         return { targetIds, unknownCount };
+       }
+       return { targetIds: new Set(), unknownCount: 0 };
+     }
+
+     function resolveSharedFilterTargets(context) {
+       const records =
+         context.correspondenceIndex?.records ||
+         context.correspondenceRecords ||
+         [];
+       const terminalIds = (context.allNodes || [])
+         .filter(node => context.viewType === 'taxonomy'
+           ? node.type === 'terminal'
+           : node.type === 'terminal')
+         .map(node => node.id);
+       const classification = classifySharedRepresentation({
+         terminalIds,
+         records,
+         coverageComplete: Boolean(context.correspondenceCoverageComplete),
+         viewType: context.viewType,
+       });
+       return {
+         targetIds: classification.acceptedTargetIds,
+         unknownCount: classification.unknownTargetIds.size,
+         unresolvedCount: classification.unresolvedTargetIds.size,
+         absentCount: classification.absentTargetIds.size,
+       };
+     }
+
+     function captureFilterProjectionBaseline() {
+       if (!filterProjectionBaseline && currentVisibilityState) {
+         filterProjectionBaseline = {
+           visibleNodeIds: currentVisibilityState.getVisibleNodeIds(),
+           collapsedNodeIds: new Set(
+             [...currentVisibilityState.snapshotVisibilityState().collapsedNodeIds]
+           ),
+         };
+       }
+     }
+
+     function restoreFilterProjectionBaseline() {
+       if (!filterProjectionBaseline || !currentVisibilityState) return false;
+       currentViz?.setDescendantRepresentativeRenderingEnabled?.(true);
+       currentVisibilityState.restoreVisibilityState({
+         visibleNodeIds: [...filterProjectionBaseline.visibleNodeIds],
+         collapsedNodeIds: [...filterProjectionBaseline.collapsedNodeIds],
+       });
+       if (currentFilterContext?.allNodes && currentFilterContext?.allLinks) {
+         currentViz?.updateVisibility(
+           currentVisibilityState.getVisibleNodeIds(),
+           currentFilterContext.allNodes,
+           currentFilterContext.allLinks
+         );
+       }
+       filterProjectionBaseline = null;
+       document.getElementById('scientific-filter-counts').textContent =
+         'No filters active.';
+       document.getElementById('scientific-filter-empty-state')?.remove();
+       return true;
+     }
+
+     async function refreshScientificVisibilityFilters() {
+       if (!currentFilterContext || !currentGraph || !currentVisibilityState) return;
+       const generation = ++scientificFilterGeneration;
+       const viewType = currentFilterContext.viewType;
+       const prefix = viewType === 'taxonomy' ? 'taxonomy' : 'phylogeny';
+       const current = settings.getSettings();
+       const flags = {
+         phylopic: Boolean(current[`${prefix}FilterPhylopic`]),
+         wikipedia: Boolean(current[`${prefix}FilterWikipedia`]),
+         shared: Boolean(current[`${prefix}FilterShared`]),
+       };
+       currentViz?.setDescendantRepresentativeRenderingEnabled?.(!flags.phylopic);
+       if (!flags.phylopic && !flags.wikipedia && !flags.shared) {
+         restoreFilterProjectionBaseline();
+         return;
+       }
+
+       captureFilterProjectionBaseline();
+       document.getElementById('scientific-filter-counts').textContent =
+         'Resolving scientific visibility filters...';
+
+       const targetSets = [];
+       const coverage = {
+         phylopic: null,
+         wikipedia: null,
+         shared: null,
+       };
+
+       if (flags.phylopic) {
+         const result = await resolvePhylopicFilterTargets(currentFilterContext);
+         if (generation !== scientificFilterGeneration) return;
+         targetSets.push(result.targetIds);
+         coverage.phylopic = result;
+       }
+       if (flags.wikipedia) {
+         const result = await resolveWikipediaFilterTargets(currentFilterContext);
+         if (generation !== scientificFilterGeneration) return;
+         targetSets.push(result.targetIds);
+         coverage.wikipedia = result;
+       }
+       if (flags.shared) {
+         const result = resolveSharedFilterTargets(currentFilterContext);
+         targetSets.push(result.targetIds);
+         coverage.shared = result;
+       }
+
+       const projection = projectScientificVisibility(currentGraph, targetSets);
+       if (generation !== scientificFilterGeneration) return;
+       currentVisibilityState.visibleNodeIds = new Set(projection.visibleNodeIds || []);
+       currentVisibilityState.collapsedNodeIds.clear();
+
+       currentViz?.updateVisibility(
+         projection.visibleNodeIds || new Set(),
+         currentFilterContext.allNodes,
+         currentFilterContext.allLinks
+       );
+
+       let emptyState = document.getElementById('scientific-filter-empty-state');
+       if (projection.empty) {
+         if (!emptyState) {
+           emptyState = document.createElement('div');
+           emptyState.id = 'scientific-filter-empty-state';
+           emptyState.setAttribute('role', 'status');
+           emptyState.style.cssText =
+             'position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:20;' +
+             'padding:12px 16px; border-radius:6px; background:#fff; color:#333;' +
+             'border:1px solid #bbb; box-shadow:0 2px 8px rgba(0,0,0,.15);';
+           document.getElementById('graph').appendChild(emptyState);
+         }
+         emptyState.textContent =
+           'No nodes match the active scientific visibility filters.';
+       } else if (emptyState) {
+         emptyState.remove();
+       }
+
+       const targetCount = projection.qualifyingTargetIds?.size || 0;
+       const ancestorCount = projection.ancestorOnlyIds?.size || 0;
+       const activeNames = [
+         flags.phylopic ? 'PhyloPic' : null,
+         flags.wikipedia ? 'Wikipedia' : null,
+         flags.shared ? 'Shared representation' : null,
+       ].filter(Boolean).join(' + ');
+       const counts = [
+         `${targetCount} qualifying target${targetCount === 1 ? '' : 's'}`,
+         `${ancestorCount} connectivity ancestor${ancestorCount === 1 ? '' : 's'}`,
+       ];
+       for (const key of ['phylopic', 'wikipedia', 'shared']) {
+         if (coverage[key]?.unknownCount !== undefined) {
+           if (key === 'shared') {
+             counts.push(`${coverage[key].unknownCount} unknown/pending shared`);
+             if (coverage[key].unresolvedCount !== undefined) {
+               counts.push(`${coverage[key].unresolvedCount} unresolved shared`);
+             }
+             if (coverage[key].absentCount !== undefined) {
+               counts.push(`${coverage[key].absentCount} confirmed absent shared`);
+             }
+           } else {
+             counts.push(`${coverage[key].unknownCount} unknown/pending ${key}`);
+           }
+         }
+       }
+       document.getElementById('scientific-filter-counts').textContent =
+         `${activeNames}: ${counts.join('; ')}${projection.empty ? '. Empty intersection.' : '.'}`;
+     }
+
     async function syncDatasetWithSettings() {
-      if (datasetSwitchInProgress) return;  // The running loop picks up the latest value
+      if (datasetSwitchInProgress) return;
       datasetSwitchInProgress = true;
       try {
-        while (settings.getSettings().dataset !== currentDataset) {
-          const nextDataset = settings.getSettings().dataset;
-          if (nextDataset === 'col-base-taxonomy') {
-            viewSelector.selectDataset('taxonomy', nextDataset);
-          } else if (nextDataset === 'working-314') {
-            viewSelector.selectDataset('phylogeny', nextDataset);
-          } else {
-            settings.setSetting('dataset', currentDataset);
-            document.getElementById('error-container').textContent =
-              `Unavailable dataset for the current release: ${nextDataset}`;
-            break;
-          }
+        while (datasetLoadPending) {
+          datasetLoadPending = false;
+          const nextDataset = viewSelector.getActiveDatasetId();
           updateViewSelectorControls();
           console.log(`[PhyloExplorer] Switching dataset from ${currentDataset} to ${nextDataset}`);
           const datasetTemporalInterpretation =
@@ -2108,6 +2539,9 @@
 
     async function initializeCoLBaseTaxonomy() {
       const startedAt = performance.now();
+      taxonomyBrowserLoader = new TaxonomyBrowserLoader(
+        getDatasetDirectory(currentDataset)
+      );
       const componentControls =
         document.getElementById('taxonomy-component-controls');
       const select = document.getElementById('taxonomy-component-select');
@@ -2120,6 +2554,7 @@
       const index = await taxonomyBrowserLoader.loadIndex();
       if (!viewSelector.isCurrent(currentViewLoadRequest)) return;
       await ensureSettingsUI(null);
+      if (!viewSelector.isCurrent(currentViewLoadRequest)) return;
       const indexLoadedAt = performance.now();
       const components = index.components;
       const firstComponent = components[0];
@@ -2244,8 +2679,13 @@
             const visualNode = {
               ...node,
               commonName: null,
-              x: Math.random() * 800,
-              y: Math.random() * 600,
+              x: (([...node.id].reduce((hash, char) =>
+                (Math.imul(hash, 33) ^ char.charCodeAt(0)) >>> 0, settings.getSettings().layoutSeed)
+              ) % 800),
+              y: ((([...node.id].reduce((hash, char) =>
+                (Math.imul(hash, 31) ^ char.charCodeAt(0)) >>> 0,
+                settings.getSettings().layoutSeed + 1013904223
+              )) % 600)),
               vx: 0,
               vy: 0,
               fx: null,
@@ -2296,8 +2736,10 @@
         searchContext = null
       ) => {
         const detailStartedAt = performance.now();
+        const detailViz = currentViz;
         const details = await taxonomyBrowserLoader.loadDetails(placementId);
-        if (generation !== taxonomyOpenGeneration) return;
+        if (generation !== taxonomyOpenGeneration || currentViz !== detailViz ||
+            detailViz?.getSelectedNodeId() !== placementId) return;
         if (!taxonDetailSidebar) {
           taxonDetailSidebar = new TaxonDetailSidebar(
             document.getElementById('taxon-detail-panel'),
@@ -2336,14 +2778,56 @@
           };
         }
         const imageCredits = [];
+        for (const association of
+          details.navigation?.directImageAssociations || []) {
+          const localPath = association.localPath;
+          if (!localPath) continue;
+          imageCredits.push({
+            kind: 'direct',
+            scientificName: details.usage?.scientificName || null,
+            creatorName: association.contributor?.name
+              || association.contributor
+              || null,
+            licenseLabel: association.license?.name
+              || association.license?.abbreviation
+              || association.rightsAssessment?.reason
+              || null,
+            silhouetteUrl: `./${localPath}`,
+            image: {
+              imageId: association.imageId,
+              attribution: association.attribution,
+              license: association.license,
+            },
+          });
+        }
+        for (const association of
+          details.navigation?.representativeImageAssociations || []) {
+          const localPath = association.localPath;
+          if (!localPath) continue;
+          imageCredits.push({
+            kind: 'representative',
+            scientificName: association.scientificName
+              || details.usage?.scientificName
+              || null,
+            creatorName: null,
+            licenseLabel: 'Verified representative association',
+            silhouetteUrl: `./${localPath}`,
+            image: {
+              imageId: association.imageId,
+              localPath,
+            },
+          });
+        }
         const directAssociation =
           await taxonomyBrowserLoader.loadImageAssociation(placementId)
             .catch(() => null);
+        let hasUsableDirectArtwork = false;
         if (
           directAssociation?.outcome === 'verified_direct' &&
           directAssociation.association?.validation?.status === 'valid_svg' &&
           directAssociation.association?.localPath
         ) {
+          hasUsableDirectArtwork = true;
           const silhouetteUrl = await taxonomySvgCache.load(
             directAssociation.association.localPath
           );
@@ -2363,7 +2847,7 @@
         const representativeRecord =
           await taxonomyBrowserLoader.loadRepresentativeRecord(placementId)
             .catch(() => null);
-        if (representativeRecord?.representatives?.length) {
+        if (!hasUsableDirectArtwork && representativeRecord?.representatives?.length) {
           const representatives = selectDescendantRepresentatives({
             ancestorId: placementId,
             candidates: representativeRecord.representatives,
@@ -2384,6 +2868,13 @@
             );
             imageCredits.push({
               kind: 'representative',
+              targetName:
+                details.usage?.scientificName ||
+                placement?.displayName ||
+                details.placement?.displayName ||
+                null,
+              targetPlacementId: placementId,
+              depictedPlacementId: representative.placementId,
               scientificName:
                 representative.scientificName ||
                 association.scientificName,
@@ -2393,15 +2884,34 @@
                 association.association.sourceLicense?.title ||
                 association.association.licenseUrl ||
                 null,
+              licenseUrl:
+                association.association.sourceLicense?.deedUrl ||
+                association.association.sourceLicense?.canonicalUrl ||
+                association.association.licenseUrl ||
+                null,
+              sourceUrl:
+                association.association.sourceUrl ||
+                association.association.imagePageUrl ||
+                null,
+              creatorProfileUrl:
+                association.association.creator?.url ||
+                association.association.contributor?.url ||
+                null,
               silhouetteUrl,
               image: association.association,
             });
           }
         }
+        const wikipediaRecord = await taxonomyBrowserLoader.loadWikipediaRecord(
+          details.placement?.subjectId || details.usage?.mappedConceptId
+        ).catch(() => null);
+        if (generation !== taxonomyOpenGeneration || currentViz !== detailViz ||
+            detailViz?.getSelectedNodeId() !== placementId) return;
         taxonDetailSidebar.showTaxonomyPlacement(
           details,
           searchContext,
-          imageCredits
+          imageCredits,
+          wikipediaRecord
         );
         try {
           const path = await taxonomyBrowserLoader.loadClassificationPath(
@@ -2426,6 +2936,7 @@
 
       const openComponent = async (componentId, searchResult = null) => {
         if (!componentId) return;
+        modifierIndicator.clear();
         const openStartedAt = performance.now();
         const generation = ++taxonomyOpenGeneration;
         saveCurrentTaxonomyState();
@@ -2508,6 +3019,21 @@
 
         currentGraph = graph;
         currentVisibilityState = visibilityState;
+        currentFilterContext = {
+          viewType: 'taxonomy',
+          datasetId: currentDataset,
+          componentId,
+          graph,
+          allNodes: context.nodes,
+          allLinks: context.links,
+          correspondenceIndex: taxonomyFilteredCorrespondenceIndex,
+          correspondenceRecords:
+            taxonomyFilteredCorrespondenceIndex?.records ||
+            working314Context?.mapping?.mappings ||
+            [],
+          correspondenceCoverageComplete:
+            Boolean(taxonomyFilteredCorrespondenceIndex),
+        };
         const visualizationStartedAt = performance.now();
         currentViz = new ForceDirectedVisualization(
           'graph',
@@ -2519,9 +3045,21 @@
             rootNodeId: componentId,
             phyloGraph: graph,
             viewType: 'taxonomy',
+            datasetId: currentDataset,
+            manualLayoutRecords: settings.getSettings().manualLayoutRecords,
+            layoutSeed: settings.getSettings().layoutSeed,
+            layoutNoise: settings.getSettings().layoutNoise,
+            onManualLayoutChange: serialized => {
+              settings.setSetting('manualLayoutRecords', serialized);
+            },
           }
         );
         const visualizationInitializedAt = performance.now();
+        currentViz.setLayoutContext(
+          'taxonomy',
+          currentDataset,
+          settings.getSettings()
+        );
         currentViz.render();
         const renderedAt = performance.now();
 
@@ -2566,6 +3104,16 @@
         const representativeGeneration = generation;
         const taxonomyRepresentativeLoader = new GraphImageLoader({
           loadDetail: async ancestorId => {
+            const direct =
+              await taxonomyBrowserLoader.loadImageAssociation(ancestorId)
+                .catch(() => null);
+            if (
+              direct?.outcome === 'verified_direct' &&
+              direct.association?.validation?.status === 'valid_svg' &&
+              direct.association?.localPath
+            ) {
+              return { ancestorId, representatives: [] };
+            }
             const record =
               await taxonomyBrowserLoader.loadRepresentativeRecord(ancestorId);
             if (!record) {
@@ -2668,6 +3216,7 @@
         }
         manipulation._refreshVisualization();
         await ensureSettingsUI(currentViz);
+        if (!viewSelector.isCurrent(currentViewLoadRequest)) return;
         refreshTaxonomyRepresentatives = () => {
           const visibleAncestors = [
             ...visibilityState.getVisibleNodeIds(),
@@ -2691,7 +3240,9 @@
           taxonomyRepresentativeLoader.requestVisible(visibleAncestors);
         };
 
+        let taxonomyClickRequest = 0;
         const handleTaxonomyNodeClick = async (nodeData, event) => {
+          const request = ++taxonomyClickRequest;
           datasetViz.setSelectedNode(nodeData.id);
           selectedTaxonomyPlacementId = nodeData.id;
           currentSelectionContext = {
@@ -2712,15 +3263,17 @@
             synonyms: [],
           };
           const clickGeneration = generation;
-          const modified = Boolean(
-            event?.metaKey || event?.ctrlKey || event?.shiftKey || event?.altKey
-          );
+          const action = resolveModifierAction(event)?.action;
+          const isCurrentClick = () =>
+            request === taxonomyClickRequest &&
+            generation === taxonomyOpenGeneration &&
+            currentViz === datasetViz;
           const isExpandedForSampling =
             !visibilityState.isNodeCollapsed(nodeData.id) &&
             graph.getChildren(nodeData.id).some(childId =>
               visibilityState.isNodeVisible(childId)
             );
-          if (event?.altKey &&
+          if (action === 'alt' &&
               nodeData.id !== graph.rootNodeId &&
               !isExpandedForSampling) {
             const sampleStartedAt = performance.now();
@@ -2732,7 +3285,7 @@
                 manipulation.projection
                   .getSampleForAncestor(nodeData.id)?.terminalIds || []
               );
-              if (generation !== taxonomyOpenGeneration) return;
+              if (!isCurrentClick()) return;
               syncComponentArrays(componentId, graph);
               manipulation.projection.regenerate();
               console.log(
@@ -2744,10 +3297,28 @@
               return;
             }
           }
-          if (modified && graph.hasUnloadedChildren(nodeData.id)) {
+          if (action === 'shift' &&
+              manipulation.shouldExpandEntireSubtree(nodeData.id)) {
+            let completed;
+            try {
+              completed = await taxonomyBrowserLoader.loadSubtree(
+                componentId, nodeData.id, isCurrentClick
+              );
+            } finally {
+              if (generation === taxonomyOpenGeneration && currentViz === datasetViz) {
+                syncComponentArrays(componentId, graph);
+                document.getElementById('total-nodes').textContent =
+                  String(context.nodes.length);
+                document.getElementById('total-links').textContent =
+                  String(context.links.length);
+              }
+            }
+            if (!completed || !isCurrentClick()) return;
+            manipulation.projection.regenerate();
+          } else if (action && graph.hasUnloadedChildren(nodeData.id)) {
             const expansionStartedAt = performance.now();
             await taxonomyBrowserLoader.loadChildren(componentId, nodeData.id);
-            if (generation !== taxonomyOpenGeneration) return;
+            if (!isCurrentClick()) return;
             syncComponentArrays(componentId, graph);
             manipulation.projection.regenerate();
             document.getElementById('total-nodes').textContent =
@@ -2759,8 +3330,7 @@
               `${(performance.now() - expansionStartedAt).toFixed(1)} ms`
             );
           }
-          if (clickGeneration !== taxonomyOpenGeneration ||
-              currentViz !== datasetViz) return;
+          if (!isCurrentClick()) return;
           manipulation.handleNodeClick(nodeData, event || {});
           selectedTaxonomyPlacementId = nodeData.id;
           try {
@@ -2769,7 +3339,13 @@
             console.warn('[CoL Base taxonomy] Detail unavailable:', error);
           }
         };
-        currentViz.setNodeClickHandler(handleTaxonomyNodeClick);
+        currentViz.setNodeClickHandler((nodeData, event) => {
+          modifierIndicator.flash(event);
+          handleTaxonomyNodeClick(nodeData, event).catch(error => {
+            console.error('[CoL Base taxonomy] Node interaction failed:', error);
+            document.getElementById('error-container').textContent = error.message;
+          });
+        });
         currentViz.setNodeDoubleClickHandler((nodeData, event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -2822,6 +3398,7 @@
             console.warn('[CoL Base taxonomy] Restored detail unavailable:', error)
           );
         }
+        if (!viewSelector.isCurrent(currentViewLoadRequest)) return;
 
         taxonomyResizeHandler = () => {
           if (currentViz === datasetViz) {
@@ -2905,9 +3482,14 @@
                 imagePreferenceStore
               );
             }
+            const wikipediaRecord = await taxonomyBrowserLoader.loadWikipediaRecord(
+              navigation.detail?.placement?.subjectId ||
+              navigation.detail?.usage?.mappedConceptId
+            ).catch(() => null);
             taxonDetailSidebar.showTaxonomyUsage(
               navigation.detail,
-              navigation.reason
+              navigation.reason,
+              wikipediaRecord
             );
             return;
           }
@@ -2953,6 +3535,8 @@
           sourceSelection: pendingCrossViewLanding.sourceSelection,
           targetCandidates:
             buildTaxonomyLandingCandidates(searchResults),
+          correspondenceRecords:
+            taxonomyFilteredCorrespondenceIndex?.records || [],
         });
         if (landing.kind === 'exact' || landing.kind === 'approximate') {
           incomingTaxonomyLanding = {
@@ -2981,10 +3565,6 @@
         currentTaxonomyComponentId,
         incomingTaxonomyLanding
       );
-    }
-
-    async function getDataDirectory() {
-      return `./data/${currentDataset}`;
     }
 
     async function loadSilhouetteMapping(dataDir) {
@@ -3123,7 +3703,7 @@
         } catch (e) {
           console.warn('[PhyloExplorer] Tetrapods silhouette mapping could not be loaded:', e.message);
         }
-      } else if (currentDataset === 'working-314') {
+      } else if (['working-314', 'working-314-pruned'].includes(currentDataset)) {
         try {
           const [mappingResponse, inventoryResponse] = await Promise.all([
             fetch(`${dataDir}/silhouette-mapping.json`),
@@ -3165,10 +3745,12 @@
     }
 
     async function initializeVisualization() {
+      modifierIndicator.clear();
       const loadRequest = viewSelector.beginLoad();
       currentViewLoadRequest = loadRequest;
       saveCurrentViewRuntimeState();
       captureOutgoingLandingSelection(loadRequest);
+      taxonDetailSidebar?.clear();
       try {
         console.log(`[PhyloExplorer] Initialization starting for dataset: ${currentDataset}`);
         updateSidebarControlAvailability();
@@ -3206,18 +3788,22 @@
           settings.setSetting('temporalDistanceInterpretation', datasetTemporalInterpretation);
         }
 
-        if (currentDataset === 'col-base-taxonomy') {
+        if ([
+          'col-base-taxonomy',
+          'phylopic-filtered-col-tetrapod-unpruned',
+          'phylopic-filtered-col-tetrapod-pruned',
+        ].includes(currentDataset)) {
           await initializeCoLBaseTaxonomy();
           return;
         }
-        if (currentDataset !== 'working-314') {
+        if (!['working-314', 'working-314-pruned', 'taxonomy-filtered-tetrapod-tt6'].includes(currentDataset)) {
           throw new Error(
             `Unavailable phylogeny dataset for the current release: ${currentDataset}`
           );
         }
 
         document.getElementById('taxonomy-component-controls').style.display = 'none';
-        const dataDir = await getDataDirectory();
+        const dataDir = getDatasetDirectory(currentDataset);
 
         // Load data using async loaders (browser uses fetch, no fs initialization needed)
         console.log('[PhyloExplorer] Creating TaxonomyLoader');
@@ -3233,19 +3819,49 @@
           `${dataDir}/hypothesis.json`,
           taxonomyData.taxa
         );
+        if (currentDataset === 'taxonomy-filtered-tetrapod-tt6') {
+          try {
+            const response = await fetch(
+              './data/taxonomy-filtered-tetrapod-tt6-v1/cross-view-correspondences.json'
+            );
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            taxonomyFilteredCorrespondenceIndex = await response.json();
+            taxonomyFilteredTaxonomy = taxonomyData.taxa;
+          } catch (error) {
+            console.warn('[PhyloExplorer] Filtered tetrapod correspondence index could not be loaded:', error.message);
+            taxonomyFilteredCorrespondenceIndex = null;
+            taxonomyFilteredTaxonomy = null;
+          }
+        } else {
+          taxonomyFilteredCorrespondenceIndex = null;
+          taxonomyFilteredTaxonomy = null;
+        }
         if (!viewSelector.isCurrent(loadRequest)) return;
         console.log('[PhyloExplorer] Hypothesis loaded');
         currentViewDescriptor = createPhylogenyView({
           hypothesisId: hypothesisData.hypothesisId,
           datasetId: currentDataset,
-          datasetPackageId: 'local-package:working-314',
-          provider: 'Local TimeTree Tetrapods Newick',
+          datasetPackageId:
+            currentDataset === 'taxonomy-filtered-tetrapod-tt6'
+              ? 'local-package:taxonomy-filtered-tetrapod-tt6'
+              : currentDataset === 'working-314-pruned'
+                ? 'local-package:working-314-pruned'
+                : 'local-package:working-314',
+          provider: 'TimeTree TT6 Tetrapods',
           sourceRelease: 'unverified',
           displayName: hypothesisData.hypothesisName,
-          scientificStatus: 'local_working',
+          scientificStatus:
+            ['working-314', 'working-314-pruned'].includes(currentDataset)
+              ? 'local_working'
+              : 'source_hypothesis',
           availabilityBasis:
-            'Officially supported independent Working 314 hypothesis',
-          correspondenceCoverage: 'candidate_only',
+            ['working-314', 'working-314-pruned'].includes(currentDataset)
+              ? 'Officially supported independent Working 314 hypothesis'
+              : 'Officially supported CoL-filtered TT6 tetrapod hypothesis',
+          correspondenceCoverage:
+            currentDataset === 'taxonomy-filtered-tetrapod-tt6'
+              ? 'partial'
+              : 'candidate_only',
         });
 
         console.log('[PhyloExplorer] Creating DivergenceLoader');
@@ -3262,6 +3878,7 @@
           console.warn('[PhyloExplorer] Divergence data not available (optional):', e.message);
           divergenceData = null;
         }
+        if (!viewSelector.isCurrent(loadRequest)) return;
 
         // Build graph
         const graphBuilder = new GraphBuilder(
@@ -3277,8 +3894,9 @@
 
         // Load silhouette mapping (dataset-specific format)
         const { silhouetteMappings, silhouetteMetadata } = await loadSilhouetteMapping(dataDir);
+        if (!viewSelector.isCurrent(loadRequest)) return;
         working314Context = null;
-        if (currentDataset === 'working-314') {
+        if (['working-314', 'working-314-pruned'].includes(currentDataset)) {
           try {
             const [indexResponse, mappingResponse, inventoryResponse,
               reconciliationResponse, correspondenceResponse,
@@ -3288,13 +3906,13 @@
               fetch(`${dataDir}/taxonomy-phylogeny-mappings.json`),
               fetch(`${dataDir}/phylopic_inventory.json`),
               fetch('./data/full-tree/working-314-reconciliation/working-314-reconciliation.json'),
-              fetch('./data/working-314/node-correspondence-evidence.json'),
+              fetch(`${dataDir}/node-correspondence-evidence.json`),
               fetch('./data/full-tree/node-metrics/node-metrics.json'),
               fetch('./data/full-tree/nodes.json'),
               fetch('./data/full-tree/edges.json'),
-              fetch('./data/working-314/source-node-map.json'),
+              fetch(`${dataDir}/source-node-map.json`),
               fetch(`${dataDir}/divergence-estimates.json`),
-              fetch('./data/working-314/terminal-classifications.json')
+              fetch(`${dataDir}/terminal-classifications.json`)
             ]);
             working314Context = {
               taxonIndex: await indexResponse.json(),
@@ -3307,7 +3925,10 @@
               fullEdges: await fullEdgesResponse.json(),
               sourceNodeMap: await sourceMapResponse.json(),
               divergenceData: await divergenceResponse.json(),
-              terminalTaxonomyData: await terminalClassificationResponse.json()
+              terminalTaxonomyData: await terminalClassificationResponse.json(),
+              lineageMetadata: currentDataset === 'working-314-pruned'
+                ? await (await fetch(`${dataDir}/lineage-metadata.json`)).json()
+                : null
             };
           } catch (e) {
             console.warn('[PhyloExplorer] Working 314 taxon detail context could not be loaded:', e.message);
@@ -3347,19 +3968,15 @@
             console.warn('[PhyloExplorer] Idealized CladoVision context could not be loaded:', e.message);
           }
         }
-
-        // Working 314 images come from the same taxon detail records as the sidebar.
-        if (currentDataset === 'working-314') {
-          for (const taxonId of Object.keys(silhouetteMappings)) {
-            delete silhouetteMappings[taxonId];
-          }
-        }
+        if (!viewSelector.isCurrent(loadRequest)) return;
 
         // Create visualization adapter with silhouette mapping
         const adapter = new VisualizationAdapter(graph, taxonomyData.taxa, silhouetteMappings);
         const { nodes, links } = adapter.adapt();
         const visibilityState = new TreeVisibilityState(graph);
-        const showCompleteInitialTree = currentDataset === 'idealized-cladovision';
+        const showCompleteInitialTree =
+          currentDataset === 'idealized-cladovision' ||
+          currentDataset === 'taxonomy-filtered-tetrapod-tt6';
         if (!showCompleteInitialTree) {
           visibilityState.collapseToRoot();
         }
@@ -3374,14 +3991,26 @@
           height: document.getElementById('graph').clientHeight,
           rootNodeId: hypothesisData.rootNodeId,
           viewType: 'phylogeny',
+          datasetId: currentDataset,
+          manualLayoutRecords: settings.getSettings().manualLayoutRecords,
+          layoutSeed: settings.getSettings().layoutSeed,
+          layoutNoise: settings.getSettings().layoutNoise,
+          onManualLayoutChange: serialized => {
+            settings.setSetting('manualLayoutRecords', serialized);
+          },
           hypothesisId: hypothesisData.hypothesisId,  // Active hypothesis ID for divergence data lookups (independent of display toggles)
           assetMetadata: silhouetteMetadata,  // Pass asset metadata for diagnostics
-          phyloGraph: graph,  // Pass scientific graph for topology repulsion distance calculations
+          phyloGraph: graph,  // Pass scientific graph for labels and root-path navigation
           divergenceData: divergenceData  // Pass divergence data for age-based link strength calculations
         });
 
+        currentViz.setLayoutContext(
+          'phylogeny',
+          currentDataset,
+          settings.getSettings()
+        );
         currentViz.render();
-        if (currentDataset === 'working-314' && working314Context?.correspondenceEvidence) {
+        if (['working-314', 'working-314-pruned'].includes(currentDataset) && working314Context?.correspondenceEvidence) {
           currentViz.divergenceData = working314Context.divergenceData;
           currentViz.setTemporalContext({
             nodeMetrics: working314Context.nodeMetrics,
@@ -3428,6 +4057,7 @@
 
         // Initialize centralized settings management once; later datasets reuse it.
         await ensureSettingsUI(currentViz);
+        if (!viewSelector.isCurrent(loadRequest)) return;
 
         // Diagnostic: Report on asset loading
         console.log('\n=== PhyloExplorer Asset Loading Diagnostic ===');
@@ -3487,7 +4117,7 @@
 
         // Setup controls
         // Note: SettingsUI.initialize() (called above) already wired all controls
-        // including topology repulsion A/B/X sliders, charge, link, appearance, and silhouette controls.
+        // including charge, link, appearance, and silhouette controls.
         // All settings updates go through SettingsUI -> VisualizationSettings -> onChange callbacks.
 
         const resetButton = document.getElementById('reset-button');
@@ -3498,6 +4128,23 @@
         // Initialize tree manipulation engine
         currentGraph = graph;
         currentVisibilityState = visibilityState;
+        currentFilterContext = {
+          viewType: 'phylogeny',
+          datasetId: currentDataset,
+          graph,
+          allNodes: nodes,
+          allLinks: links,
+          correspondenceIndex:
+            currentDataset === 'taxonomy-filtered-tetrapod-tt6'
+              ? taxonomyFilteredCorrespondenceIndex
+              : null,
+          correspondenceRecords:
+            currentDataset === 'taxonomy-filtered-tetrapod-tt6'
+              ? taxonomyFilteredCorrespondenceIndex?.records || []
+              : working314Context?.mapping?.mappings || [],
+          correspondenceCoverageComplete:
+            currentDataset === 'taxonomy-filtered-tetrapod-tt6',
+        };
         const datasetViz = currentViz;
         const detailCache = new Map();
         let detailSelection = 0;
@@ -3541,6 +4188,81 @@
           }
           graphImageLoader.requestVisible(candidateIds);
         };
+        const loadVisiblePhylogenyRepresentatives = async visibleIds => {
+          if (!working314Context ||
+              !['working-314', 'working-314-pruned'].includes(currentDataset)) return;
+          const eligible = [];
+          for (const node of nodes) {
+            if (!visibleIds.has(node.id) || node.type !== 'internal') continue;
+            eligible.push(node);
+          }
+          await Promise.all(eligible.map(async node => {
+            if (node.silhouetteUrl || node.silhouetteFilename) {
+              datasetViz.setNodeDescendantRepresentatives(node.id, []);
+              return;
+            }
+            const terminalIds = [];
+            const pending = [...graph.getChildren(node.id)];
+            while (pending.length) {
+              const descendantId = pending.shift();
+              if (graph.getChildren(descendantId).length === 0) {
+                terminalIds.push(descendantId);
+              } else {
+                pending.push(...graph.getChildren(descendantId));
+              }
+            }
+            const candidates = [];
+            for (const terminalId of terminalIds) {
+              const match = /^tax_working_(.+)$/.exec(terminalId);
+              if (!match) continue;
+              const candidateId = match[1];
+              try {
+                const detail = await loadDetail(candidateId);
+                const resolved = resolvePreferredImage(
+                  detail,
+                  imagePreferenceStore,
+                  working314Context.inventory
+                );
+                const localItem = (working314Context.inventory?.species || [])
+                  .flatMap(species => species.images || [])
+                  .find(item => item.image_uuid === resolved.image?.image_uuid);
+                if (
+                  !resolved.image ||
+                  !localItem?.local_file ||
+                  !resolved.image.license_url ||
+                  !resolved.image.attribution
+                ) continue;
+                candidates.push({
+                  placementId: terminalId,
+                  conceptId: detail.working_display_taxon_id || terminalId,
+                  branchId: graph.getParent(terminalId),
+                  outcome: 'verified_direct',
+                  validationStatus: 'valid_svg',
+                  redistributionStatus: 'redistributable',
+                  usageStatus: 'accepted',
+                  scientificName:
+                    detail.roster?.scientific_name_candidate ||
+                    detail.roster?.scientificName ||
+                    terminalId,
+                  silhouetteUrl: `./${localItem.local_file}`,
+                  imageId: resolved.image.image_uuid,
+                  attribution: resolved.image.attribution,
+                  licenseUrl: resolved.image.license_url,
+                  sourceUrl: resolved.image.image_api_url || null,
+                  contributor: resolved.image.contributor || null,
+                });
+              } catch (error) {
+                // Missing lazy details remain unknown and do not become representatives.
+              }
+            }
+            const selected = selectDescendantRepresentatives({
+              ancestorId: node.id,
+              candidates,
+              count: settings.getSettings().descendantRepresentativeCount,
+            });
+            datasetViz.setNodeDescendantRepresentatives(node.id, selected);
+          }));
+        };
         currentTreeManipulation = new TreeManipulation(
           graph,
           currentVisibilityState,
@@ -3549,7 +4271,10 @@
           links,
           {
             maxSampledSpecies: settings.getSettings().maxSampledSpecies,
-            onVisibilityChange: loadVisibleImages
+            onVisibilityChange: visibleIds => {
+              loadVisibleImages(visibleIds);
+              loadVisiblePhylogenyRepresentatives(visibleIds);
+            }
           }
         );
         const savedPhylogenyState = viewRuntimeStates.restore(
@@ -3565,6 +4290,9 @@
           settings,
         });
         currentTreeManipulation._refreshVisualization();
+        loadVisiblePhylogenyRepresentatives(
+          currentVisibilityState.getVisibleNodeIds()
+        );
 
         // Wire node click handler
         const handlePhylogenyNodeClick = (nodeData, event) => {
@@ -3577,6 +4305,14 @@
               working314Context?.terminalTaxonomyData,
             correspondenceEvidence:
               working314Context?.correspondenceEvidence,
+            taxonomyData:
+              currentDataset === 'taxonomy-filtered-tetrapod-tt6'
+                ? taxonomyFilteredTaxonomy
+                : null,
+            correspondenceIndex:
+              currentDataset === 'taxonomy-filtered-tetrapod-tt6'
+                ? taxonomyFilteredCorrespondenceIndex
+                : null,
           }) || {
             nodeId: nodeData.id,
             nodeType: nodeData.type,
@@ -3596,7 +4332,7 @@
             taxonDetailSidebar.clear();
           }
           taxonDetailSidebar.onPreferredImageChange = updatePreferredImage;
-          if ((currentDataset === 'working-314' || currentDataset === 'idealized-cladovision')
+          if ((['working-314', 'working-314-pruned'].includes(currentDataset) || currentDataset === 'idealized-cladovision')
               && nodeData.type === 'internal') {
             const workingNodeId = nodeData.id;
             const workingNode = hypothesisData.nodes.find(node => node.id === workingNodeId);
@@ -3636,7 +4372,7 @@
               }
               return;
             }
-          if (currentDataset !== 'working-314' || nodeData.type !== 'terminal' || !nodeData.taxonId) {
+          if (!['working-314', 'working-314-pruned'].includes(currentDataset) || nodeData.type !== 'terminal' || !nodeData.taxonId) {
             taxonDetailSidebar.clear();
             return;
           }
@@ -3655,6 +4391,9 @@
             fetch(`${dataDir}/classifications/${candidateId}.json`).then(response => {
               if (!response.ok) throw new Error(`Classification ${candidateId}: HTTP ${response.status}`);
               return response.json();
+            }).catch(error => {
+              console.warn('[PhyloExplorer] Working 314 classification could not be loaded:', error);
+              return null;
             })
           ]).then(([detail, classification]) => {
             if (currentViz !== datasetViz || selection !== detailSelection) return;
@@ -3668,10 +4407,29 @@
             );
           }).catch(error => {
             console.warn('[PhyloExplorer] Taxon detail could not be loaded:', error);
-            if (currentViz === datasetViz && selection === detailSelection) taxonDetailSidebar.clear();
+            if (currentViz === datasetViz && selection === detailSelection) {
+              const taxon = working314Context.taxonIndex[candidateId];
+              taxonDetailSidebar.show(
+                {
+                  candidate_id: candidateId,
+                  working_display_taxon_id: nodeData.taxonId,
+                  roster: taxon || {},
+                  coverage_and_review: {},
+                  image_assertions: [],
+                },
+                null,
+                working314Context.mapping,
+                working314Context.inventory,
+                graph,
+                nodeData.id
+              );
+            }
           });
         };
-        currentViz.setNodeClickHandler(handlePhylogenyNodeClick);
+        currentViz.setNodeClickHandler((nodeData, event) => {
+          modifierIndicator.flash(event);
+          handlePhylogenyNodeClick(nodeData, event);
+        });
         currentViz.setNodeDoubleClickHandler((nodeData, event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -3703,15 +4461,26 @@
             sourceView: pendingCrossViewLanding.sourceView,
             targetView: currentViewDescriptor,
             sourceSelection: pendingCrossViewLanding.sourceSelection,
-            targetCandidates: buildPhylogenyLandingCandidates({
-              hypothesis: hypothesisData,
-              terminalClassifications:
-                working314Context?.terminalTaxonomyData,
-              correspondenceEvidence:
-                working314Context?.correspondenceEvidence,
-            }),
+            targetCandidates:
+              currentDataset === 'taxonomy-filtered-tetrapod-tt6'
+                ? buildFilteredTetrapodLandingCandidates({
+                    hypothesis: hypothesisData,
+                    taxonomy: taxonomyFilteredTaxonomy
+                      ? { taxonomy: Object.values(taxonomyFilteredTaxonomy) }
+                      : null,
+                    correspondenceIndex: taxonomyFilteredCorrespondenceIndex,
+                  })
+                : buildPhylogenyLandingCandidates({
+                    hypothesis: hypothesisData,
+                    terminalClassifications:
+                      working314Context?.terminalTaxonomyData,
+                    correspondenceEvidence:
+                      working314Context?.correspondenceEvidence,
+                  }),
             correspondenceRecords:
-              working314Context?.mapping?.mappings || [],
+              currentDataset === 'taxonomy-filtered-tetrapod-tt6'
+                ? taxonomyFilteredCorrespondenceIndex?.records || []
+                : working314Context?.mapping?.mappings || [],
             correspondenceContext: {
               taxonomyViewKey: pendingCrossViewLanding.sourceView.viewKey,
               phylogenyViewKey: currentViewDescriptor.viewKey,
@@ -3799,6 +4568,10 @@
           maxSampledSpecies: settings.getSettings().maxSampledSpecies,
           descendantRepresentativeCount:
             settings.getSettings().descendantRepresentativeCount,
+          representativeLabelFontSize:
+            settings.getSettings().representativeLabelFontSize,
+          showRepresentativeLabels:
+            settings.getSettings().showRepresentativeLabels,
         };
         // Also switches dataset if the loaded settings select a different one.
         applyApplicationSettings(settings.getSettings());
@@ -3828,11 +4601,17 @@
 
     // Initialize on page load
     console.log('[PhyloExplorer] Adding load event listener');
-    window.addEventListener('load', () => {
+    window.addEventListener('load', async () => {
       console.log('[PhyloExplorer] Load event fired, calling initializeVisualization');
-      initializeVisualization().catch(err => {
+      try {
+        await ensureSettingsUI(null);
+        viewSelector.restoreSelections(settings.getSettings());
+        datasetLoadPending = true;
+        await syncDatasetWithSettings();
+      } catch (err) {
         console.error('[PhyloExplorer] Uncaught error from initializeVisualization:', err);
-      });
+        document.getElementById('error-container').textContent = err.message;
+      }
     });
   </script>
 

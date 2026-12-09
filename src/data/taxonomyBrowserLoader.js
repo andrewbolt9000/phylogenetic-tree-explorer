@@ -36,10 +36,12 @@ export class TaxonomyBrowserLoader {
   constructor(
     basePath = './data/col-base-taxonomy-browser-v1',
     phylopicBasePath = './data/col-base-phylopic-v1',
-    withdrawalRegistryPath = './data/image-rights/withdrawals.json'
+    withdrawalRegistryPath = './data/image-rights/withdrawals.json',
+    wikipediaBasePath = './data/col-base-wikipedia-enrichment-v1'
   ) {
     this.basePath = basePath.replace(/\/$/, '');
     this.phylopicBasePath = phylopicBasePath.replace(/\/$/, '');
+    this.wikipediaBasePath = wikipediaBasePath.replace(/\/$/, '');
     this.withdrawalRegistryPath = withdrawalRegistryPath;
     this.withdrawalPromise = null;
     this.requests = new Map();
@@ -54,6 +56,7 @@ export class TaxonomyBrowserLoader {
     this.searchNavigationGeneration = 0;
     this.imageAssociationRecords = new Map();
     this.representativeRecords = new Map();
+    this.wikipediaRecords = new Map();
   }
 
   async loadIndex() {
@@ -88,12 +91,50 @@ export class TaxonomyBrowserLoader {
     };
   }
 
+  async loadAllComponentRecords(componentId) {
+    const { component } = await this.getComponent(componentId);
+    const bucketCount = component.bucketCount || 256;
+    const { assetId } = component;
+    const records = [];
+    for (let bucketId = 0; bucketId < bucketCount; bucketId += 1) {
+      const url =
+        `${this.basePath}/components/${assetId}/` +
+        `branch-${String(bucketId).padStart(3, '0')}.json.gz`;
+      try {
+        const payload = await fetchJson(url, true, this.requests);
+        records.push(...(payload.records || []));
+      } catch (error) {
+        if (!String(error.message).includes('HTTP 404')) throw error;
+      }
+    }
+    return records;
+  }
+
   async loadChildren(componentId, parentId) {
     const { component, graph } = await this.getComponent(componentId);
+    if (!graph.hasUnloadedChildren(parentId)) return [];
     const records = await this._loadBranchBucket(component, parentId);
     const children = records.filter(record => record.parentId === parentId);
     graph.addNodes(children);
     return children;
+  }
+
+  async loadSubtree(componentId, rootId, isCurrent = () => true) {
+    const { graph } = await this.getComponent(componentId);
+    const pending = [rootId];
+    for (let index = 0; index < pending.length; index++) {
+      if (!isCurrent()) return false;
+      const nodeId = pending[index];
+      if (graph.hasUnloadedChildren(nodeId)) {
+        await this.loadChildren(componentId, nodeId);
+        if (!isCurrent()) return false;
+        if (graph.hasUnloadedChildren(nodeId)) {
+          throw new Error(`Taxonomy children are incomplete for ${nodeId}`);
+        }
+      }
+      pending.push(...graph.getChildren(nodeId));
+    }
+    return true;
   }
 
   async _loadBranchBucket(component, parentId) {
@@ -182,6 +223,27 @@ export class TaxonomyBrowserLoader {
         !withdrawals.has(item.imageId)
       ),
     };
+  }
+
+  async loadWikipediaRecord(targetId) {
+    if (!targetId) return null;
+    const bucketId = fnv1aBucket(targetId, 512);
+    const url =
+      `${this.wikipediaBasePath}/records/` +
+      `record-${String(bucketId).padStart(3, '0')}.json.gz`;
+    let records = this.wikipediaRecords.get(url);
+    if (!records) {
+      try {
+        const payload = await fetchJson(url, true, this.requests);
+        records = new Map(
+          (payload.records || []).map(record => [record.targetId, record])
+        );
+      } catch (error) {
+        return null;
+      }
+      this.wikipediaRecords.set(url, records);
+    }
+    return records.get(targetId) || null;
   }
 
   async loadWithdrawals() {

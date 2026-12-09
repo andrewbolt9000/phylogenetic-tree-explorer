@@ -224,13 +224,55 @@ test('Grid - Reset to defaults restores all grid settings to defaults', async (t
 });
 
 /**
- * Test 9: Grid section appears in YAML comments
+ * Test 9: Grid settings are exported in the APPEARANCE section and round-trip
+ *
+ * Grid settings no longer have a section of their own: the schema files them
+ * under the "appearance" category, which the exporter titles "# APPEARANCE".
  */
-test('Grid - YAML export includes "# GRID" section header', async (t) => {
+test('Grid - YAML export lists every grid setting in the APPEARANCE section and round-trips them', async (t) => {
   const settings = new VisualizationSettings();
+  settings.updateSettings({
+    showGrid: false,
+    gridSpacing: 75,
+    gridMinorLineWidth: 0.75,
+    gridMediumLineWidth: 1.25,
+    gridMajorLineWidth: 2.5,
+    gridOpacity: 0.6,
+  });
   const yaml = settings.toYAML();
+  const lines = yaml.split('\n');
+
+  const start = lines.indexOf('# APPEARANCE');
+  assert.notEqual(start, -1, 'YAML should include the APPEARANCE section header');
+  let end = lines.findIndex((line, index) => index > start && /^# [A-Z]/.test(line));
+  if (end === -1) end = lines.length;
+  const appearance = lines.slice(start + 1, end);
   
-  assert.ok(yaml.includes('# GRID'), 'YAML should include GRID section header');
+  const gridKeys = [
+    'showGrid', 'gridSpacing', 'gridMinorLineWidth',
+    'gridMediumLineWidth', 'gridMajorLineWidth', 'gridOpacity',
+  ];
+  for (const key of gridKeys) {
+    assert.ok(
+      appearance.some(line => line.startsWith(`${key}:`)),
+      `${key} should be exported in the APPEARANCE section`
+    );
+    assert.equal(
+      lines.filter(line => line.startsWith(`${key}:`)).length, 1,
+      `${key} should be exported exactly once`
+    );
+  }
+
+  const parsed = VisualizationSettings.parseYAML(yaml);
+  const restored = new VisualizationSettings();
+  restored.updateSettings(parsed);
+  const current = restored.getSettings();
+  assert.equal(current.showGrid, false, 'showGrid should round-trip');
+  assert.equal(current.gridSpacing, 75, 'gridSpacing should round-trip');
+  assert.equal(current.gridMinorLineWidth, 0.75, 'gridMinorLineWidth should round-trip');
+  assert.equal(current.gridMediumLineWidth, 1.25, 'gridMediumLineWidth should round-trip');
+  assert.equal(current.gridMajorLineWidth, 2.5, 'gridMajorLineWidth should round-trip');
+  assert.equal(current.gridOpacity, 0.6, 'gridOpacity should round-trip');
 });
 
 /**

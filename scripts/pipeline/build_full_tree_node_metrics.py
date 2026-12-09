@@ -335,6 +335,9 @@ def validate_node_metrics(
     edges_document: dict,
     metrics_document: dict,
     require_pinned_counts: bool = True,
+    expected_node_count: int | None = None,
+    expected_internal_count: int | None = None,
+    expected_terminal_count: int | None = None,
 ) -> list[str]:
     errors = []
     source_sha256 = nodes_document.get("source_sha256")
@@ -408,8 +411,12 @@ def validate_node_metrics(
             )
 
     if require_pinned_counts:
-        if len(nodes) != EXPECTED_NODE_COUNT:
-            errors.append(f"expected {EXPECTED_NODE_COUNT} normalized nodes, got {len(nodes)}")
+        if expected_node_count is None:
+            expected_node_count = EXPECTED_NODE_COUNT
+        if len(nodes) != expected_node_count:
+            errors.append(
+                f"expected {expected_node_count} normalized nodes, got {len(nodes)}"
+            )
         internal_count = sum(
             node.get("node_type") == "internal"
             for node in nodes
@@ -418,17 +425,21 @@ def validate_node_metrics(
             node.get("node_type") == "terminal"
             for node in nodes
         )
-        if internal_count != EXPECTED_INTERNAL_COUNT:
+        if expected_internal_count is None:
+            expected_internal_count = EXPECTED_INTERNAL_COUNT
+        if internal_count != expected_internal_count:
             errors.append(
-                f"expected {EXPECTED_INTERNAL_COUNT} internal nodes, got {internal_count}"
+                f"expected {expected_internal_count} internal nodes, got {internal_count}"
             )
-        if terminal_count != EXPECTED_TERMINAL_COUNT:
+        if expected_terminal_count is None:
+            expected_terminal_count = EXPECTED_TERMINAL_COUNT
+        if terminal_count != expected_terminal_count:
             errors.append(
-                f"expected {EXPECTED_TERMINAL_COUNT} terminal nodes, got {terminal_count}"
+                f"expected {expected_terminal_count} terminal nodes, got {terminal_count}"
             )
-        if len(records) != EXPECTED_NODE_COUNT:
+        if len(records) != expected_node_count:
             errors.append(
-                f"expected {EXPECTED_NODE_COUNT} metrics records, got {len(records)}"
+                f"expected {expected_node_count} metrics records, got {len(records)}"
             )
     return errors
 
@@ -492,6 +503,9 @@ def atomic_publish(output_dir: Path, documents: dict[str, dict]) -> None:
 def build_node_metrics_snapshot(
     full_tree_dir: str | Path,
     output_dir: str | Path,
+    expected_node_count: int | None = None,
+    expected_internal_count: int | None = None,
+    expected_terminal_count: int | None = None,
 ) -> dict:
     full_tree_dir = Path(full_tree_dir)
     output_dir = Path(output_dir)
@@ -515,8 +529,18 @@ def build_node_metrics_snapshot(
         source_sha256,
     )
     require_pinned = (
-        len(records) == EXPECTED_NODE_COUNT
-        and source_sha256 == "91e0ac26eed51f738af365f40f18b05d5433115d250999a0f449dc45f74b4743"
+        (
+            len(records) == EXPECTED_NODE_COUNT
+            and source_sha256 == "91e0ac26eed51f738af365f40f18b05d5433115d250999a0f449dc45f74b4743"
+        )
+        or any(
+            count is not None
+            for count in (
+                expected_node_count,
+                expected_internal_count,
+                expected_terminal_count,
+            )
+        )
     )
     validation_errors = validate_node_metrics(
         nodes_document,
@@ -526,6 +550,9 @@ def build_node_metrics_snapshot(
             "entries": records,
         },
         require_pinned_counts=require_pinned,
+        expected_node_count=expected_node_count,
+        expected_internal_count=expected_internal_count,
+        expected_terminal_count=expected_terminal_count,
     )
     if validation_errors:
         raise NodeMetricsError("; ".join(validation_errors))
@@ -689,6 +716,9 @@ def _argument_parser() -> argparse.ArgumentParser:
         "--output",
         default="data/full-tree/node-metrics",
     )
+    parser.add_argument("--expected-node-count", type=int, default=None)
+    parser.add_argument("--expected-internal-count", type=int, default=None)
+    parser.add_argument("--expected-terminal-count", type=int, default=None)
     return parser
 
 
@@ -704,7 +734,13 @@ def main(argv: Optional[list[str]] = None) -> int:
                 return 1
             print("full-tree node metrics validation passed")
             return 0
-        result = build_node_metrics_snapshot(args.full_tree, args.output)
+        result = build_node_metrics_snapshot(
+            args.full_tree,
+            args.output,
+            args.expected_node_count,
+            args.expected_internal_count,
+            args.expected_terminal_count,
+        )
     except (NodeMetricsError, json.JSONDecodeError, OSError) as error:
         print(f"node metrics error: {error}", file=sys.stderr)
         return 1

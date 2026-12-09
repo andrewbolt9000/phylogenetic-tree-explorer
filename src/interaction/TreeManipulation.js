@@ -11,6 +11,7 @@
  */
 
 import { TreeDisplayProjection } from '../graph/TreeDisplayProjection.js';
+import { resolveModifierAction } from './modifierAction.js';
 
 class TreeManipulation {
   /**
@@ -69,9 +70,7 @@ class TreeManipulation {
       return;
     }
 
-    const isModifiedClick = Boolean(
-      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-    );
+    const action = resolveModifierAction(event)?.action;
     const materialized = (event.shiftKey || event.altKey)
       ? this._materializeProjectedEndpoint(nodeData.id)
       : false;
@@ -82,7 +81,7 @@ class TreeManipulation {
 
     // Terminal nodes cannot be manipulated
     if (!isInternal) {
-      if (materialized && isModifiedClick) this._refreshVisualization();
+      if (materialized && action) this._refreshVisualization();
       return;
     }
 
@@ -93,16 +92,16 @@ class TreeManipulation {
     }
 
     // Route based on modifier keys
-    if (event.metaKey || event.ctrlKey) {
+    if (action === 'command') {
       event.preventDefault();
       event.stopPropagation();
       this.handleCommandClick(nodeData);
-    } else if (event.shiftKey) {
+    } else if (action === 'shift') {
       event.preventDefault();
       event.stopPropagation();
       this._handleShiftClick(nodeData.id);
       this._refreshVisualization();
-    } else if (event.altKey) {
+    } else if (action === 'alt') {
       event.preventDefault();
       event.stopPropagation();
       this._handleAltClick(nodeData.id);
@@ -260,13 +259,7 @@ class TreeManipulation {
     }
 
     // Get the current projection to check for visible descendants
-    this.projection.regenerate();
-    const projection = this.projection.getProjection();
-    const visibleNodeIds = projection.visibleNodeIds;
-    
-    // Check if this node has any visible descendants
-    // Include both ordinary biological descendants and abbreviated sampled terminals
-    const hasVisibleDescendants = this._hasVisibleDescendants(nodeId, visibleNodeIds);
+    const hasVisibleDescendants = !this.shouldExpandEntireSubtree(nodeId);
     
     if (hasVisibleDescendants) {
       // COLLAPSE: Hide all descendants
@@ -282,6 +275,15 @@ class TreeManipulation {
       // Re-anchor any existing samples to newly visible ancestors
       this.projection.regenerate();
     }
+
+  }
+
+  shouldExpandEntireSubtree(nodeId) {
+    this.projection.regenerate();
+    return !this._hasVisibleDescendants(
+      nodeId,
+      this.projection.getProjection().visibleNodeIds
+    );
   }
 
   /**

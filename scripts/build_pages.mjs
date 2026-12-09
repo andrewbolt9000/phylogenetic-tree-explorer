@@ -100,6 +100,16 @@ function inventory() {
     addTree(`data/${dir}`, file => /^data\/(?:animals|mammals|mammals-600)\/[^/]+\.(?:json|md)$/.test(file));
   }
   addTree('data/tetrapods', file => /^data\/tetrapods\/(?:hypothesis\.json|taxonomy\.json|roster\.json|silhouette-mapping\.json|phylopic_inventory\.json|phylopic_images\/[^/]+\/[^/]+\.svg)$/.test(file));
+  addTree('data/taxonomy-filtered-tetrapod-tt6-v1',
+    file => /^data\/taxonomy-filtered-tetrapod-tt6-v1\/(?:hypothesis\.json|taxonomy\.json|coverage-summary\.json|manifest\.json|terminal-provenance\.jsonl|cross-view-correspondences\.json)$/.test(file));
+  addTree('data/phylopic-filtered-col-tetrapod-unpruned-v1',
+    file => /^data\/phylopic-filtered-col-tetrapod-unpruned-v1\/(?:component-index\.json|manifest\.json|collapsed-lineage\.json|name-index\.json\.gz|details\/detail-\d{3}\.json\.gz|components\/[0-9a-f-]+\/(?:branch-\d{3}|sampling)\.json\.gz)$/.test(file));
+  addTree('data/phylopic-filtered-col-tetrapod-pruned-v1',
+    file => /^data\/phylopic-filtered-col-tetrapod-pruned-v1\/(?:component-index\.json|manifest\.json|collapsed-lineage\.json|name-index\.json\.gz|details\/detail-\d{3}\.json\.gz|components\/[0-9a-f-]+\/(?:branch-\d{3}|sampling)\.json\.gz)$/.test(file));
+  addTree('data/working-314-pruned-v1',
+    file => /^data\/working-314-pruned-v1\/(?:hypothesis\.json|taxonomy\.json|divergence-estimates\.json|taxonomy-phylogeny-mappings\.json|node-correspondence-evidence\.json|terminal-classifications\.json|source-node-map\.json|taxon-index\.json|phylopic_inventory\.json|silhouette-mapping\.json|metadata\.json|lineage-metadata\.json|manifest\.json|selection\.csv|induced_tree\.nwk|taxon-details\/\d+\.json|classifications\/\d+\.json)$/.test(file));
+  addTree('data/col-base-wikipedia-enrichment-v1',
+    file => /^data\/col-base-wikipedia-enrichment-v1\/(?:manifest\.json|summary\.json|records\/record-\d{3}\.json\.gz)$/.test(file));
   addTree('data/source-snapshots', file => /^data\/source-snapshots\/[^/]+\.snapshot-manifest\.json$/.test(file));
 }
 

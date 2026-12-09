@@ -7,6 +7,7 @@ import {
 import { ProgressiveTaxonomyGraph } from '../taxonomy/ProgressiveTaxonomyGraph.js';
 import { TreeVisibilityState } from '../graph/TreeVisibilityState.js';
 import { TreeDisplayProjection } from '../graph/TreeDisplayProjection.js';
+import { TreeManipulation } from '../interaction/TreeManipulation.js';
 
 const component = {
   componentId: 'root',
@@ -32,6 +33,120 @@ test('progressive graph loads only supplied component nodes without synthetic ed
   assert.equal(graph.hasUnloadedChildren('root'), false);
   assert.equal(graph.hasUnloadedChildren('child-a'), true);
   assert.equal(graph.hasNode('synthetic-root'), false);
+});
+
+test('progressive Shift expansion materializes all levels, unlike Command expansion', async () => {
+  const graph = new ProgressiveTaxonomyGraph(component);
+  const records = {
+    root: [
+      { id: 'child-a', parentId: 'root', childCount: 1 },
+      { id: 'child-b', parentId: 'root', childCount: 0 },
+    ],
+    'child-a': [{ id: 'grandchild', parentId: 'child-a', childCount: 0 }],
+  };
+  const loader = new TaxonomyBrowserLoader();
+  loader.getComponent = async () => ({ graph });
+  loader.loadChildren = async (_, id) => graph.addNodes(records[id]);
+  await loader.loadChildren('root', 'root');
+  const visibility = new TreeVisibilityState(graph);
+  visibility.collapseToRoot();
+  const manipulation = new TreeManipulation(graph, visibility, null);
+  const event = keys => ({ ...keys, preventDefault() {}, stopPropagation() {} });
+  manipulation.handleNodeClick({ id: 'root' }, event({ metaKey: true }));
+  assert.equal(visibility.isNodeVisible('child-a'), true);
+  assert.equal(graph.hasNode('grandchild'), false);
+  manipulation.handleNodeClick({ id: 'root' }, event({ shiftKey: true }));
+  assert.equal(manipulation.shouldExpandEntireSubtree('root'), true);
+  assert.equal(await loader.loadSubtree('root', 'root'), true);
+  manipulation.handleNodeClick({ id: 'root' }, event({ shiftKey: true }));
+  assert.equal(visibility.isNodeVisible('grandchild'), true);
+});
+
+test('subtree loading stops on stale requests and rejects incomplete child records', async () => {
+  const graph = new ProgressiveTaxonomyGraph(component);
+  const loader = new TaxonomyBrowserLoader();
+  loader.getComponent = async () => ({ graph });
+  loader.loadChildren = async () => {
+    graph.addNode({ id: 'child-a', parentId: 'root', childCount: 0 });
+  };
+  let checks = 0;
+  assert.equal(await loader.loadSubtree('root', 'root', () => ++checks === 1), false);
+  await assert.rejects(loader.loadSubtree('root', 'root'), /children are incomplete/);
+});
+
+test('progressive graph connects children loaded before their parent', () => {
+  const graph = new ProgressiveTaxonomyGraph(component);
+  graph.addNode({ id: 'grandchild', parentId: 'child-a', childCount: 0 });
+  graph.addNode({ id: 'child-a', parentId: 'root', childCount: 1 });
+  assert.deepEqual(graph.getChildren('child-a'), ['grandchild']);
+});
+
+test('Wikipedia records are loaded from bucketed offline package without network', async () => {
+  const originalFetch = globalThis.fetch;
+  const originalDecompressionStream = globalThis.DecompressionStream;
+  const calls = [];
+  globalThis.fetch = async url => {
+    calls.push(url);
+    return new Response(JSON.stringify({ records: [{
+      targetId: 'pe:taxon:stored',
+      matchStatus: 'matched',
+      confidence: 'high',
+      articleTitle: 'Stored article',
+      canonicalUrl: 'https://en.wikipedia.org/wiki/Stored_article',
+      extract: 'Stored summary.',
+    }] }), { status: 200 });
+  };
+  globalThis.DecompressionStream = class {
+    constructor() { return new TransformStream(); }
+  };
+  try {
+    const loader = new TaxonomyBrowserLoader(
+      './browser-package',
+      './phylopic-package',
+      './withdrawals.json',
+      './wikipedia-package'
+    );
+    const first = await loader.loadWikipediaRecord('pe:taxon:stored');
+    const second = await loader.loadWikipediaRecord('pe:taxon:stored');
+    assert.equal(first.articleTitle, 'Stored article');
+    assert.equal(second.articleTitle, 'Stored article');
+    assert.equal(calls.length, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+    globalThis.DecompressionStream = originalDecompressionStream;
+  }
+});
+
+test('terminal components do not request nonexistent branch buckets', async () => {
+  const originalFetch = globalThis.fetch;
+  let fetchCount = 0;
+  const component = {
+    componentId: 'terminal',
+    assetId: 'terminal-asset',
+    childCount: 0,
+    root: {
+      id: 'terminal',
+      type: 'terminal',
+      childCount: 0,
+      parentId: null,
+    },
+  };
+  globalThis.fetch = async url => {
+    fetchCount += 1;
+    if (url.endsWith('component-index.json')) {
+      return new Response(JSON.stringify({ components: [component] }), {
+        status: 200,
+      });
+    }
+    throw new Error(`Unexpected fetch: ${url}`);
+  };
+  try {
+    const loader = new TaxonomyBrowserLoader('./browser-package');
+    assert.deepEqual(await loader.loadChildren('terminal', 'terminal'), []);
+    assert.equal(fetchCount, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('browser loader caches index and concurrent branch requests', async () => {

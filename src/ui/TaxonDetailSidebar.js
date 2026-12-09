@@ -10,26 +10,33 @@ export class TaxonDetailSidebar {
     this.classification = null;
     this.imageIndex = 0;
     this.images = [];
+    this.wikipediaRecord = null;
     this.onPreferredImageChange = onPreferredImageChange;
     this.imageRightsModal = new ImageRightsModal(root.ownerDocument);
     this.imageCredits = [];
+    this.activeTab = 'general';
   }
 
   clear() {
     this.detail = null;
     this.classification = null;
     this.images = [];
+    this.wikipediaRecord = null;
+    this.activeTab = 'general';
     this.root.classList.remove('detail-visible');
     this.root.innerHTML = '<div class="detail-empty">Select an animal terminal to view taxon details.</div>';
   }
 
-  showTaxonomyPlacement(detail, searchContext = null, imageCredits = []) {
+  showTaxonomyPlacement(detail, searchContext = null, imageCredits = [], wikipediaRecord = null) {
     if (!detail?.placement || !detail?.usage) {
       this.root.classList.add('detail-visible');
-      this.root.innerHTML = '<div class="detail-empty">Taxonomy placement unavailable.</div>';
+      this.detail = null;
+      this.root.innerHTML = this._tabsHtml('Classification placement',
+        '<p>Taxonomy placement unavailable.</p>', '<p>Taxonomy placement unavailable.</p>');
+      this._wireTabs();
       return;
     }
-    const { placement, usage, synonyms, synonymDetails, classificationPath } = detail;
+    const { placement, usage, synonyms, synonymDetails, classificationPath, navigation } = detail;
     const parentContext = placement.parentResolution === 'outside_package'
       ? `Outside retained package: source parent ${this._escape(
           usage.sourceParentRecordId ||
@@ -43,14 +50,16 @@ export class TaxonDetailSidebar {
     this.imageCredits = Array.isArray(imageCredits) ? imageCredits : [];
     this.classification = null;
     this.root.classList.add('detail-visible');
-    this.root.innerHTML = `
-      <div class="detail-header">
-        <h2>Classification placement</h2>
-        <button type="button" id="detail-close" aria-label="Clear selected node">Close</button>
-      </div>
+    const general = `
+      ${this._taxonomyGeneralHtml(placement, usage, wikipediaRecord)}
+      <div class="detail-general-images">${this._imageCreditsHtml(this.imageCredits)}</div>
+    `;
+    this.root.innerHTML = this._tabsHtml('Classification placement', general, `
       ${this._taxonomySearchContextHtml(searchContext)}
       ${this._classificationPathHtml(classificationPath, placement.id)}
-      ${this._imageCreditsHtml(this.imageCredits)}
+      ${this._collapsedLineageHtml(navigation?.collapsedLineage)}
+      <div class="detail-developer-images">${this._imageCreditsHtml(this.imageCredits, true)}</div>
+      ${this._wikipediaHtml(wikipediaRecord)}
       <section>
         <h3>Identity</h3>
         <dl>
@@ -101,29 +110,24 @@ export class TaxonDetailSidebar {
           <dt>Source table</dt><dd>NameUsage.tsv</dd>
         </dl>
       </section>
-    `;
-    this.root.querySelector('#detail-close')?.addEventListener('click', () => this.clear());
+    `);
+    this._wireTabs();
     this._wireImageCredits();
   }
 
   setTaxonomyImageCredits(imageCredits) {
     this.imageCredits = Array.isArray(imageCredits) ? imageCredits : [];
     if (!this.root.isConnected) return;
-    const existing = this.root.querySelector('.taxonomy-image-credits');
-    const markup = this._imageCreditsHtml(this.imageCredits);
-    if (existing) {
-      if (!markup) existing.remove();
-      else {
-        existing.outerHTML = markup;
-        this._wireImageCredits();
-      }
-    } else if (markup) {
-      this.root.insertAdjacentHTML('afterbegin', markup);
-      this._wireImageCredits();
+    for (const container of this.root.querySelectorAll('.detail-general-images, .detail-developer-images')) {
+      container.innerHTML = this._imageCreditsHtml(
+        this.imageCredits,
+        container.classList.contains('detail-developer-images')
+      );
     }
+    this._wireImageCredits();
   }
 
-  _imageCreditsHtml(records) {
+  _imageCreditsHtml(records, developer = false) {
     if (!records?.length) return '';
     return `
       <section class="taxonomy-image-credits">
@@ -140,14 +144,25 @@ export class TaxonDetailSidebar {
                 : ''}
             </button>
             <figcaption>
-              <em>${this._escape(record.scientificName || 'Unnamed represented taxon')}</em>
+              ${record.kind === 'representative'
+                ? `<strong>Representative artwork</strong><br><small>Target: ${this._escape(record.targetName || 'Unnamed target')}</small><br><small>Depicts: <em>${this._escape(record.scientificName || 'Unnamed depicted taxon')}</em></small>`
+                : `<em>${this._escape(record.scientificName || 'Unnamed represented taxon')}</em>`}
               <br>
               ${this._escape(record.creatorName || record.image?.creator?.name || 'Creator not supplied')}
               · ${this._escape(record.licenseLabel || record.image?.licenseUrl || 'License not supplied')}
               · <button type="button" class="image-credit-link" data-image-credit-index="${index}">Image credits and usage rights</button>
               ${record.kind === 'representative'
-                ? '<br><small>Representative descendant animal; not an image of the higher-rank taxon.</small>'
+                ? `<br><small>Representative descendant animal; illustrated descendant of this target; not an image of the higher-rank taxon.</small>${record.sourceUrl ? `<br><a href="${this._escape(record.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original artwork source</a>` : ''}${record.creatorProfileUrl ? `<br><a href="${this._escape(record.creatorProfileUrl)}" target="_blank" rel="noopener noreferrer">Creator profile</a>` : ''}${record.licenseUrl ? `<br><a href="${this._escape(record.licenseUrl)}" target="_blank" rel="noopener noreferrer">License terms</a>` : ''}`
                 : ''}
+              ${developer && record.kind === 'representative' ? `
+                <dl class="representative-artwork-diagnostics">
+                  <dt>Target placement ID</dt><dd><code>${this._escape(record.targetPlacementId || 'Unavailable')}</code></dd>
+                  <dt>Depicted placement ID</dt><dd><code>${this._escape(record.depictedPlacementId || 'Unavailable')}</code></dd>
+                  <dt>Source artwork ID</dt><dd><code>${this._escape(record.image?.imageId || 'Unavailable')}</code></dd>
+                  <dt>Association validity</dt><dd>${this._escape(record.image?.validation?.status || 'Verified direct for depicted taxon')}</dd>
+                  <dt>Rights status</dt><dd>${this._escape(record.image?.rightsAssessment?.status || record.licenseLabel || 'Unavailable')}</dd>
+                </dl>
+              ` : ''}
             </figcaption>
           </figure>
         `).join('')}
@@ -294,28 +309,35 @@ export class TaxonDetailSidebar {
     `;
   }
 
-  showTaxonomyUsage(detail, reason = null) {
+  showTaxonomyUsage(detail, reason = null, wikipediaRecord = null) {
     const { placement, usage, provenance } = detail || {};
     if (!placement || !usage) {
       this.root.classList.add('detail-visible');
-      this.root.innerHTML =
-        '<div class="detail-empty">The selected name-usage detail is unavailable.</div>';
+      this.detail = null;
+      this.root.innerHTML = this._tabsHtml('Source name usage',
+        '<p>The selected name-usage detail is unavailable.</p>',
+        '<p>The selected name-usage detail is unavailable.</p>');
+      this._wireTabs();
       return;
     }
     this.detail = null;
     this.classification = null;
     this.root.classList.add('detail-visible');
-    this.root.innerHTML = `
-      <div class="detail-header">
-        <h2>${usage.sourceStatus === 'ambiguous synonym'
+    const title = usage.sourceStatus === 'ambiguous synonym'
           ? 'Ambiguous source usage'
           : usage.status === 'unresolved'
             ? 'Unresolved source usage'
             : usage.status === 'provisional'
               ? 'Provisional source usage'
-              : 'Source name usage'}</h2>
-        <button type="button" id="detail-close" aria-label="Clear selected node">Close</button>
-      </div>
+              : 'Source name usage';
+    const general = `
+      ${this._taxonomyGeneralHtml(placement, usage, wikipediaRecord)}
+      <section><h3>Classification destination</h3>
+        <p>${this._escape(reason || 'No accepted destination is currently available.')}</p>
+        <p>No relationship or accepted placement has been invented for this usage.</p>
+      </section>
+    `;
+    this.root.innerHTML = this._tabsHtml(title, general, `
       <section>
         <h3>Search result</h3>
         <dl>
@@ -328,6 +350,7 @@ export class TaxonDetailSidebar {
           <dt>Name usage ID</dt><dd><code>${this._escape(usage.id)}</code></dd>
         </dl>
       </section>
+      ${this._wikipediaHtml(wikipediaRecord)}
       <section>
         <h3>Classification destination</h3>
         <p>${this._escape(reason || 'No accepted destination is currently available.')}</p>
@@ -341,8 +364,27 @@ export class TaxonDetailSidebar {
           <dt>Source snapshot</dt><dd>${this._escape(provenance?.sourceSnapshotId || 'Recorded by source occurrence')}</dd>
         </dl>
       </section>
+    `);
+    this._wireTabs();
+  }
+
+  _collapsedLineageHtml(lineage = []) {
+    if (!lineage.length) return '';
+    return `
+      <section>
+        <h3>Collapsed taxonomic lineage</h3>
+        <ol>
+          ${lineage.map(entry => `
+            <li>
+              ${this._escape(entry.name || 'Unnamed taxon')} —
+              ${this._escape(entry.rank || 'unranked')} —
+              <code>${this._escape(entry.conceptId || 'Unavailable concept')}</code>
+            </li>
+          `).join('')}
+        </ol>
+        <small>These concepts remain in the package lineage metadata; they are suppressed only from the compact visual projection.</small>
+      </section>
     `;
-    this.root.querySelector('#detail-close')?.addEventListener('click', () => this.clear());
   }
 
   _taxonomySearchContextHtml(searchContext) {
@@ -367,11 +409,11 @@ export class TaxonDetailSidebar {
     this.detail = null;
     this.classification = null;
     this.root.classList.add('detail-visible');
-    this.root.innerHTML = `
-      <div class="detail-header">
-        <h2>Internal-node details</h2>
-        <button type="button" id="detail-close" aria-label="Clear selected node">Close</button>
-      </div>
+    this.root.innerHTML = this._tabsHtml('Internal-node details', `
+      ${this._internalGeneralSummaryHtml(detail.summary)}
+      ${this._internalGeneralTreatmentHtml(detail.taxonomicTreatment)}
+      <p>Taxonomic associations are evidence about this phylogenetic node, not proof of an accepted placement.</p>
+    `, `
       ${this._internalSummaryHtml(detail)}
       <section>
         <h3>Identity</h3>
@@ -419,8 +461,8 @@ export class TaxonDetailSidebar {
       ${this._internalReconciliationHtml(detail)}
       ${this._taxonomicTreatmentHtml(detail.taxonomicTreatment)}
       ${this._internalTaxonomyHtml(detail)}
-    `;
-    this.root.querySelector('#detail-close')?.addEventListener('click', () => this.clear());
+    `);
+    this._wireTabs();
   }
 
   showIdealizedTerminal(taxon, classification, graphNode, taxonomyContext = {}) {
@@ -462,9 +504,14 @@ export class TaxonDetailSidebar {
         alternatives.push({ provider, release: providerData.release, providerPath, disagreement });
       }
     }
-    this.root.innerHTML = `
-      <button id="detail-close" class="detail-close" type="button" aria-label="Close details">&times;</button>
-      <h2>${taxon.commonName || taxon.scientificName}</h2>
+    this.root.innerHTML = this._tabsHtml(taxon.commonName || taxon.scientificName || 'Terminal taxon', `
+      <section><h3>Terminal taxon</h3>
+        ${taxon.commonName ? `<div class="detail-common-name">${this._escape(taxon.commonName)}</div>` : ''}
+        ${taxon.scientificName ? `<div><em>${this._escape(taxon.scientificName)}</em></div>` : ''}
+        ${concept?.rank || taxon.rank ? `<p>Rank: ${this._escape(concept?.rank || taxon.rank)}</p>` : ''}
+        <p>This identity and classification are invented for CladoVision testing and must not be treated as a real scientific record.</p>
+      </section>
+    `, `
       <section class="detail-section">
         <h3>Terminal taxon</h3>
         <dl>
@@ -498,8 +545,8 @@ export class TaxonDetailSidebar {
         <p>This identity and classification are invented for CladoVision testing and must not be treated as a real scientific record.</p>
       </section>
       ${this._alternativeClassificationsHtml(alternatives)}
-    `;
-    this.root.querySelector('#detail-close')?.addEventListener('click', () => this.clear());
+    `);
+    this._wireTabs();
   }
 
   showCompressedSegment(segment) {
@@ -525,11 +572,7 @@ export class TaxonDetailSidebar {
         : '';
       return `<li>${this._escape(id)} — ${this._escape(item.text)}${original}${uncertainty}<br><small>${this._escape(item.qualification || 'Source-backed or conditional temporal qualification unavailable')}</small></li>`;
     }).join('');
-    this.root.innerHTML = `
-      <div class="detail-header">
-        <h2>Compressed-path details</h2>
-        <button type="button" id="detail-close" aria-label="Clear selected segment">Close</button>
-      </div>
+    const summary = `
       <section>
         <h3>Summary</h3>
         <dl class="phylogeny-details">
@@ -548,6 +591,9 @@ export class TaxonDetailSidebar {
         </dl>
         <small>This is a display-only connection. It does not imply direct evolutionary transformation or create a biological branch.</small>
       </section>
+    `;
+    this.root.innerHTML = this._tabsHtml('Compressed-path details', summary, `
+      ${summary}
       <section>
         <h3>Original node path</h3>
         <ol>${nodeIds.map((id, index) =>
@@ -579,8 +625,8 @@ export class TaxonDetailSidebar {
             `).join('')
           : '<div>No evidence references available.</div>'}
       </section>
-    `;
-    this.root.querySelector('#detail-close')?.addEventListener('click', () => this.clear());
+    `);
+    this._wireTabs();
   }
 
   _internalSummaryHtml(detail) {
@@ -736,7 +782,7 @@ export class TaxonDetailSidebar {
   }
 
   _internalTaxonomyHtml(detail) {
-    if (!detail.taxonomyCandidates.length) {
+    if (!detail.taxonomyCandidates?.length) {
       return '<section><h3>Candidate taxonomy evidence</h3><div>No reconciled candidate taxonomy evidence.</div></section>';
     }
     return `
@@ -758,7 +804,7 @@ export class TaxonDetailSidebar {
   }
 
   _internalEstimateHtml(detail) {
-    if (!detail.estimates.length) {
+    if (!detail.estimates?.length) {
       return '<h4>Source-backed age estimates</h4><div>No source-backed age estimate is available for this reconciliation.</div>';
     }
     const summary = detail.estimates.slice(0, 3).map(estimate => `
@@ -811,7 +857,7 @@ export class TaxonDetailSidebar {
     `;
   }
 
-  async show(detail, classification, mapping, localInventory, graph = null, nodeId = null) {
+  async show(detail, classification, mapping, localInventory, graph = null, nodeId = null, wikipediaRecord = null) {
     this.detail = detail;
     this.classification = classification;
     const resolved = resolvePreferredImage(detail, this.preferenceStore, localInventory);
@@ -820,12 +866,215 @@ export class TaxonDetailSidebar {
     this.graph = graph;
     this.nodeId = nodeId;
     this.root.classList.add('detail-visible');
+    this.wikipediaRecord = wikipediaRecord;
     this._render(resolved.identity, mapping, localInventory);
     // Backfill the tree node: a transient graph-side fetch failure may have left
     // it without a silhouette even though this record resolves a preferred image.
     if (resolved.url) {
       this.onPreferredImageChange?.(detail, localInventory);
     }
+  }
+
+  _wikipediaHtml(record) {
+    if (!record) return '';
+    const status = record.matchStatus === 'matched'
+      ? 'Confident exact-name match'
+      : record.matchStatus === 'review_required'
+        ? 'Ambiguous or redirect — review required'
+        : record.matchStatus === 'no_article'
+          ? 'No English Wikipedia article found'
+          : 'Wikipedia retrieval unresolved';
+    const title = record.articleTitle || record.candidateTitle;
+    const article = record.canonicalUrl
+      ? `<a href="${this._escape(record.canonicalUrl)}" target="_blank" rel="noopener noreferrer">${this._escape(title || 'Wikipedia article')}</a>`
+      : this._escape(title || 'No article link');
+    const extract = record.extract
+      ? `<p>${this._escape(record.extract)}</p>`
+      : '';
+    const license = record.license || record.attribution;
+    return `
+      <section>
+        <h3>Wikipedia context</h3>
+        <dl>
+          <dt>Match status</dt><dd>${this._escape(status)}</dd>
+          <dt>Article</dt><dd>${article}</dd>
+          <dt>Confidence</dt><dd>${this._escape(record.confidence || 'none')}</dd>
+          <dt>Scientific-name evidence</dt>
+          <dd>${this._escape(record.matchEvidence?.basis || 'Exact title lookup')}</dd>
+        </dl>
+        ${extract}
+        ${license ? `<small>Source: English Wikipedia. License: ${this._escape(license.name || license.licenseName || 'CC BY-SA 4.0')}. ${license.url || license.licenseUrl ? `<a href="${this._escape(license.url || license.licenseUrl)}" target="_blank" rel="noopener noreferrer">License details</a>` : ''}</small>` : ''}
+      </section>
+    `;
+  }
+
+  _tabsHtml(title, general, developer) {
+    const selected = this.activeTab;
+    return `
+      <div class="detail-header">
+        <h2>${this._escape(title)}</h2>
+        <button type="button" id="detail-close" aria-label="Clear selected node">Close</button>
+      </div>
+      <div class="detail-tabs" role="tablist" aria-label="Details">
+        <button type="button" id="detail-tab-general" class="detail-tab" role="tab"
+          aria-controls="detail-panel-general" aria-selected="${selected === 'general'}"
+          tabindex="${selected === 'general' ? '0' : '-1'}">General</button>
+        <button type="button" id="detail-tab-developer" class="detail-tab" role="tab"
+          aria-controls="detail-panel-developer" aria-selected="${selected === 'developer'}"
+          tabindex="${selected === 'developer' ? '0' : '-1'}">Developer</button>
+      </div>
+      <div id="detail-panel-general" role="tabpanel" aria-labelledby="detail-tab-general"${selected === 'general' ? '' : ' hidden'}>${general}</div>
+      <div id="detail-panel-developer" role="tabpanel" aria-labelledby="detail-tab-developer"${selected === 'developer' ? '' : ' hidden'}>${developer}</div>
+    `;
+  }
+
+  _wireTabs() {
+    this.root.querySelector('#detail-close')?.addEventListener('click', () => this.clear());
+    for (const tab of ['general', 'developer']) {
+      const button = this.root.querySelector(`#detail-tab-${tab}`);
+      button?.addEventListener('click', () => this._selectTab(tab));
+      button?.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 'general'
+          : event.key === 'End' ? 'developer'
+            : tab === 'general' ? 'developer' : 'general';
+        this._selectTab(next);
+        this.root.querySelector(`#detail-tab-${next}`)?.focus();
+      });
+    }
+  }
+
+  _selectTab(tab) {
+    this.activeTab = tab;
+    for (const name of ['general', 'developer']) {
+      const button = this.root.querySelector(`#detail-tab-${name}`);
+      const panel = this.root.querySelector(`#detail-panel-${name}`);
+      button?.setAttribute('aria-selected', String(name === tab));
+      if (button) button.tabIndex = name === tab ? 0 : -1;
+      if (panel) panel.hidden = name !== tab;
+    }
+  }
+
+  _taxonomyGeneralHtml(placement, usage, wikipediaRecord) {
+    const name = usage.scientificName || placement.displayName;
+    const rank = usage.rank || placement.rank;
+    return `
+      <section>
+        <h3>Taxonomic concept</h3>
+        ${usage.commonName ? `<div class="detail-common-name">${this._escape(usage.commonName)}</div>` : ''}
+        ${name ? `<div><em>${this._escape(name)}</em></div>` : '<div>Scientific name not supplied.</div>'}
+        ${rank ? `<p>Rank: ${this._escape(rank)}</p>` : ''}
+        ${usage.sourceStatus ? `<p>Source name status: ${this._escape(usage.sourceStatus)}</p>` : ''}
+        ${placement.reviewStatus ? `<p>Placement review status: ${this._escape(placement.reviewStatus)}</p>` : ''}
+        ${placement.parentResolution === 'outside_package'
+          ? '<p>This classification path stops at the retained package boundary; ancestry beyond it is unavailable.</p>'
+          : ['unresolved', 'ambiguous'].includes(placement.parentResolution)
+            ? '<p>The parent classification is unresolved; no further ancestry is claimed.</p>'
+            : ''}
+      </section>
+      ${this._wikipediaGeneralHtml(wikipediaRecord)}
+      ${this._googleImagesHtml(name, usage.commonName)}
+    `;
+  }
+
+  _googleImagesHtml(scientificName, commonName) {
+    const terms = [scientificName, commonName]
+      .filter((value, index, values) =>
+        typeof value === 'string' &&
+        value.trim() &&
+        values.findIndex(item => item === value) === index
+      )
+      .map(value => value.trim());
+    if (!terms.length) return '';
+    const query = encodeURIComponent(terms.join(' '));
+    return `
+      <section>
+        <h3>External image search</h3>
+        <p><a href="https://www.google.com/search?tbm=isch&amp;q=${query}"
+          target="_blank" rel="noopener noreferrer">Search Google Images</a></p>
+        <small>Search results are unverified and may include unsuitable or unlicensed images.</small>
+      </section>
+    `;
+  }
+
+  _wikipediaGeneralHtml(record) {
+    if (!record) return '';
+    const usableSummary =
+      record.matchStatus === 'matched' &&
+      record.matchEvidence?.disambiguation !== true &&
+      typeof record.extract === 'string' &&
+      record.extract.trim().length > 0;
+    if (!usableSummary && !record.canonicalUrl) return '';
+    if (record.matchStatus !== 'matched') return '';
+    const title = record.articleTitle || record.candidateTitle || 'Wikipedia article';
+    const license = record.license || record.attribution;
+    return `
+      <section>
+        <h3>Wikipedia context</h3>
+        ${record.matchStatus !== 'matched' ? '<p>Article match is not confirmed.</p>' : ''}
+        ${record.extract ? `<p>${this._escape(record.extract)}</p>` : ''}
+        ${record.canonicalUrl ? `<p><a href="${this._escape(record.canonicalUrl)}" target="_blank" rel="noopener noreferrer">${this._escape(title)}</a></p>` : ''}
+        ${license ? `<small>Source: English Wikipedia. License: ${this._escape(license.name || license.licenseName || 'CC BY-SA 4.0')}. ${license.url || license.licenseUrl ? `<a href="${this._escape(license.url || license.licenseUrl)}" target="_blank" rel="noopener noreferrer">License details</a>` : ''}</small>` : ''}
+      </section>
+    `;
+  }
+
+  _internalGeneralTreatmentHtml(treatment) {
+    if (!treatment) return '';
+    if (treatment.treatment === 'unnamed_phylogenetic_ancestor') {
+      return '<section><h3>Taxonomic context</h3><p>Unnamed phylogenetic ancestor; no formal taxonomic concept is asserted.</p></section>';
+    }
+    return `
+      <section><h3>Taxonomic context</h3>
+        ${treatment.concept?.name ? `<p>${this._escape(treatment.concept.name)}${treatment.concept.rank ? ` — ${this._escape(treatment.concept.rank)}` : ''}</p>` : '<p>No formal taxonomic concept available.</p>'}
+        <p>Status: ${this._escape(treatment.reviewStatus || 'unresolved')}</p>
+        ${treatment.scope ? `<p>${this._escape(treatment.scope)}</p>` : ''}
+      </section>
+    `;
+  }
+
+  _internalGeneralSummaryHtml(summary) {
+    if (!summary) return '<section><h3>Summary</h3><p>No summary available.</p></section>';
+    const candidates = summary.fullTaxonomicSequence?.length
+      ? summary.fullTaxonomicSequence.map(item =>
+          `${item.rank || 'unranked'}: ${item.name} (${item.status})`
+        )
+      : summary.taxonomicPath || [];
+    return `
+      <section><h3>Summary</h3>
+        ${candidates.length ? `<p>Taxonomic evidence: ${this._escape(candidates.join('; '))}</p>` : ''}
+        <p>Taxonomic status: ${this._escape(summary.taxonomicStatus || 'No usable taxonomy')}</p>
+        ${summary.defaultAge ? `<p>Candidate adjusted age: ${this._escape(summary.defaultAge)}. This is not a confirmed geological age.</p>` : ''}
+        ${summary.qualification ? `<p>${this._escape(summary.qualification)}</p>` : ''}
+      </section>
+    `;
+  }
+
+  _terminalGeneralClassificationsHtml(classification) {
+    const prefixes = {
+      NCBI: 'NCBI',
+      MDD: 'MDD',
+      AviList: 'AviList',
+      'Reptile Database': 'Reptile_Database',
+      ASW: 'ASW',
+    };
+    const assertions = Object.entries(classification?.providers || {}).flatMap(([provider, fields]) => {
+      const prefix = prefixes[provider];
+      if (!prefix || !fields) return [];
+      const values = [
+        ['Rank', fields[`${prefix}_rank`]],
+        ['Class', fields[`${prefix}_lineage_class`]],
+        ['Order', fields[`${prefix}_order`]],
+        ['Family', fields[`${prefix}_family`]],
+      ].filter(([, value]) => value);
+      if (!values.length) return [];
+      return [`<p><strong>${this._escape(provider)}</strong>: ${values.map(([label, value]) =>
+        `${label}: ${this._escape(value)}`).join('; ')}</p>`];
+    });
+    if (!assertions.length) return '';
+    return `<section><h3>Taxonomic context</h3>${assertions.join('')}
+      <small>These separate source assertions are unreviewed and do not establish a phylogenetic placement.</small></section>`;
   }
 
   _escape(value) {
@@ -852,11 +1101,7 @@ export class TaxonDetailSidebar {
         + `<br><small>${this._escape(sourceMapping.identity_note)}</small></div>`
       : '<div><strong>Source-to-phylogeny display binding:</strong> unavailable</div>';
 
-    this.root.innerHTML = `
-      <div class="detail-header">
-        <h2>Animal details</h2>
-        <button type="button" id="detail-close" aria-label="Clear selected animal">Close</button>
-      </div>
+    const general = `
       <section class="detail-general">
         <h3>General</h3>
         <div class="detail-common-name">${this._escape(roster.common_name_candidate || 'Common name not supplied')}</div>
@@ -865,7 +1110,16 @@ export class TaxonDetailSidebar {
           ? `<img class="detail-image" src="${this._escape(preferred.url)}" alt="${this._escape(roster.scientific_name_candidate || 'Preferred PhyloPic image')}">`
           : '<div>Preferred image unavailable.</div>'}
         ${preferred.image ? `<small>Attribution: ${this._escape(preferred.image.attribution || 'Not supplied')} · License: ${this._escape(preferred.image.license_url || 'Not supplied')} · <button type="button" class="image-credit-link" id="preferred-image-rights">Image credits and usage rights</button></small>` : ''}
+        <p><small>Identity is based on an unreviewed source-record match.${preferred.image ? ' The image association is also unreviewed.' : ''}</small></p>
       </section>
+      ${this._terminalGeneralClassificationsHtml(classification)}
+      ${this._wikipediaGeneralHtml(this.wikipediaRecord)}
+      ${this._googleImagesHtml(
+        roster.scientific_name_candidate,
+        roster.common_name_candidate
+      )}
+    `;
+    this.root.innerHTML = this._tabsHtml('Animal details', general, `
       <section>
         <h3>Identity</h3>
         <div><strong>Scientific name:</strong> <em>${this._escape(roster.scientific_name_candidate)}</em></div>
@@ -892,8 +1146,9 @@ export class TaxonDetailSidebar {
         <h3>PhyloPic images</h3>
         ${this._imageHtml(image, previewUrl, isPreferred)}
       </section>
-    `;
-    this.root.querySelector('#detail-close')?.addEventListener('click', () => this.clear());
+      ${this._wikipediaHtml(this.wikipediaRecord)}
+    `);
+    this._wireTabs();
     this.root.querySelector('#image-prev')?.addEventListener('click', () => this._move(-1, identity, mapping, localInventory));
     this.root.querySelector('#image-next')?.addEventListener('click', () => this._move(1, identity, mapping, localInventory));
     this.root.querySelector('#image-select')?.addEventListener('click', () => {

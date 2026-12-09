@@ -10,10 +10,46 @@
  * All visualization controls and updates flow through this module.
  */
 
-// Must match the <option> values of #dataset-selector in index.html.
-const DATASET_IDS = ['mammals', 'animals', 'mammals-600', 'tetrapods', 'working-314', 'idealized-cladovision', 'col-base-taxonomy'];
-const SETTINGS_SCHEMA_VERSION = '2.3';
-const SUPPORTED_YAML_VERSIONS = new Set(['1.0', '2.0', '2.1', '2.2', '2.3']);
+import { TAXONOMY_DATASET_IDS, PHYLOGENY_DATASET_IDS } from '../data/datasetCatalog.js';
+const DATASET_IDS = [...TAXONOMY_DATASET_IDS, ...PHYLOGENY_DATASET_IDS];
+const SETTINGS_SCHEMA_VERSION = '2.5';
+const SUPPORTED_YAML_VERSIONS = new Set(['1.0', '2.0', '2.1', '2.2', '2.3', '2.4', '2.5']);
+
+// Settings retired with the legacy topology-repulsion force (removed in 2.5). Older files that
+// still contain them import successfully, but the values are reported and never applied or
+// mapped onto any other setting.
+const RETIRED_TOPOLOGY_REASON = 'Legacy topology repulsion was removed in settings version 2.5';
+const OBSOLETE_SETTING_KEYS = Object.freeze({
+  topologyRepulsionX: RETIRED_TOPOLOGY_REASON,
+  topologyRepulsionA: RETIRED_TOPOLOGY_REASON,
+  topologyRepulsionB: RETIRED_TOPOLOGY_REASON,
+  topologyFalloffModel: RETIRED_TOPOLOGY_REASON,
+  topologyDistanceMin: RETIRED_TOPOLOGY_REASON,
+  topologyDistanceMax: RETIRED_TOPOLOGY_REASON,
+  topologyForceMin: RETIRED_TOPOLOGY_REASON,
+  topologyForceMax: RETIRED_TOPOLOGY_REASON,
+  topologyForceBase: RETIRED_TOPOLOGY_REASON,
+  topologyForceMultiplier: RETIRED_TOPOLOGY_REASON,
+  topologyLinearEnd: RETIRED_TOPOLOGY_REASON,
+  topologyExponentialDecay: RETIRED_TOPOLOGY_REASON,
+  topologyPowerExponent: RETIRED_TOPOLOGY_REASON,
+  topologyPowerScale: RETIRED_TOPOLOGY_REASON,
+  topologyInverseSquareScale: RETIRED_TOPOLOGY_REASON,
+  topologyInverseSquareOffset: RETIRED_TOPOLOGY_REASON,
+  topologyLogisticMidpoint: RETIRED_TOPOLOGY_REASON,
+  topologyLogisticSteepness: RETIRED_TOPOLOGY_REASON,
+});
+
+export function resolveLegacyDataset(dataset, taxonomyIds = TAXONOMY_DATASET_IDS, phylogenyIds = PHYLOGENY_DATASET_IDS) {
+  const types = [
+    ...(taxonomyIds.includes(dataset) ? ['taxonomy'] : []),
+    ...(phylogenyIds.includes(dataset) ? ['phylogeny'] : []),
+  ];
+  if (types.length !== 1) {
+    throw new Error(types.length ? `Ambiguous legacy dataset: ${dataset}` : `Unknown or unavailable legacy dataset: ${dataset}`);
+  }
+  return types[0];
+}
 
 class VisualizationSettings {
   static get DATASET_IDS() {
@@ -38,7 +74,19 @@ class VisualizationSettings {
       version: SETTINGS_SCHEMA_VERSION,
 
       // Dataset and tree manipulation
-      dataset: 'mammals',             // Dataset loaded by default (see DATASET_IDS)
+      taxonomyDatasetId: 'col-base-taxonomy',
+      phylogenyDatasetId: 'working-314',
+      activeViewType: 'taxonomy',
+      taxonomyFilterPhylopic: false,
+      taxonomyFilterWikipedia: false,
+      taxonomyFilterShared: false,
+      phylogenyFilterPhylopic: false,
+      phylogenyFilterWikipedia: false,
+      phylogenyFilterShared: false,
+      manualLayoutRecords: '{}',
+      layoutSeed: 2026,
+      layoutNoise: 50,
+      rootPathAxis: 'horizontal',
       maxSampledSpecies: 10,          // Maximum leaves in a fresh Alt-click sample (1-50)
 
       // Force parameters
@@ -47,24 +95,6 @@ class VisualizationSettings {
       linkStrength: 0.5,              // Link/edge stiffness (0-1)
       rootLinkStrength: 0, // Root-proximity link strength modifier (UI 0-2000, internal 0-20 via /100)
       ageLinkStrength: 0,             // Age-based link strength modifier (UI 0-500, per Ma)
-      topologyRepulsionX: 0,           // Topology repulsion master control (UI 0-100, internal 0-10)
-      topologyRepulsionA: 10,          // Topology repulsion baseline/offset (UI 0-100, internal 0-10)
-      topologyRepulsionB: 10,          // Topology repulsion force scale (UI 0-100, internal 0-10)
-      topologyFalloffModel: 'inverse',
-      topologyDistanceMin: 1,
-      topologyDistanceMax: 256,
-      topologyForceMin: 0,
-      topologyForceMax: 1000,
-      topologyForceBase: 1,
-      topologyForceMultiplier: 1,
-      topologyLinearEnd: 0,
-      topologyExponentialDecay: 2,
-      topologyPowerExponent: 2,
-      topologyPowerScale: 1,
-      topologyInverseSquareScale: 1,
-      topologyInverseSquareOffset: 0,
-      topologyLogisticMidpoint: 0.5,
-      topologyLogisticSteepness: 10,
       linkDistance: 30,
       chargeDistanceMin: 0,
       chargeDistanceMax: 100000,
@@ -93,6 +123,8 @@ class VisualizationSettings {
       // Silhouette parameters
       silhouetteSizePercent: 100,     // Size relative to default (30-300%)
       descendantRepresentativeCount: 3,
+      representativeLabelFontSize: 7,
+      showRepresentativeLabels: true,
       descendantRepresentativeImageSizePercent: 80,
       descendantRepresentativeCircleRadius: 24,
       silhouetteXOffset: 0,           // Horizontal offset in pixels (-100 to 100)
@@ -252,6 +284,19 @@ class VisualizationSettings {
    * Returns the validated (and possibly bounded) value.
    */
   validateSetting(key, value) {
+    if (key === 'manualLayoutRecords') {
+      if (typeof value !== 'string') {
+        throw new Error('manualLayoutRecords must be a JSON string');
+      }
+      try {
+        const parsed = JSON.parse(value);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error('manualLayoutRecords must be a JSON object');
+        }
+      } catch (error) {
+        throw new Error(`Invalid manualLayoutRecords: ${error.message}`);
+      }
+    }
     if (key === 'spawnDisplacementMin' && Number(value) < 0) {
       throw new Error('Minimum spawn displacement must be nonnegative');
     }
@@ -307,16 +352,15 @@ class VisualizationSettings {
     return validated;
   }
 
+  /** Keys retired from the settings schema, with the reason each is ignored on import. */
+  static getObsoleteSettingKeys() {
+    return { ...OBSOLETE_SETTING_KEYS };
+  }
+
   static validateConfiguration(settings) {
     if (settings.temporalDistanceMode === true
       && settings.temporalXMode === true) {
       throw new Error('Temporal distance and time-locked X modes are mutually exclusive');
-    }
-    if (settings.topologyDistanceMax <= settings.topologyDistanceMin) {
-      throw new Error('Maximum topology distance must be greater than minimum topology distance');
-    }
-    if (settings.topologyForceMax < settings.topologyForceMin) {
-      throw new Error('Maximum force must be greater than or equal to minimum force');
     }
     if (settings.chargeDistanceMax < settings.chargeDistanceMin) {
       throw new Error('Many-body maximum distance must be greater than or equal to minimum distance');
@@ -353,12 +397,91 @@ class VisualizationSettings {
       },
 
       // Dataset and tree manipulation
-      dataset: {
+      taxonomyDatasetId: {
         type: 'string',
-        enum: DATASET_IDS,
-        default: 'mammals',
-        description: 'Dataset loaded by default',
+        enum: TAXONOMY_DATASET_IDS,
+        default: 'col-base-taxonomy',
+        description: 'Selected taxonomy dataset identifier',
         category: 'dataset',
+      },
+      phylogenyDatasetId: {
+        type: 'string',
+        enum: PHYLOGENY_DATASET_IDS,
+        default: 'working-314',
+        description: 'Selected phylogeny dataset identifier',
+        category: 'dataset',
+      },
+      activeViewType: {
+        type: 'string',
+        enum: ['taxonomy', 'phylogeny'],
+        default: 'taxonomy',
+        description: 'Active independent tree view',
+        category: 'dataset',
+      },
+      taxonomyFilterPhylopic: {
+        type: 'boolean',
+        default: false,
+        description: 'Filter taxonomy nodes by direct usable PhyloPic association',
+        category: 'dataset',
+      },
+      taxonomyFilterWikipedia: {
+        type: 'boolean',
+        default: false,
+        description: 'Filter taxonomy nodes by usable Wikipedia summary',
+        category: 'dataset',
+      },
+      taxonomyFilterShared: {
+        type: 'boolean',
+        default: false,
+        description: 'Filter taxonomy nodes by accepted exact phylogeny representation',
+        category: 'dataset',
+      },
+      phylogenyFilterPhylopic: {
+        type: 'boolean',
+        default: false,
+        description: 'Filter phylogeny nodes by direct usable PhyloPic association',
+        category: 'dataset',
+      },
+      phylogenyFilterWikipedia: {
+        type: 'boolean',
+        default: false,
+        description: 'Filter phylogeny nodes by usable Wikipedia summary',
+        category: 'dataset',
+      },
+      phylogenyFilterShared: {
+        type: 'boolean',
+        default: false,
+        description: 'Filter phylogeny nodes by accepted exact taxonomy representation',
+        category: 'dataset',
+      },
+      manualLayoutRecords: {
+        type: 'string',
+        default: '{}',
+        description: 'JSON view/dataset/node keyed manual positions and locks',
+        category: 'treeManipulation',
+      },
+      layoutSeed: {
+        type: 'integer',
+        min: 1,
+        max: 2147483647,
+        default: 2026,
+        description: 'Stable seed for deterministic initial layout placement',
+        category: 'forceLayout',
+      },
+      layoutNoise: {
+        type: 'integer',
+        min: 0,
+        max: 100,
+        default: 50,
+        description: 'Spawn-placement jitter level; 0 disables positional jitter',
+        category: 'forceLayout',
+      },
+      rootPathAxis: {
+        type: 'string',
+        enum: ['horizontal', 'vertical'],
+        default: 'horizontal',
+        description: 'Default root-to-selected-node alignment axis',
+        category: 'treeManipulation',
       },
       maxSampledSpecies: {
         type: 'integer',
@@ -378,24 +501,6 @@ class VisualizationSettings {
         description: 'Repulsion strength for non-leaf nodes',
         category: 'forces',
       },
-      topologyFalloffModel: {
-        type: 'string', enum: ['inverse', 'linear', 'exponential', 'power', 'inverseSquare', 'logistic'],
-        default: 'inverse', description: 'Topology repulsion distance falloff model', category: 'forceLayout',
-      },
-      topologyDistanceMin: { type: 'number', min: 0.01, max: 1000, default: 1, description: 'Minimum effective topology distance', category: 'forceLayout' },
-      topologyDistanceMax: { type: 'number', min: 0.02, max: 10000, default: 256, description: 'Maximum effective topology distance', category: 'forceLayout' },
-      topologyForceMin: { type: 'number', min: 0, max: 1000, default: 0, description: 'Minimum topology force magnitude', category: 'forceLayout' },
-      topologyForceMax: { type: 'number', min: 0, max: 1000, default: 1000, description: 'Maximum topology force magnitude', category: 'forceLayout' },
-      topologyForceBase: { type: 'number', min: 0, max: 100, default: 1, description: 'Base topology force magnitude', category: 'forceLayout' },
-      topologyForceMultiplier: { type: 'number', min: 0, max: 100, default: 1, description: 'Topology force multiplier', category: 'forceLayout' },
-      topologyLinearEnd: { type: 'number', min: 0, max: 1, default: 0, description: 'Linear falloff at maximum distance', category: 'forceLayout' },
-      topologyExponentialDecay: { type: 'number', min: 0, max: 50, default: 2, description: 'Exponential decay coefficient', category: 'forceLayout' },
-      topologyPowerExponent: { type: 'number', min: 0.05, max: 20, default: 2, description: 'Power-law exponent', category: 'forceLayout' },
-      topologyPowerScale: { type: 'number', min: 0, max: 1000, default: 1, description: 'Power-law scale', category: 'forceLayout' },
-      topologyInverseSquareScale: { type: 'number', min: 0, max: 10000, default: 1, description: 'Inverse-square scale', category: 'forceLayout' },
-      topologyInverseSquareOffset: { type: 'number', min: 0, max: 1000, default: 0, description: 'Inverse-square distance offset', category: 'forceLayout' },
-      topologyLogisticMidpoint: { type: 'number', min: 0, max: 1, default: 0.5, description: 'Logistic normalized-distance midpoint', category: 'forceLayout' },
-      topologyLogisticSteepness: { type: 'number', min: 0.01, max: 100, default: 10, description: 'Logistic transition steepness', category: 'forceLayout' },
       linkDistance: { type: 'number', min: 1, max: 1000, default: 30, description: 'Preferred D3 link equilibrium distance in pixels', category: 'forceLayout' },
       chargeDistanceMin: { type: 'number', min: 0, max: 1000, default: 0, description: 'D3 many-body minimum distance in pixels', category: 'forceLayout' },
       chargeDistanceMax: { type: 'number', min: 1, max: 100000, default: 100000, description: 'D3 many-body maximum distance in pixels; 100000 is effectively unbounded', category: 'forceLayout' },
@@ -463,30 +568,6 @@ class VisualizationSettings {
         description: 'Age-based link strength modifier (UI 0-500; produces ageLinkStrength/1000 * divergenceAgeMa contribution; 0 disables)',
         category: 'forces',
       },
-      topologyRepulsionX: {
-        type: 'integer',
-        min: 0,
-        max: 100,
-        default: 0,
-        description: 'Topology repulsion master control (UI 0-100, internal 0-10 after /10 conversion; 0 disables)',
-        category: 'forces',
-      },
-      topologyRepulsionA: {
-        type: 'integer',
-        min: 0,
-        max: 100,
-        default: 10,
-        description: 'Topology repulsion baseline/offset (UI 0-100, internal 0-10 after /10 conversion)',
-        category: 'forces',
-      },
-      topologyRepulsionB: {
-        type: 'integer',
-        min: 0,
-        max: 100,
-        default: 10,
-        description: 'Topology repulsion force scale multiplier (UI 0-100, internal 0-10 after /10 conversion)',
-        category: 'forces',
-      },
 
       // Appearance
       backgroundWhiteLevel: {
@@ -545,6 +626,20 @@ class VisualizationSettings {
         max: 12,
         default: 3,
         description: 'Number of verified descendant images shown around higher-rank taxonomy nodes',
+        category: 'silhouettes',
+      },
+      representativeLabelFontSize: {
+        type: 'integer',
+        min: 6,
+        max: 12,
+        default: 7,
+        description: 'Representative artwork label font size (px)',
+        category: 'silhouettes',
+      },
+      showRepresentativeLabels: {
+        type: 'boolean',
+        default: true,
+        description: 'Show or hide Representative text indicators',
         category: 'silhouettes',
       },
       descendantRepresentativeImageSizePercent: {
@@ -915,6 +1010,7 @@ class VisualizationSettings {
     const schema = VisualizationSettings.getSchema();
     const unsupported = [];
     const malformed = [];
+    const obsolete = [];
     const seen = new Set();
     let version = '1.0';
 
@@ -947,7 +1043,15 @@ class VisualizationSettings {
         value = valueStr.substring(0, commentIndex).trim();
       }
 
-      if (!(key in schema)) {
+      if (Object.hasOwn(OBSOLETE_SETTING_KEYS, key)) {
+        obsolete.push({
+          key,
+          value: value.replace(/^(['"])(.*)\1$/, '$2'),
+          reason: OBSOLETE_SETTING_KEYS[key],
+        });
+        continue;
+      }
+      if (!(key in schema) && key !== 'dataset') {
         unsupported.push(key);
         continue;
       }
@@ -958,7 +1062,7 @@ class VisualizationSettings {
       seen.add(key);
 
       // Parse value based on type
-      const spec = schema[key];
+      const spec = schema[key] || { type: 'string' };
       try {
         if (spec.type === 'boolean') {
           // Anything other than true/false is left as text so validation rejects it.
@@ -977,7 +1081,7 @@ class VisualizationSettings {
       }
     }
 
-    return { settings, version, unsupported, malformed };
+    return { settings, version, unsupported, malformed, obsolete };
   }
 
   static parseYAML(yamlString) {
@@ -1004,7 +1108,9 @@ class VisualizationSettings {
    * value is validated; invalid values are reported rather than replaced.
    * @param {string} yamlString
    * @param {Object} baseSettings - Values used for fields absent from the file
-   * @returns {{settings: Object, errors: string[]}}
+   * Retired settings are never applied: they are returned in `ignored` so the caller can
+   * tell the user, and they do not make the import fail.
+   * @returns {{settings: Object, errors: string[], ignored: Array<{key: string, value: string, reason: string}>}}
    */
   prepareImport(yamlString, baseSettings = this.getDefaults()) {
     const document = VisualizationSettings.parseYAMLDocument(yamlString);
@@ -1015,6 +1121,21 @@ class VisualizationSettings {
     }
     if (document.unsupported.length) {
       errors.push(`Unsupported setting(s): ${[...new Set(document.unsupported)].join(', ')}`);
+    }
+
+    if ('dataset' in parsed) {
+      try {
+        const viewType = resolveLegacyDataset(parsed.dataset);
+        const selectionKey = `${viewType}DatasetId`;
+        if (selectionKey in parsed && parsed[selectionKey] !== parsed.dataset) {
+          throw new Error(`Legacy dataset conflicts with ${selectionKey}`);
+        }
+        parsed[selectionKey] = parsed.dataset;
+        if (!('activeViewType' in parsed)) parsed.activeViewType = viewType;
+      } catch (error) {
+        errors.push(`dataset: ${error.message}`);
+      }
+      delete parsed.dataset;
     }
 
     if (document.version === '1.0'
@@ -1052,7 +1173,7 @@ class VisualizationSettings {
       }
     }
 
-    return { settings, version: document.version, errors };
+    return { settings, version: document.version, errors, ignored: document.obsolete };
   }
 
   /**

@@ -9,6 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert';
 import { VisualizationSettings } from '../settings/VisualizationSettings.js';
 import SettingsUI from '../ui/SettingsUI.js';
+import fs from 'fs';
 
 test('SettingsUI - Control Map', async (t) => {
   await t.test('getControlMap returns complete control definitions', (t) => {
@@ -283,17 +284,23 @@ test('SettingsUI - Property Reference Correctness', async (t) => {
 test('SettingsUI - Edge Thickness Range Fix', async (t) => {
   await t.test('Edge thickness schema max matches HTML control', (t) => {
     const schema = VisualizationSettings.getSchema();
+    const html = fs.readFileSync('./index.html', 'utf8');
+    const slider = html.match(/<input[^>]*id="edge-thickness-slider"[^>]*>/);
+    assert.ok(slider, 'edge-thickness-slider should exist in index.html');
     
-    // Schema max should be 11 (matching HTML slider max)
-    assert.strictEqual(schema.edgeThickness.max, 11);
+    // The schema range (0.5-32) must match the HTML slider range
+    assert.strictEqual(schema.edgeThickness.max, 32);
+    assert.strictEqual(Number(slider[0].match(/\smax="([^"]+)"/)?.[1]), schema.edgeThickness.max);
+    assert.strictEqual(Number(slider[0].match(/\smin="([^"]+)"/)?.[1]), schema.edgeThickness.min);
   });
 
-  await t.test('Edge thickness accepts value of 11', (t) => {
+  await t.test('Edge thickness accepts values of 11 and the maximum, 32', (t) => {
     const settings = new VisualizationSettings();
     settings.setSetting('edgeThickness', 11);
+    assert.strictEqual(settings.getSettings().edgeThickness, 11);
     
-    const current = settings.getSettings();
-    assert.strictEqual(current.edgeThickness, 11);
+    settings.setSetting('edgeThickness', 32);
+    assert.strictEqual(settings.getSettings().edgeThickness, 32);
   });
 });
 

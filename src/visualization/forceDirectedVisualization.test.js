@@ -509,20 +509,15 @@ test('updateVisibility keeps per-link root and age strength for biological and a
   }
 });
 
-test('updateVisibility keeps topology repulsion and the resize center force registered', () => {
+test('updateVisibility keeps the resize center force registered', () => {
   const { viz, allNodes, allLinks } = createLifecycleFixture();
   try {
-    viz.graphDistances = { root: { n1: 1, t1: 2, t2: 2 }, n1: { t1: 1, t2: 1 }, t1: { t2: 2 } };
-    viz.setTopologyRepulsionX(50);
     viz.handleResize(800, 600);
     viz.simulation.stop();
-    const topo = viz.simulation.force('topoRepulsion');
     const center = viz.simulation.force('center');
-    assert.equal(typeof topo, 'function');
 
     viz.updateVisibility(new Set(['root', 'n1', 't2']), allNodes, allLinks, []);
 
-    assert.equal(viz.simulation.force('topoRepulsion'), topo);
     assert.equal(viz.simulation.force('center'), center);
     assert.equal(center.x(), 400);
     assert.equal(center.y(), 300);
@@ -539,18 +534,12 @@ test('force layout parameters reach the active D3 forces without changing visibi
     viz.setLinkDistance(85);
     viz.setManyBodyParameters({ distanceMin: 3, distanceMax: 400, theta: 0.7 });
     viz.setCollisionParameters({ radiusInternal: 12, radiusLeaf: 18, strength: 0.65 });
-    viz.setTopologyForceConfig({
-      model: 'exponential',
-      exponentialDecay: 4,
-      distanceMax: 50,
-    });
 
     assert.equal(viz.simulation.force('link').distance()('x'), 85);
     assert.equal(viz.simulation.force('charge').distanceMin(), 3);
     assert.equal(viz.simulation.force('charge').distanceMax(), 400);
     assert.equal(viz.simulation.force('charge').theta(), 0.7);
     assert.equal(viz.simulation.force('collision').strength(), 0.65);
-    assert.equal(viz.topologyForceConfig.model, 'exponential');
     assert.deepEqual(viz.nodes.map(node => node.id), visible);
   } finally {
     viz.simulation.stop();
@@ -566,7 +555,6 @@ test('reduced and normal projections retain the same active force configuration'
       distance: viz.simulation.force('link').distance()('x'),
       collision: viz.simulation.force('collision').strength(),
       radius: viz.collisionRadiusLeaf,
-      model: viz.topologyForceConfig.model,
     });
 
     viz.setReducedTreeMode(false);
@@ -896,6 +884,42 @@ test('single-link abbreviated projections do not display a count', () => {
   }
 });
 
+test('representative label visibility is independent from size and artwork', () => {
+  const { viz } = createDomVisualization();
+  try {
+    viz.options.viewType = 'taxonomy';
+    viz.nodes.find(node => node.id === 'anc').rank = 'family';
+    viz.setRepresentativeLabelFontSize(7);
+    viz.setNodeDescendantRepresentatives('anc', [{
+      placementId: 'one',
+      scientificName: 'Descendant one',
+      silhouetteUrl: 'blob:one',
+    }]);
+    let labels = viz.g.selectAll('text.descendant-representative-label');
+    assert.equal(labels.size(), 1);
+    assert.equal(labels.attr('font-size'), '7');
+    assert.equal(labels.attr('fill'), '#fff');
+    assert.equal(labels.attr('stroke'), '#000');
+    assert.match(labels.attr('filter'), /drop-shadow/);
+    viz.setRepresentativeLabelFontSize(12);
+    labels = viz.g.selectAll('text.descendant-representative-label');
+    assert.equal(labels.attr('font-size'), '12');
+    viz.setShowRepresentativeLabels(false);
+    assert.equal(labels.attr('display'), 'none');
+    assert.equal(
+      viz.g.selectAll('image.descendant-representative-image').size(),
+      1
+    );
+    assert.equal(viz.representativeLabelFontSize, 12);
+    viz.setShowRepresentativeLabels(true);
+    labels = viz.g.selectAll('text.descendant-representative-label');
+    assert.equal(labels.attr('display'), null);
+    assert.equal(labels.attr('font-size'), '12');
+  } finally {
+    viz.simulation.stop();
+  }
+});
+
 test('taxonomy representative circles are centered, evenly spaced, and ancestor-bound', () => {
   const { viz } = createDomVisualization();
   try {
@@ -965,6 +989,47 @@ test('taxonomy representative circles are centered, evenly spaced, and ancestor-
         .selectAll('g.descendant-representative')
         .size(),
       0
+    );
+  } finally {
+    viz.simulation.stop();
+  }
+});
+
+test('direct artwork suppresses representatives and filter mode can hide fallback', () => {
+  const { viz } = createDomVisualization();
+  try {
+    viz.options.viewType = 'taxonomy';
+    const ancestors = viz.nodes.find(node => node.id === 'anc');
+    ancestors.rank = 'family';
+    viz.setNodeSilhouette('anc', 'blob:direct');
+    viz.setNodeDescendantRepresentatives('anc', [{
+      placementId: 'descendant',
+      scientificName: 'Descendant',
+      silhouetteUrl: 'blob:representative',
+    }]);
+    assert.equal(
+      viz.g.selectAll('g.descendant-representative').size(),
+      0
+    );
+    viz.setNodeSilhouette('anc', null);
+    viz.setNodeDescendantRepresentatives('anc', [{
+      placementId: 'descendant',
+      scientificName: 'Descendant',
+      silhouetteUrl: 'blob:representative',
+    }]);
+    assert.equal(
+      viz.g.selectAll('g.descendant-representative').size(),
+      1
+    );
+    viz.setDescendantRepresentativeRenderingEnabled(false);
+    assert.equal(
+      viz.g.selectAll('g.descendant-representative').size(),
+      0
+    );
+    viz.setDescendantRepresentativeRenderingEnabled(true);
+    assert.equal(
+      viz.g.selectAll('g.descendant-representative').size(),
+      1
     );
   } finally {
     viz.simulation.stop();
@@ -1142,6 +1207,126 @@ test('setNodeSilhouette updates an already-visible leaf without opening details'
     assert.equal(images.length, 1);
     assert.equal(images[0].getAttribute('href'), '/async-s1.svg');
     assert.equal(viz.nodes.find(node => node.id === 's1').silhouetteUrl, '/async-s1.svg');
+  } finally {
+    viz.simulation.stop();
+  }
+});
+
+test('regular fx/fy pins are not misclassified as manual locks', () => {
+  const { viz } = createLifecycleFixture();
+  try {
+    viz.setLayoutContext('taxonomy', 'col-base-taxonomy');
+    const node = viz.nodes.find(item => item.id === 't1');
+    node.fx = 123;
+    node.fy = 456;
+    assert.equal(viz.isNodePositionLocked('t1'), false);
+    assert.equal(viz.setNodePositionLocked('t1', true), true);
+    assert.equal(viz.isNodePositionLocked('t1'), true);
+  } finally {
+    viz.simulation.stop();
+  }
+});
+
+test('manual positions and locks remain isolated and survive simulation restart', () => {
+  const { viz } = createLifecycleFixture();
+  try {
+    viz.setLayoutContext('taxonomy', 'col-base-taxonomy');
+    const node = viz.nodes.find(item => item.id === 't1');
+    assert.equal(viz.setManualNodePosition('t1', 123, 456, false), true);
+    assert.equal(node.x, 123);
+    assert.equal(node.y, 456);
+    assert.equal(viz.isNodePositionLocked('t1'), false);
+    assert.equal(viz.setNodePositionLocked('t1', true), true);
+    assert.equal(viz.isNodePositionLocked('t1'), true);
+    assert.equal(node.fx, 123);
+    assert.equal(node.fy, 456);
+    viz.simulation.stop().alpha(1).tick();
+    assert.equal(node.fx, 123);
+    assert.equal(node.fy, 456);
+    assert.equal(viz.setNodePositionLocked('t1', false), true);
+    assert.equal(viz.isNodePositionLocked('t1'), false);
+  } finally {
+    viz.simulation.stop();
+  }
+});
+
+test('root-path alignment preserves the existing root lock', () => {
+  const { viz } = createLifecycleFixture();
+  try {
+    viz.lockRootPosition = true;
+    viz.phyloGraph = {
+      getRoot: () => 'root',
+      getPathToRoot: nodeId => {
+        if (nodeId === 't2') return ['t2', 'n1', 'root'];
+        return [nodeId];
+      },
+    };
+    viz.setLayoutContext('phylogeny', 'working-314');
+    const root = viz.nodes.find(item => item.id === 'root');
+    root.fx = 100;
+    root.fy = 300;
+    const result = viz.alignRootPath('t2', 'horizontal');
+    assert.ok(result.skippedLocked.includes('root'));
+    assert.equal(root.fx, 100);
+    assert.equal(root.fy, 300);
+  } finally {
+    viz.simulation.stop();
+  }
+});
+
+test('root-path alignment holds exact targets until the next drag or alignment', () => {
+  const { viz } = createLifecycleFixture();
+  try {
+    viz.phyloGraph = {
+      getRoot: () => 'root',
+      getPathToRoot: nodeId => nodeId === 't2' ? ['t2', 'n1', 'root'] : [nodeId],
+    };
+    viz.setLayoutContext('phylogeny', 'working-314');
+    const result = viz.alignRootPath('t2', 'horizontal');
+    assert.ok(result.aligned.includes('t2'));
+    assert.equal(viz._alignmentTargetPositions.size > 0, true);
+    const target = viz._alignmentTargetPositions.get('t2');
+    assert.ok(target);
+    viz.nodes.find(item => item.id === 't2').x += 100;
+    viz._onTick();
+    assert.equal(viz.nodes.find(item => item.id === 't2').x, target.x);
+  } finally {
+    viz.simulation.stop();
+  }
+});
+
+test('root-path alignment respects locked nodes and does not mutate topology', () => {
+  const { viz, allLinks } = createLifecycleFixture();
+  try {
+    const nodeMap = new Map(viz.nodes.map(node => [node.id, node]));
+    viz.phyloGraph = {
+      getRoot: () => 'root',
+      getPathToRoot: nodeId => {
+        if (nodeId === 't2') return ['t2', 'n1', 'root'];
+        return [nodeId];
+      },
+    };
+    viz.setLayoutContext('phylogeny', 'working-314');
+    viz.setManualNodePosition('root', 100, 300, true);
+    const result = viz.alignRootPath('t2', 'horizontal');
+    assert.ok(result.aligned.includes('n1') || result.aligned.includes('t2'));
+    assert.ok(result.skippedLocked.includes('root'));
+    assert.deepEqual(
+      allLinks.map(link => `${link.sourceId}->${link.targetId}`).sort(),
+      viz.links.map(link => `${link.sourceId}->${link.targetId}`).sort()
+    );
+  } finally {
+    viz.simulation.stop();
+  }
+});
+
+test('layout noise zero disables spawn jitter without disabling collision', () => {
+  const { viz } = createLifecycleFixture();
+  try {
+    viz.setLayoutNoise(0);
+    assert.equal(viz.spawnDisplacementMin, 0);
+    assert.equal(viz.spawnDisplacementMax, 0);
+    assert.ok(viz.simulation.force('collision'));
   } finally {
     viz.simulation.stop();
   }
@@ -1396,6 +1581,29 @@ test('Updating visibility while a node is hovered does not duplicate its node or
   }
 });
 
+test('repeated hover on the promoted node does not reparent it again', () => {
+  const { viz } = createDomVisualization();
+  try {
+    const group = viz.nodeLayer.selectAll('g.node-group').filter(d => d.id === 's1');
+    viz._moveNodeTextToForeground('s1', group);
+    let restores = 0;
+    const restore = viz._restoreHoveredNodeFromForeground.bind(viz);
+    viz._restoreHoveredNodeFromForeground = () => { restores++; restore(); };
+    viz._moveNodeTextToForeground('s1', group);
+    assert.equal(restores, 0);
+    assert.equal(group.node().parentNode, viz.foregroundLayer.node());
+    viz._raiseHoverLayers();
+    const parent = viz.foregroundLayer.node().parentNode;
+    let insertions = 0;
+    const insertBefore = parent.insertBefore.bind(parent);
+    parent.insertBefore = (...args) => { insertions++; return insertBefore(...args); };
+    viz._raiseHoverLayers();
+    assert.equal(insertions, 0);
+  } finally {
+    viz.simulation.stop();
+  }
+});
+
 test('hover highlighting and persistent selection are independent', () => {
   const { viz } = createDomVisualization();
   try {
@@ -1521,7 +1729,7 @@ test('Node labels have a 2px white outline behind the fill and a 6px white shado
   }
 });
 
-test('taxonomy labels use grey source rank above black scientific name', () => {
+test('taxonomy rank labels are uppercase without changing names, source ranks, or phylogeny labels', () => {
   const { viz, doc } = createDomVisualization();
   const taxonomyNode = {
     id: 'taxonomy-root',
@@ -1541,13 +1749,37 @@ test('taxonomy labels use grey source rank above black scientific name', () => {
     commonName: 'Human',
     scientificName: 'Homo sapiens',
   };
-  viz.nodes = [taxonomyNode, phylogenyNode];
+  const taxonomyTerminal = {
+    id: 'taxonomy-leaf',
+    type: 'terminal',
+    taxonomyKind: 'classification-placement',
+    rank: 'species',
+    scientificName: 'Panthera leo',
+    commonName: null,
+  };
+  const unknownRankNode = {
+    id: 'unknown-rank',
+    type: 'internal',
+    taxonomyKind: 'classification-placement',
+    rank: 'unranked',
+    scientificName: 'Unknown clade',
+    commonName: null,
+  };
+  const missingRankNode = {
+    id: 'missing-rank',
+    type: 'internal',
+    taxonomyKind: 'classification-placement',
+    rank: null,
+    scientificName: 'Unranked name',
+    commonName: null,
+  };
+  viz.nodes = [taxonomyNode, taxonomyTerminal, unknownRankNode, missingRankNode, phylogenyNode];
   viz._renderLabels();
 
   const labels = doc.documentElement.querySelectorAll('text');
   const taxonomyRank = Array.from(labels).find(
     node => node.__data__?.id === 'taxonomy-root' &&
-      node.textContent === 'megaclass'
+      node.textContent === 'MEGACLASS'
   );
   const taxonomyName = Array.from(labels).find(
     node => node.__data__?.id === 'taxonomy-root' &&
@@ -1560,16 +1792,42 @@ test('taxonomy labels use grey source rank above black scientific name', () => {
   assert.equal(taxonomyRank.getAttribute('fill'), '#777777');
   assert.equal(taxonomyName.getAttribute('fill'), '#000000');
   assert.equal(phylogenyTop.getAttribute('fill'), '#000000');
+  const label = (id, cls) => doc.documentElement.querySelector(
+    `text.${cls}[data-node-id="${id}"]`
+  );
+  assert.equal(label('taxonomy-leaf', 'node-label-common').textContent, 'SPECIES');
+  assert.equal(label('taxonomy-leaf', 'node-label-scientific').textContent, 'Panthera leo');
+  assert.equal(label('unknown-rank', 'node-label-common').textContent, 'UNRANKED');
+  assert.equal(label('unknown-rank', 'node-label-scientific').textContent, 'Unknown clade');
+  assert.equal(label('missing-rank', 'node-label-common'), null);
+  assert.equal(label('missing-rank', 'node-label-scientific').textContent, 'Unranked name');
+  assert.equal(label('phylogeny-leaf', 'node-label-scientific').textContent, 'Homo sapiens');
+  assert.equal(taxonomyNode.rank, 'megaclass');
+  assert.equal(taxonomyTerminal.rank, 'species');
+  assert.equal(unknownRankNode.rank, 'unranked');
+  assert.equal(missingRankNode.rank, null);
+  assert.equal(phylogenyNode.rank, 'species');
   viz.simulation.stop();
 });
 
 test('taxonomy nodes with missing optional labels use safe text measurement', () => {
   const viz = Object.create(ForceDirectedVisualization.prototype);
+  for (const rank of ['kingdom', 'Phylum', 'class', 'order', 'family', 'genus', 'species', 'unrecognized rank']) {
+    assert.equal(viz._getTopLabel({
+      taxonomyKind: 'classification-placement',
+      rank,
+    }), rank.toUpperCase());
+  }
   assert.equal(viz._getTopLabel({
     commonName: null,
     taxonomyKind: 'classification-placement',
     rank: 'order',
-  }), 'order');
+  }), 'ORDER');
+  assert.equal(viz._getTopLabel({
+    commonName: 'Common name',
+    taxonomyKind: 'classification-placement',
+    rank: 'species',
+  }), 'Common name');
   assert.equal(viz._getTopLabel({
     commonName: null,
     taxonomyKind: 'classification-placement',

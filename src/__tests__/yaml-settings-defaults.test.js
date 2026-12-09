@@ -44,7 +44,12 @@ test('YAML Export - Includes showNodeDates: true', async (t) => {
   
   assert.ok(yaml.includes('showNodeDates:'), 'Should have showNodeDates key');
   assert.ok(yaml.includes('showNodeDates: true'), 'Should export true value');
-  assert.ok(yaml.includes('Show divergence estimates'), 'Should have description comment');
+  const description = VisualizationSettings.getSchema().showNodeDates.description;
+  assert.ok(description, 'Schema should describe showNodeDates');
+  assert.ok(
+    yaml.split('\n').some(line => line.startsWith('showNodeDates:') && line.includes(`# ${description}`)),
+    'The showNodeDates line should carry its schema description as a comment'
+  );
 });
 
 /**
@@ -64,13 +69,18 @@ test('YAML Export - All property references are correct (this.settings.xxx forma
   // Verify key settings are exported with correct values
   assert.ok(yaml.includes('showNodeDates: true'), 'showNodeDates should export true');
   assert.ok(yaml.includes('showAncestralLabels: false'), 'showAncestralLabels should export false');
-  assert.ok(yaml.includes('edgeThickness: 2.50'), 'edgeThickness should export 2.50');
+  assert.ok(/^edgeThickness: 2\.5(\s|$)/m.test(yaml), 'edgeThickness should export 2.5');
   assert.ok(yaml.includes('gridSpacing: 75'), 'gridSpacing should export 75');
   
   // Verify no malformed property references in YAML
   assert.ok(!yaml.includes('this.settings'), 'YAML should not include this.settings literal');
   assert.ok(!yaml.includes('settingsedgeThickness'), 'Should not have malformed settingsedgeThickness');
   assert.ok(!yaml.includes('settingsshowNodeDates'), 'Should not have malformed settingsshowNodeDates');
+
+  // The exported values must also survive a parse
+  const parsed = VisualizationSettings.parseYAML(yaml);
+  assert.equal(parsed.edgeThickness, 2.5, 'edgeThickness should re-import as 2.5');
+  assert.equal(parsed.gridSpacing, 75, 'gridSpacing should re-import as 75');
 });
 
 /**

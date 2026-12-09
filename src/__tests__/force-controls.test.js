@@ -3,47 +3,24 @@ import assert from 'assert/strict';
 import fs from 'fs';
 import path from 'path';
 
-test('Force Controls - Repulsion Charge and Topology Repulsion', async (t) => {
-  
-  // Test 1: Verify HTML slider initialization values
+test('Force Controls - Repulsion Charge', async (t) => {
+
   await t.test('Repulsion Charge slider HTML has correct initial values', () => {
     const htmlPath = path.join(process.cwd(), 'index.html');
     const html = fs.readFileSync(htmlPath, 'utf8');
-    
-    // Check charge slider definition
+
     assert.ok(html.includes('id="charge-slider"'), 'Charge slider exists');
     assert.ok(html.includes('min="0"'), 'Charge slider has min=0');
     assert.ok(html.includes('max="1500"'), 'Charge slider has max=1500');
     assert.ok(html.includes('value="300"'), 'Charge slider has default value=300');
     assert.ok(html.includes('step="10"'), 'Charge slider has step=10');
-    
-    // Check display value initialization
     assert.ok(html.includes('id="charge-value">300</span>'), 'Display value initialized to 300');
   });
 
-  // Test 2: Verify Topology Repulsion sliders exist (A, B, X)
-  await t.test('Topology Repulsion slider HTML has correct initial values', () => {
-    const htmlPath = path.join(process.cwd(), 'index.html');
-    const html = fs.readFileSync(htmlPath, 'utf8');
-    
-    // Check for A, B, X sliders
-    assert.ok(html.includes('id="topology-repulsion-a-slider"'), 'Topology repulsion A slider exists');
-    assert.ok(html.includes('id="topology-repulsion-b-slider"'), 'Topology repulsion B slider exists');
-    assert.ok(html.includes('id="topology-repulsion-x-slider"'), 'Topology repulsion X slider exists');
-    
-    // Check equation display
-    assert.ok(html.includes('F<sub>topology</sub>'), 'Topology equation displayed');
-    assert.ok(html.includes('Topology Baseline'), 'Topology Baseline (A) label present');
-    assert.ok(html.includes('Topology Multiplier'), 'Topology Multiplier (B) label present');
-    assert.ok(html.includes('Topology Strength'), 'Topology Strength (X) label present');
-  });
-
-  // Test 3: Verify SettingsUI wires controls correctly
   await t.test('SettingsUI wires all controls to settings', () => {
     const uiPath = path.join(process.cwd(), 'src/ui/SettingsUI.js');
     const code = fs.readFileSync(uiPath, 'utf8');
-    
-    // Check that control wiring happens
+
     assert.ok(code.includes('_wireControls'), 'SettingsUI has _wireControls method');
     assert.ok(code.includes('charge-slider'), 'charge-slider is wired');
     assert.ok(code.includes('link-slider'), 'link-slider is wired');
@@ -51,130 +28,31 @@ test('Force Controls - Repulsion Charge and Topology Repulsion', async (t) => {
     assert.ok(code.includes('settings.setSetting'), 'Settings are updated');
   });
 
-  // Test 4: Verify topology repulsion A/B/X initialization
-  await t.test('Topology repulsion has separate A, B, X setter methods', () => {
-    const vizPath = path.join(process.cwd(), 'src/visualization/forceDirectedVisualization.js');
-    const code = fs.readFileSync(vizPath, 'utf8');
-    
-    assert.ok(code.includes('setTopologyRepulsionA'), 'Has setTopologyRepulsionA method');
-    assert.ok(code.includes('setTopologyRepulsionB'), 'Has setTopologyRepulsionB method');
-    assert.ok(code.includes('setTopologyRepulsionX'), 'Has setTopologyRepulsionX method');
-    assert.ok(code.includes('this.topologyRepulsionA'), 'Stores A parameter');
-    assert.ok(code.includes('this.topologyRepulsionB'), 'Stores B parameter');
-    assert.ok(code.includes('this.topologyRepulsionX'), 'Stores X parameter');
-  });
-
-  // Test 5: Verify charge strength mapping is correct
   await t.test('Charge slider event listener maps positive UI values to negative D3 values', () => {
-    // New architecture: charge slider stores positive values, negation happens in application layer
+    // The charge slider stores positive values; negation happens in the application layer.
     const settingsPath = path.join(process.cwd(), 'src/ui/SettingsUI.js');
     const settings = fs.readFileSync(settingsPath, 'utf8');
-    
-    // Check that charge slider stores positive values from UI
+
     assert.ok(settings.includes("'charge-slider'"), 'charge-slider control exists');
     assert.ok(settings.includes("setting: 'charge'"), 'charge setting name is used');
     assert.ok(settings.includes('transform: v => parseInt(v)'), 'charge values stored as positive integers');
-    
-    // Check that negation happens in visualization application
     assert.ok(settings.includes('this.viz.setChargeStrength(-settings.charge)'), 'charge is negated when applying to D3');
   });
 
-  // Test 6: Verify topology repulsion A/B/X equation is implemented
-  await t.test('Topology repulsion equation implemented: F_topology = B * (A + X) / D', () => {
+  await t.test('Charge strength is stored separately from the other D3 forces', () => {
     const vizPath = path.join(process.cwd(), 'src/visualization/forceDirectedVisualization.js');
     const code = fs.readFileSync(vizPath, 'utf8');
-    
-    // Look for the equation in the code (using this.property references)
-    assert.ok(code.includes('* this.topologyRepulsionB'), 'B multiplier applied');
-    assert.ok(code.includes('* (this.topologyRepulsionA + this.topologyRepulsionX)'), 'A + X applied');
-    assert.ok(code.includes('calculateTopologyForce('), 'Graph distance is passed to the falloff calculation');
-  });
 
-  // Test 7: Verify distance computation exists
-  await t.test('ForceDirectedVisualization computes graph distances with BFS', () => {
-    const vizPath = path.join(process.cwd(), 'src/visualization/forceDirectedVisualization.js');
-    const code = fs.readFileSync(vizPath, 'utf8');
-    
-    assert.ok(code.includes('_computeGraphDistances'), 'Distance computation method exists');
-    assert.ok(code.includes('breadth-first search') || code.includes('BFS'), 'Uses BFS algorithm');
-    assert.ok(code.includes('const queue'), 'Uses queue data structure');
-  });
-
-  // Test 8: Verify A, B, X parameters are cached and not recomputed
-  await t.test('Topology repulsion resolves graph distances on demand', () => {
-    const vizPath = path.join(process.cwd(), 'src/visualization/forceDirectedVisualization.js');
-    const code = fs.readFileSync(vizPath, 'utf8');
-    
-    assert.ok(code.includes('this.graphDistances = null'), 'No eager all-pairs cache is created');
-    assert.ok(code.includes('this._getGraphDistance(a.id, b.id)'), 'Visible pair distance is resolved on demand');
-    assert.ok(code.includes('this.graphNodeDepths'), 'Linear graph depth data supports distance lookup');
-  });
-
-  // Test 9: Verify forces are separate and independent
-  await t.test('Charge strength and topology repulsion are independent forces', () => {
-    const vizPath = path.join(process.cwd(), 'src/visualization/forceDirectedVisualization.js');
-    const code = fs.readFileSync(vizPath, 'utf8');
-    
     assert.ok(code.includes('this.currentChargeStrength'), 'Stores charge strength separately');
-    assert.ok(code.includes('this.topologyRepulsionX'), 'Stores X parameter separately');
-    assert.ok(code.includes("this.simulation.force('charge'"), 'Charge is separate D3 force');
-    assert.ok(code.includes("this.simulation.force('topoRepulsion'"), 'Topology is separate D3 force');
+    assert.ok(code.includes("this.simulation.force('charge'"), 'Charge is a separate D3 force');
   });
 
-  // Test 10: Verify X=0 disables topology repulsion completely
-  await t.test('Topology repulsion force can be disabled by setting strength to 0', () => {
-    const vizPath = path.join(process.cwd(), 'src/visualization/forceDirectedVisualization.js');
-    const code = fs.readFileSync(vizPath, 'utf8');
-    
-    assert.ok(code.includes('if (this.topologyRepulsionX === 0)'), 'Checks X=0 for disable');
-    assert.ok(code.includes("this.simulation.force('topoRepulsion', null)"), 'Removes force when disabled');
-  });
-
-  // Test 11: Verify graph distance computation uses proper PhyloGraph API
-  await t.test('_computeGraphDistances uses PhyloGraph.getNodes() and getChildren() methods', () => {
-    const vizPath = path.join(process.cwd(), 'src/visualization/forceDirectedVisualization.js');
-    const code = fs.readFileSync(vizPath, 'utf8');
-    
-    // Check that the method validates the graph API
-    assert.ok(code.includes('phyloGraph.getNodes'), 'Uses getNodes() method instead of .nodes property');
-    assert.ok(code.includes('typeof phyloGraph.getNodes !== \'function\''), 'Validates graph API');
-    
-    // Check that it uses getParent and getChildren
-    assert.ok(code.includes('phyloGraph.getParent(currentId)'), 'Uses getParent() method');
-    assert.ok(code.includes('phyloGraph.getChildren(currentId)'), 'Uses getChildren() method');
-  });
-
-  // Test 12: Verify X=0 disables computation
-  await t.test('Topology repulsion with strength=0 does not compute graph distances', () => {
-    const vizPath = path.join(process.cwd(), 'src/visualization/forceDirectedVisualization.js');
-    const code = fs.readFileSync(vizPath, 'utf8');
-    
-    // Check that X=0 causes early return before any computation
-    assert.ok(code.includes('if (this.topologyRepulsionX === 0)'), 'Checks X parameter first');
-    assert.ok(code.includes('this.simulation.force(\'topoRepulsion\', null)'), 'Disables force');
-    assert.ok(code.includes('return'), 'Returns early when disabled');
-    
-    // The early return in _updateTopologyRepulsion should happen BEFORE the force calculation
-    const updateTopoStart = code.indexOf('  _updateTopologyRepulsion() {');
-    const updateTopoEnd = code.indexOf('\n  /**', updateTopoStart + 1);
-    const updateTopoMethod = code.substring(updateTopoStart, updateTopoEnd);
-    
-    const earlyReturnIdx = updateTopoMethod.indexOf('if (this.topologyRepulsionX === 0)');
-    const forceCalcIdx = updateTopoMethod.indexOf('this.topoRepulsionForce = (alpha)');
-    
-    assert.ok(earlyReturnIdx > -1, 'Has early return check for X=0');
-    assert.ok(forceCalcIdx > -1, 'Has force calculation');
-    // Early return should come first, preventing force calculation when disabled
-    assert.ok(earlyReturnIdx < forceCalcIdx, 'Early return happens before force calculation');
-  });
-
-  // Test 13: Verify error message for invalid graph object
-  await t.test('_computeGraphDistances provides helpful error for invalid graph objects', () => {
-    const vizPath = path.join(process.cwd(), 'src/visualization/forceDirectedVisualization.js');
-    const code = fs.readFileSync(vizPath, 'utf8');
-    
-    assert.ok(code.includes('Invalid graph object'), 'Has helpful error message');
-    assert.ok(code.includes('must have getNodes() method'), 'Error explains required API');
+  await t.test('Retired topology-repulsion controls are absent from HTML and SettingsUI', () => {
+    const html = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
+    const ui = fs.readFileSync(path.join(process.cwd(), 'src/ui/SettingsUI.js'), 'utf8');
+    assert.ok(!/id="topology-/.test(html), 'No topology-* control remains in index.html');
+    assert.ok(!/'topology-/.test(ui), 'No topology-* control is mapped in SettingsUI');
+    assert.ok(!html.includes('F<sub>topology</sub>'), 'The topology equation is no longer displayed');
   });
 });
 

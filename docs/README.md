@@ -197,7 +197,7 @@ The documentation currently distinguishes the following verified boundaries:
 
 - The static application and CoL progressive browser package are implemented, but the CoL browser is not a complete representation of the raw source.
 - The CoL TSV ingestion route has a known parser defect that drops source rows. It is not corrected here.
-- Working 314 is a local-working phylogeny with unaccepted correspondences and unresolved TimeTree redistribution status.
+- The project owner approved public inclusion of the existing Working 314 runtime data; its historical local-working designation, unaccepted correspondences, and unverified TimeTree redistribution rights remain. See [the release decision](../data/release-decisions/working-314.json).
 - The full-tree and Working 314 data are not a complete reproducibility baseline from raw files alone.
 - Some correspondence and temporal behavior is implemented but not fully review-gated.
 - Working 314 images may use remote PhyloPic URLs and the phylogeny path does not fully share the taxonomy withdrawal gate.

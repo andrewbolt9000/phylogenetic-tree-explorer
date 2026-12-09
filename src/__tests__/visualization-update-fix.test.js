@@ -92,7 +92,7 @@ test('Visualization Updates Not Suppressed by updatingUI Flag', async (t) => {
     // Make multiple changes
     settings.setSetting('charge', 600);
     settings.setSetting('linkStrength', 0.6);
-    settings.setSetting('topologyRepulsionA', 2);
+    settings.setSetting('leafCharge', 200);
 
     assert.strictEqual(changeCount, 3, 'onChange should fire for each setting change');
   });
@@ -129,24 +129,6 @@ test('Visualization Updates Not Suppressed by updatingUI Flag', async (t) => {
     assert.strictEqual(newSettings.silhouetteYOffset, -15);
     assert.strictEqual(newSettings.silhouetteGrayscale, 75);
     assert.strictEqual(newSettings.silhouetteOpacity, 0.8);
-  });
-
-  await t.test('Topology repulsion parameters all valid', () => {
-    const settings = new VisualizationSettings();
-
-    settings.setSetting('topologyRepulsionA', 25);
-    settings.setSetting('topologyRepulsionB', 30);
-    settings.setSetting('topologyRepulsionX', 75);
-
-    const newSettings = settings.getSettings();
-    assert.strictEqual(newSettings.topologyRepulsionA, 25);
-    assert.strictEqual(newSettings.topologyRepulsionB, 30);
-    assert.strictEqual(newSettings.topologyRepulsionX, 75);
-
-    // All should be valid numbers
-    assert.ok(!isNaN(newSettings.topologyRepulsionA));
-    assert.ok(!isNaN(newSettings.topologyRepulsionB));
-    assert.ok(!isNaN(newSettings.topologyRepulsionX));
   });
 
   await t.test('Toggle settings work correctly', () => {

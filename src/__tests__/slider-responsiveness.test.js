@@ -11,14 +11,72 @@ import fs from 'fs';
 import path from 'path';
 
 test('Slider Responsiveness Architecture', async (t) => {
-  // Test 1: SettingsUI is imported in index.html
-  await t.test('SettingsUI is initialized in index.html', () => {
+  // Test 1: SettingsUI is imported and initialized through ensureSettingsUI in index.html
+  await t.test('SettingsUI is initialized in index.html', async () => {
     const htmlPath = path.join(process.cwd(), 'index.html');
     const html = fs.readFileSync(htmlPath, 'utf8');
     
     assert.ok(html.includes("import SettingsUI from './src/ui/SettingsUI.js'"), 'SettingsUI is imported');
-    assert.ok(html.includes('new SettingsUI(settings, viz)'), 'SettingsUI is instantiated');
-    assert.ok(html.includes('settingsUI.initialize()'), 'SettingsUI is initialized');
+
+    // Extract ensureSettingsUI by brace matching and execute it against stubs.
+    const declaration = html.indexOf('async function ensureSettingsUI(');
+    assert.notEqual(declaration, -1, 'index.html defines ensureSettingsUI');
+    const open = html.indexOf('{', declaration);
+    let depth = 0;
+    let close = -1;
+    for (let index = open; index < html.length; index += 1) {
+      if (html[index] === '{') depth += 1;
+      if (html[index] === '}') depth -= 1;
+      if (depth === 0) {
+        close = index;
+        break;
+      }
+    }
+    assert.notEqual(close, -1, 'ensureSettingsUI has a balanced body');
+    const source = html.slice(declaration, close + 1);
+
+    const events = [];
+    class StubSettingsUI {
+      constructor(settings, visualization) {
+        events.push(['construct', settings, visualization]);
+      }
+      async initialize() {
+        events.push(['initialize']);
+      }
+      setVisualization(visualization) {
+        events.push(['setVisualization', visualization]);
+      }
+    }
+    const settings = {
+      onChange(listener) {
+        events.push(['onChange', listener]);
+      },
+    };
+    const applyApplicationSettings = () => {};
+    const run = new Function(
+      'SettingsUI', 'settings', 'applyApplicationSettings',
+      `let currentSettingsUI = null;
+       ${source}
+       return ensureSettingsUI;`
+    );
+    const ensureSettingsUI = run(StubSettingsUI, settings, applyApplicationSettings);
+
+    const firstViz = { name: 'first' };
+    const secondViz = { name: 'second' };
+    await ensureSettingsUI(firstViz);
+    // First call: construct once with the settings and visualization, initialize, then
+    // subscribe the application's change handler exactly once.
+    assert.deepEqual(events.map(event => event[0]), ['construct', 'initialize', 'onChange']);
+    assert.equal(events[0][1], settings, 'SettingsUI is constructed with the shared settings');
+    assert.equal(events[0][2], firstViz, 'SettingsUI is constructed with the current visualization');
+    assert.equal(events[2][1], applyApplicationSettings, 'applyApplicationSettings subscribes to changes');
+
+    // Later calls (a new dataset or view) rebind the visualization without
+    // constructing, initializing or subscribing again.
+    events.length = 0;
+    await ensureSettingsUI(secondViz);
+    await ensureSettingsUI(null);
+    assert.deepEqual(events, [['setVisualization', secondViz], ['setVisualization', null]]);
   });
 
   // Test 2: SettingsUI has _wireControls with no error handling gaps
@@ -86,10 +144,7 @@ test('Slider Responsiveness Architecture', async (t) => {
       'silhouette-x-offset-slider',
       'silhouette-y-offset-slider',
       'silhouette-grayscale-slider',
-      'silhouette-opacity-slider',
-      'topology-repulsion-a-slider',
-      'topology-repulsion-b-slider',
-      'topology-repulsion-x-slider'
+      'silhouette-opacity-slider'
     ];
     
     // Count how many manual addEventListener calls there are for each control
@@ -136,9 +191,6 @@ test('Slider Responsiveness Architecture', async (t) => {
     
     assert.ok(code.includes('setChargeStrength'), 'Has setChargeStrength method');
     assert.ok(code.includes('setLinkStrength'), 'Has setLinkStrength method');
-    assert.ok(code.includes('setTopologyRepulsionA'), 'Has setTopologyRepulsionA method');
-    assert.ok(code.includes('setTopologyRepulsionB'), 'Has setTopologyRepulsionB method');
-    assert.ok(code.includes('setTopologyRepulsionX'), 'Has setTopologyRepulsionX method');
   });
 
   // Test 9: Settings are stored and onChange callback is used
@@ -160,8 +212,5 @@ test('Slider Responsiveness Architecture', async (t) => {
     assert.ok(code.includes('setChargeStrength(-settings.charge)'), 'Charge applied (negated for D3)');
     assert.ok(code.includes('setLinkStrength(settings.linkStrength)'), 'Link strength applied');
     assert.ok(code.includes('setSilhouetteSize(settings.silhouetteSizePercent)'), 'Silhouette size applied');
-    assert.ok(code.includes('setTopologyRepulsionA'), 'Topology A applied');
-    assert.ok(code.includes('setTopologyRepulsionB'), 'Topology B applied');
-    assert.ok(code.includes('setTopologyRepulsionX'), 'Topology X applied');
   });
 });

@@ -156,9 +156,6 @@ test('Transform Argument Bug Fix - Slider vs Toggle Handling', async (t) => {
       { name: 'charge', transform: v => parseInt(v), value: '300', expected: 300 },
       { name: 'linkStrength', transform: v => parseFloat(v) / 1000, value: '500', expected: 0.5 },
       { name: 'edgeThickness', transform: v => parseFloat(v), value: '2.5', expected: 2.5 },
-      { name: 'topologyRepulsionA', transform: v => parseFloat(v), value: '5.5', expected: 5.5 },
-      { name: 'topologyRepulsionB', transform: v => parseFloat(v), value: '2', expected: 2 },
-      { name: 'topologyRepulsionX', transform: v => parseInt(v), value: '100', expected: 100 },
       { name: 'silhouetteSizePercent', transform: v => parseInt(v), value: '150', expected: 150 },
       { name: 'silhouetteOpacity', transform: v => parseFloat(v) / 100, value: '75', expected: 0.75 },
     ];

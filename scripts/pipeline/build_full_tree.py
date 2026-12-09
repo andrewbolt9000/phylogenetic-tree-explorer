@@ -79,6 +79,7 @@ def build_node_records(
     tree_sha256: str,
     node_registry: dict,
     edge_registry: dict,
+    source_namespace: str = "tt6",
 ) -> list[dict]:
     node_lookup = {
         entry["source_key"]: entry["persistent_id"]
@@ -111,7 +112,9 @@ def build_node_records(
         parse_result.nodes.items(),
         key=lambda item: item[0],
     ):
-        source_key = node_source_key(tree_sha256, structural_path)
+        source_key = node_source_key(
+            tree_sha256, structural_path, source_namespace
+        )
         if source_key not in node_lookup:
             raise BuildFullTreeError(f"node registry missing source key: {source_key}")
         incoming = None if not structural_path else incoming_edge_lookup.get(source_key)
@@ -151,7 +154,11 @@ def build_node_records(
                         "sourceRecordId": parsed_node.path_text,
                         "providerRelease": "unverified",
                         "method": "lexical_newick_full_tree_node",
-                        "notes": f"Exact TT6 source node: {source_key}",
+                        "notes": (
+                            f"Exact TT6 source node: {source_key}"
+                            if source_namespace == "tt6"
+                            else f"Exact TimeTree source node: {source_key}"
+                        ),
                     }
                 ]
             },
@@ -171,6 +178,7 @@ def build_edge_records(
     tree_sha256: str,
     node_registry: dict,
     edge_registry: dict,
+    source_namespace: str = "tt6",
 ) -> list[dict]:
     node_lookup = {
         entry["source_key"]: entry["persistent_id"]
@@ -189,9 +197,15 @@ def build_edge_records(
     seen_source_keys = set()
     endpoint_pairs = set()
     for parsed_edge in parse_result.edges:
-        parent_key = node_source_key(tree_sha256, parsed_edge.parent_path)
-        child_key = node_source_key(tree_sha256, parsed_edge.child_path)
-        source_key = edge_source_key(tree_sha256, parent_key, child_key)
+        parent_key = node_source_key(
+            tree_sha256, parsed_edge.parent_path, source_namespace
+        )
+        child_key = node_source_key(
+            tree_sha256, parsed_edge.child_path, source_namespace
+        )
+        source_key = edge_source_key(
+            tree_sha256, parent_key, child_key, source_namespace
+        )
         if source_key in seen_source_keys:
             raise BuildFullTreeError(f"duplicate parsed edge: {source_key}")
         seen_source_keys.add(source_key)
@@ -239,7 +253,11 @@ def build_edge_records(
                         ),
                         "providerRelease": "unverified",
                         "method": "lexical_newick_full_tree_edge",
-                        "notes": f"Exact TT6 source edge: {source_key}",
+                        "notes": (
+                            f"Exact TT6 source edge: {source_key}"
+                            if source_namespace == "tt6"
+                            else f"Exact TimeTree source edge: {source_key}"
+                        ),
                     }
                 ]
             },
@@ -270,6 +288,7 @@ def build_tip_metrics(
     tree_sha256: str,
     node_registry: dict,
     source_name: str = "TT6_Tetrapods_tip_metrics.csv",
+    source_namespace: str = "tt6",
 ) -> list[dict]:
     csv_path = Path(csv_path)
     terminal_by_label = {}
@@ -284,7 +303,9 @@ def build_tip_metrics(
             raise BuildFullTreeError(
                 f"ambiguous duplicate source terminal label: {parsed_node.label!r}"
             )
-        source_key = node_source_key(tree_sha256, parsed_node.path)
+        source_key = node_source_key(
+            tree_sha256, parsed_node.path, source_namespace
+        )
         terminal_by_label[parsed_node.label] = source_key
 
     node_lookup = {
@@ -365,6 +386,11 @@ def validate_normalized_artifacts(
     edges: list[dict],
     metrics: list[dict],
     require_pinned_counts: bool = True,
+    expected_node_count: Optional[int] = None,
+    expected_edge_count: Optional[int] = None,
+    expected_terminal_count: Optional[int] = None,
+    expected_internal_count: Optional[int] = None,
+    expected_metric_count: Optional[int] = None,
 ) -> dict:
     node_ids = [record["persistent_id"] for record in nodes]
     edge_ids = [record["persistent_id"] for record in edges]
@@ -374,23 +400,39 @@ def validate_normalized_artifacts(
         raise BuildFullTreeError("duplicate persistent edge IDs")
 
     if require_pinned_counts:
-        if len(nodes) != 49671:
-            raise BuildFullTreeError(f"expected 49671 nodes, got {len(nodes)}")
-        if len(edges) != 49670:
-            raise BuildFullTreeError(f"expected 49670 edges, got {len(edges)}")
-        if len(metrics) != 24916:
-            raise BuildFullTreeError(f"expected 24916 metrics, got {len(metrics)}")
+        if expected_node_count is None:
+            expected_node_count = 49671
+        if expected_edge_count is None:
+            expected_edge_count = 49670
+        if expected_metric_count is None:
+            expected_metric_count = 24916
+        if len(nodes) != expected_node_count:
+            raise BuildFullTreeError(
+                f"expected {expected_node_count} nodes, got {len(nodes)}"
+            )
+        if len(edges) != expected_edge_count:
+            raise BuildFullTreeError(
+                f"expected {expected_edge_count} edges, got {len(edges)}"
+            )
+        if len(metrics) != expected_metric_count:
+            raise BuildFullTreeError(
+                f"expected {expected_metric_count} metrics, got {len(metrics)}"
+            )
 
     terminal_count = sum(record["node_type"] == "terminal" for record in nodes)
     internal_count = sum(record["node_type"] == "internal" for record in nodes)
     if require_pinned_counts:
-        if terminal_count != 24916:
+        if expected_terminal_count is None:
+            expected_terminal_count = 24916
+        if terminal_count != expected_terminal_count:
             raise BuildFullTreeError(
-                f"expected 24916 terminal nodes, got {terminal_count}"
+                f"expected {expected_terminal_count} terminal nodes, got {terminal_count}"
             )
-        if internal_count != 24755:
+        if expected_internal_count is None:
+            expected_internal_count = 24755
+        if internal_count != expected_internal_count:
             raise BuildFullTreeError(
-                f"expected 24755 internal nodes, got {internal_count}"
+                f"expected {expected_internal_count} internal nodes, got {internal_count}"
             )
 
     roots = [record for record in nodes if record["structural_source_path"] == "root"]
@@ -471,10 +513,14 @@ def validate_normalized_artifacts(
         raise BuildFullTreeError("duplicate metric terminal IDs")
     if set(metric_terminal_ids) - terminal_ids:
         raise BuildFullTreeError("metric attached to a non-terminal")
-    if require_pinned_counts and len(metric_terminal_ids) != 24916:
-        raise BuildFullTreeError(
-            f"expected 24916 metric records, got {len(metric_terminal_ids)}"
-        )
+    if require_pinned_counts:
+        if expected_metric_count is None:
+            expected_metric_count = 24916
+        if len(metric_terminal_ids) != expected_metric_count:
+            raise BuildFullTreeError(
+                f"expected {expected_metric_count} metric records, "
+                f"got {len(metric_terminal_ids)}"
+            )
 
     return {
         "node_count": len(nodes),
@@ -796,6 +842,13 @@ def build_full_tree(
     registry_dir: str | Path,
     output_dir: str | Path,
     tree_sha256: str = TT6_TETRAPODS_SHA256,
+    source_namespace: str = "tt6",
+    hypothesis_id: Optional[str] = None,
+    expected_node_count: Optional[int] = None,
+    expected_edge_count: Optional[int] = None,
+    expected_terminal_count: Optional[int] = None,
+    expected_internal_count: Optional[int] = None,
+    expected_metric_count: Optional[int] = None,
 ) -> dict:
     source_path = Path(source_path)
     metrics_path = Path(metrics_path)
@@ -814,6 +867,7 @@ def build_full_tree(
         registry_dir / "edges.json",
         tree_sha256,
         parse_result,
+        source_namespace,
     )
 
     nodes = build_node_records(
@@ -821,12 +875,14 @@ def build_full_tree(
         tree_sha256,
         node_registry,
         edge_registry,
+        source_namespace,
     )
     edges = build_edge_records(
         parse_result,
         tree_sha256,
         node_registry,
         edge_registry,
+        source_namespace,
     )
     metrics = build_tip_metrics(
         metrics_path,
@@ -834,6 +890,7 @@ def build_full_tree(
         tree_sha256,
         node_registry,
         source_name=metrics_path.name,
+        source_namespace=source_namespace,
     )
 
     counts = validate_normalized_artifacts(
@@ -843,7 +900,22 @@ def build_full_tree(
         metrics,
         require_pinned_counts=(
             tree_sha256 == TT6_TETRAPODS_SHA256
+            or any(
+                count is not None
+                for count in (
+                    expected_node_count,
+                    expected_edge_count,
+                    expected_terminal_count,
+                    expected_internal_count,
+                    expected_metric_count,
+                )
+            )
         ),
+        expected_node_count=expected_node_count,
+        expected_edge_count=expected_edge_count,
+        expected_terminal_count=expected_terminal_count,
+        expected_internal_count=expected_internal_count,
+        expected_metric_count=expected_metric_count,
     )
 
     node_document = {
@@ -861,6 +933,10 @@ def build_full_tree(
         "source_sha256": tree_sha256,
         "entries": metrics,
     }
+    if hypothesis_id is not None:
+        node_document["hypothesis_id"] = hypothesis_id
+        edge_document["hypothesis_id"] = hypothesis_id
+        metric_document["hypothesis_id"] = hypothesis_id
     _atomic_publish(
         output_dir,
         {
@@ -896,6 +972,17 @@ def _argument_parser() -> argparse.ArgumentParser:
         "--tree-sha256",
         default=TT6_TETRAPODS_SHA256,
     )
+    parser.add_argument(
+        "--source-namespace",
+        default="tt6",
+        help="independent source namespace used for node and edge source keys",
+    )
+    parser.add_argument("--hypothesis-id", default=None)
+    parser.add_argument("--expected-node-count", type=int, default=None)
+    parser.add_argument("--expected-edge-count", type=int, default=None)
+    parser.add_argument("--expected-terminal-count", type=int, default=None)
+    parser.add_argument("--expected-internal-count", type=int, default=None)
+    parser.add_argument("--expected-metric-count", type=int, default=None)
     return parser
 
 
@@ -908,6 +995,13 @@ def main(argv: Optional[list[str]] = None) -> int:
             args.registry_dir,
             args.output_dir,
             args.tree_sha256,
+            args.source_namespace,
+            args.hypothesis_id,
+            args.expected_node_count,
+            args.expected_edge_count,
+            args.expected_terminal_count,
+            args.expected_internal_count,
+            args.expected_metric_count,
         )
     except (BuildFullTreeError, RegistryError, OSError) as error:
         print(f"full-tree build error: {error}", file=sys.stderr)

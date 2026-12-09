@@ -234,3 +234,76 @@ def test_pinned_tt6_build(tmp_path):
     assert counts["internal_count"] == 24755
     assert counts["edge_count"] == 49670
     assert counts["metric_count"] == 24916
+
+
+def test_gymnosperms_build_is_separate_and_stable(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    source = root / "data/time_tree_raw_data/TT6_Gymnosperms.nwk"
+    metrics = root / "data/time_tree_raw_data/TT6_Gymnosperms_tip_metrics.csv"
+    checksum = registry.sha256_file(source)
+    registry_dir = tmp_path / "gymnosperms-registry"
+
+    nodes, edges = registry.initialize_registries(
+        source,
+        registry_dir,
+        checksum,
+        source_namespace="tt6-gymnosperms",
+        expected_nodes=2004,
+        expected_edges=2003,
+    )
+
+    output_a = tmp_path / "gymnosperms-a"
+    output_b = tmp_path / "gymnosperms-b"
+    counts_a = full_tree.build_full_tree(
+        source,
+        metrics,
+        registry_dir,
+        output_a,
+        checksum,
+        source_namespace="tt6-gymnosperms",
+        hypothesis_id="pe:phylogeny-hypothesis:11111111-1111-4111-8111-111111111111",
+        expected_node_count=2004,
+        expected_edge_count=2003,
+        expected_terminal_count=1003,
+        expected_internal_count=1001,
+        expected_metric_count=1003,
+    )
+    counts_b = full_tree.build_full_tree(
+        source,
+        metrics,
+        registry_dir,
+        output_b,
+        checksum,
+        source_namespace="tt6-gymnosperms",
+        hypothesis_id="pe:phylogeny-hypothesis:11111111-1111-4111-8111-111111111111",
+        expected_node_count=2004,
+        expected_edge_count=2003,
+        expected_terminal_count=1003,
+        expected_internal_count=1001,
+        expected_metric_count=1003,
+    )
+
+    assert counts_a == counts_b
+    assert counts_a["node_count"] == 2004
+    assert counts_a["terminal_count"] == 1003
+    assert counts_a["internal_count"] == 1001
+    assert counts_a["edge_count"] == 2003
+    assert counts_a["metric_count"] == 1003
+    for filename in ("nodes.json", "edges.json", "tip-metrics.json"):
+        assert (output_a / filename).read_bytes() == (output_b / filename).read_bytes()
+
+    tetrapod_root = Path(__file__).resolve().parents[1]
+    tetrapod_checksum = registry.sha256_file(
+        tetrapod_root / "data/time_tree_raw_data/TT6_Tetrapods.nwk"
+    )
+    assert checksum != tetrapod_checksum
+    node_ids = {entry["persistent_id"] for entry in nodes["entries"]}
+    tetrapod_nodes = json.loads(
+        (tetrapod_root / "data/full-tree/registry/nodes.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    tetrapod_ids = {
+        entry["persistent_id"] for entry in tetrapod_nodes["entries"]
+    }
+    assert node_ids.isdisjoint(tetrapod_ids)

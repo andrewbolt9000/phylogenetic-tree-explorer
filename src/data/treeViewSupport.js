@@ -14,6 +14,16 @@ const OFFICIAL_PHYLOGENY_POLICIES = Object.freeze([
     hypothesisId: 'phylo_working_314',
     datasetId: 'working-314',
   }),
+  Object.freeze({
+    policyId: 'official:taxonomy-filtered-tetrapod-tt6',
+    hypothesisId: 'phylo_tetrapods_col_filtered_tt6',
+    datasetId: 'taxonomy-filtered-tetrapod-tt6',
+  }),
+  Object.freeze({
+    policyId: 'official:working-314-pruned',
+    hypothesisId: 'phylo_working_314_pruned',
+    datasetId: 'working-314-pruned',
+  }),
 ]);
 
 export function getViewProductSupport(view) {

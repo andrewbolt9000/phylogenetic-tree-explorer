@@ -10,6 +10,7 @@ import { GraphBuilder } from '../graph/PhyloGraph.js';
 import { TreeVisibilityState } from '../graph/TreeVisibilityState.js';
 import { TreeDisplayProjection } from '../graph/TreeDisplayProjection.js';
 import { TreeManipulation } from './TreeManipulation.js';
+import { resolveModifierAction } from './modifierAction.js';
 
 /**
  * Helper to create a test graph
@@ -168,6 +169,25 @@ function createMockClickEvent(shiftKey = false, altKey = false, metaKey = false,
     stopPropagation: () => {}
   };
 }
+
+test('click routing agrees with modifier indicator resolution and preserves precedence', () => {
+  const { graph } = createSimpleTestGraph();
+  const manipulation = new TreeManipulation(graph, new TreeVisibilityState(graph), null);
+  let action = null;
+  manipulation.handleCommandClick = () => { action = 'command'; };
+  manipulation._handleShiftClick = () => { action = 'shift'; };
+  manipulation._handleAltClick = () => { action = 'alt'; };
+  for (const keys of [
+    {}, { shiftKey: true }, { ctrlKey: true }, { metaKey: true },
+    { altKey: true }, { metaKey: true, shiftKey: true },
+  ]) {
+    action = null;
+    manipulation.handleNodeClick({ id: 'n1' }, {
+      ...keys, preventDefault() {}, stopPropagation() {},
+    });
+    assert.equal(action, resolveModifierAction(keys)?.action || null);
+  }
+});
 
 test('compressed endpoint interactions materialize canonical path and keep revealed leaves linked', async (t) => {
   const nodes = [

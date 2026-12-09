@@ -357,6 +357,47 @@ export function buildPhylogenyLandingCandidates({
   return uniqueByNode([...cladeCandidates, ...terminalCandidates]);
 }
 
+export function buildFilteredTetrapodLandingCandidates({
+  hypothesis = null,
+  taxonomy = null,
+  correspondenceIndex = null,
+} = {}) {
+  const records = correspondenceIndex?.records || [];
+  const taxonById = new Map(
+    (taxonomy?.taxonomy || []).map(taxon => [taxon.id, taxon])
+  );
+  const nodeById = new Map(
+    (hypothesis?.nodes || []).map(node => [node.id, node])
+  );
+  return uniqueByNode(records
+    .filter(record =>
+      record.status === 'accepted' &&
+      record.relationship_type === 'terminal_representation'
+    )
+    .map(record => {
+      const node = nodeById.get(record.phylogenyNodeId);
+      const taxon = taxonById.get(node?.taxonId);
+      if (!node || !taxon) return null;
+      return {
+        nodeId: node.id,
+        nodeType: 'terminal',
+        scientificName: taxon.scientificName,
+        rank: 'species',
+        identifiers: [
+          {
+            provider: 'col_base',
+            type: 'provider-source-record-id',
+            value: record.provenance?.providerRecordId,
+          },
+        ].filter(item => item.value),
+        provenance: record.provenance || null,
+        evidence: [record],
+        placementId: record.taxonomyPlacementId,
+      };
+    })
+    .filter(Boolean));
+}
+
 export function buildTaxonomyLandingCandidates(searchResults = []) {
   return uniqueByNode(searchResults
     .filter(result =>
@@ -393,11 +434,34 @@ export function derivePhylogenySelection({
   hypothesis,
   terminalClassifications,
   correspondenceEvidence,
+  taxonomyData = null,
+  correspondenceIndex = null,
   providerKey = 'col_base',
 }) {
   const node = hypothesis?.nodes?.find(item => item.id === nodeId);
   if (!node) return null;
   if (node.type === 'terminal') {
+    if (taxonomyData && /^tax_col_/.test(node.taxonId || '')) {
+      const taxon = taxonomyData[node.taxonId];
+      const correspondence = (correspondenceIndex?.records || [])
+        .find(record => record.phylogenyNodeId === node.id);
+      return {
+        nodeId,
+        nodeType: 'terminal',
+        scientificName: taxon?.scientificName || node.original_name?.replaceAll('_', ' ') || null,
+        rank: 'species',
+        identifiers: correspondence?.provenance?.providerRecordId
+          ? [{
+              provider: 'col_base',
+              type: 'provider-source-record-id',
+              value: correspondence.provenance.providerRecordId,
+            }]
+          : [],
+        synonyms: [],
+        placementId: correspondence?.taxonomyPlacementId || null,
+        provenance: correspondence?.provenance || null,
+      };
+    }
     const classification =
       terminalClassifications?.terminals?.[node.taxonId];
     const source = classification?.sources?.[providerKey];

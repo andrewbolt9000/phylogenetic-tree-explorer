@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   representativeCircleGeometry,
+  resolveDirectThenRepresentative,
   selectDescendantRepresentatives,
   supportsDescendantRepresentatives,
 } from './DescendantRepresentativeSelector.js';
@@ -18,6 +19,32 @@ function candidate(placementId, branchId, extra = {}) {
     ...extra,
   };
 }
+
+test('direct artwork wins and representative fallback requires eligible descendants', () => {
+  const candidates = [candidate('descendant', 'branch')];
+  assert.deepEqual(resolveDirectThenRepresentative({
+    ancestorId: 'target',
+    directImage: { silhouetteUrl: 'direct.svg' },
+    candidates,
+  }), {
+    role: 'direct',
+    representatives: [],
+    directImage: { silhouetteUrl: 'direct.svg' },
+  });
+  const fallback = resolveDirectThenRepresentative({
+    ancestorId: 'target',
+    directImage: null,
+    candidates,
+  });
+  assert.equal(fallback.role, 'representative');
+  assert.deepEqual(fallback.representatives.map(item => item.placementId), ['descendant']);
+
+  assert.deepEqual(selectDescendantRepresentatives({
+    ancestorId: 'terminal',
+    descendantPlacementIds: new Set(),
+    candidates,
+  }), []);
+});
 
 test('only verified, valid, redistributable candidates are eligible', () => {
   const candidates = [

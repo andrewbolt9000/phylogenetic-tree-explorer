@@ -5,6 +5,7 @@ export class ProgressiveTaxonomyGraph {
     this.hypothesisId = component.componentId;
     this.nodeMap = new Map();
     this.edgeMap = new Map();
+    this.pendingChildren = new Map();
     this.samplingPlans = new Map();
     this.addNode(component.root);
   }
@@ -25,14 +26,14 @@ export class ProgressiveTaxonomyGraph {
     if (copy.parentId && this.nodeMap.has(copy.parentId)) {
       const siblings = this.edgeMap.get(copy.parentId);
       if (!siblings.includes(copy.id)) siblings.push(copy.id);
-    }
-    for (const [possibleParentId, possibleParent] of this.nodeMap) {
-      if (possibleParentId !== copy.id &&
-          possibleParent.parentId === copy.id &&
-          !this.edgeMap.get(copy.id).includes(possibleParentId)) {
-        this.edgeMap.get(copy.id).push(possibleParentId);
+    } else if (copy.parentId) {
+      if (!this.pendingChildren.has(copy.parentId)) {
+        this.pendingChildren.set(copy.parentId, []);
       }
+      this.pendingChildren.get(copy.parentId).push(copy.id);
     }
+    this.edgeMap.get(copy.id).push(...(this.pendingChildren.get(copy.id) || []));
+    this.pendingChildren.delete(copy.id);
     return copy;
   }
 

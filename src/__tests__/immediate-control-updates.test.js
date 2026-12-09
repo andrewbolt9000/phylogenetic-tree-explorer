@@ -79,24 +79,6 @@ test('Immediate Control Updates Without Node Dragging', async (t) => {
       'setLinkStrength should reheat simulation');
   });
 
-  await t.test('Topology repulsion setter updates force and reheats', () => {
-    const vizCode = fs.readFileSync('./src/visualization/forceDirectedVisualization.js', 'utf-8');
-    
-    // Verify topology setter calls _updateTopologyRepulsion
-    assert.match(vizCode, /setTopologyRepulsionA[\s\S]*?_updateTopologyRepulsion\(\)/,
-      'setTopologyRepulsionA should call _updateTopologyRepulsion');
-    
-    assert.match(vizCode, /setTopologyRepulsionB[\s\S]*?_updateTopologyRepulsion\(\)/,
-      'setTopologyRepulsionB should call _updateTopologyRepulsion');
-    
-    assert.match(vizCode, /setTopologyRepulsionX[\s\S]*?_updateTopologyRepulsion\(\)/,
-      'setTopologyRepulsionX should call _updateTopologyRepulsion');
-    
-    // Verify _updateTopologyRepulsion reheats simulation
-    assert.match(vizCode, /_updateTopologyRepulsion[\s\S]*?\.alpha\([\s\S]*?\.restart\(\)/,
-      '_updateTopologyRepulsion should reheat simulation');
-  });
-
   await t.test('Silhouette controls are NOT manually wired in HTML', () => {
     const htmlCode = fs.readFileSync('./index.html', 'utf-8');
     

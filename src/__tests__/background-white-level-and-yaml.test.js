@@ -7,6 +7,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'fs';
 import { VisualizationSettings } from '../settings/VisualizationSettings.js';
 
 /**
@@ -54,27 +55,30 @@ test('Background White Level - Values are clamped to 0-100 range', async (t) => 
 });
 
 /**
- * Test 3: Edge thickness schema range reconciliation (0.5-11)
+ * Test 3: Edge thickness schema range (0.5-32)
  */
-test('Edge Thickness - Schema maximum reconciled to 11', async (t) => {
+test('Edge Thickness - Schema range is 0.5 to 32', async (t) => {
   const schema = VisualizationSettings.getSchema();
   const defaults = VisualizationSettings.getDefaults();
   
   assert.ok(schema.edgeThickness, 'edgeThickness should exist in schema');
   assert.equal(schema.edgeThickness.type, 'number', 'should be number type');
   assert.equal(schema.edgeThickness.min, 0.5, 'min should be 0.5');
-  assert.equal(schema.edgeThickness.max, 11, 'max should be 11 (not 3)');
+  assert.equal(schema.edgeThickness.max, 32, 'max should be 32');
   assert.equal(defaults.edgeThickness, 1.5, 'default should remain 1.5');
 });
 
 /**
- * Test 4: Edge thickness accepts value 11 (from repository YAML)
+ * Test 4: Edge thickness accepts values across its range, including the
+ * previously documented value 11 and the current maximum 32
  */
-test('Edge Thickness - Value 11 is accepted and not clamped', async (t) => {
+test('Edge Thickness - Values up to the maximum are accepted and not clamped', async (t) => {
   const settings = new VisualizationSettings();
   
   settings.setSetting('edgeThickness', 11);
   assert.equal(settings.getSettings().edgeThickness, 11, 'Should accept edge thickness 11');
+  settings.setSetting('edgeThickness', 32);
+  assert.equal(settings.getSettings().edgeThickness, 32, 'Should accept the maximum, 32');
 });
 
 /**
@@ -94,13 +98,13 @@ test('YAML Export - Includes backgroundWhiteLevel setting', async (t) => {
 /**
  * Test 6: YAML export has correct edge thickness range comment
  */
-test('YAML Export - Edge thickness comment shows 0.5-11 range', async (t) => {
+test('YAML Export - Edge thickness comment shows 0.5..32 range', async (t) => {
   const settings = new VisualizationSettings();
   const yaml = settings.toYAML();
   
   const edgeLine = yaml.split('\n').find(line => line.startsWith('edgeThickness:'));
   assert.ok(edgeLine, 'Should have edgeThickness line');
-  assert.ok(edgeLine.includes('0.5-11'), 'Comment should show 0.5-11 range (not 0.5-3)');
+  assert.ok(edgeLine.includes('range 0.5..32'), 'Comment should show the 0.5..32 range');
 });
 
 /**
@@ -129,7 +133,7 @@ test('YAML Validation - Validation clamps out-of-range values correctly', async 
   settings.setSetting('backgroundWhiteLevel', 25);
   settings.setSetting('edgeThickness', 2.0);
   
-  // Create YAML with out-of-range edgeThickness (will be clamped to 11)
+  // Create YAML with out-of-range edgeThickness (will be clamped to 32)
   const yamlWithOversized = `
 backgroundWhiteLevel: 50
 edgeThickness: 999
@@ -145,8 +149,8 @@ charge: 400
       validated[key] = settings.validateSetting(key, value);
     }
     
-    // edgeThickness should be clamped to 11
-    assert.equal(validated.edgeThickness, 11, 'edgeThickness 999 should be clamped to 11');
+    // edgeThickness should be clamped to 32
+    assert.equal(validated.edgeThickness, 32, 'edgeThickness 999 should be clamped to 32');
     assert.equal(validated.backgroundWhiteLevel, 50, 'backgroundWhiteLevel should remain 50');
     assert.equal(validated.charge, 400, 'charge should remain 400');
     
@@ -157,7 +161,7 @@ charge: 400
     
     // Verify all were applied
     assert.equal(afterSettings.backgroundWhiteLevel, 50, 'After apply: backgroundWhiteLevel should be 50');
-    assert.equal(afterSettings.edgeThickness, 11, 'After apply: edgeThickness should be clamped to 11');
+    assert.equal(afterSettings.edgeThickness, 32, 'After apply: edgeThickness should be clamped to 32');
     assert.equal(afterSettings.charge, 400, 'After apply: charge should be 400');
   } catch (error) {
     assert.fail(`YAML validation should work: ${error.message}`);
@@ -188,11 +192,15 @@ test('YAML Application - updateSettings applies all settings atomically', async 
 /**
  * Test 10: HTML slider max value for edge thickness
  */
-test('HTML Controls - Edge thickness slider should have max=11', async (t) => {
-  // Note: This test checks the schema max, which the HTML control should respect
-  // Actual HTML max attribute is checked manually or via browser testing
+test('HTML Controls - Edge thickness slider range matches the schema', async (t) => {
   const schema = VisualizationSettings.getSchema();
-  assert.equal(schema.edgeThickness.max, 11, 'Schema max should be 11 for HTML slider compatibility');
+  const html = fs.readFileSync('./index.html', 'utf-8');
+  const slider = html.match(/<input[^>]*id="edge-thickness-slider"[^>]*>/);
+  assert.ok(slider, 'edge-thickness-slider should exist in index.html');
+  assert.equal(Number(slider[0].match(/\smin="([^"]+)"/)?.[1]), schema.edgeThickness.min,
+    'Slider min should equal the schema min');
+  assert.equal(Number(slider[0].match(/\smax="([^"]+)"/)?.[1]), schema.edgeThickness.max,
+    'Slider max should equal the schema max (32)');
 });
 
 /**

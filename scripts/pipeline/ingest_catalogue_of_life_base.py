@@ -22,6 +22,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable, Optional
 
+try:
+    if __package__:
+        from ..source_record_locator import iter_physical_tsv_records
+    else:
+        from source_record_locator import iter_physical_tsv_records
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from source_record_locator import iter_physical_tsv_records
+
 
 csv.field_size_limit(sys.maxsize)
 
@@ -248,33 +257,39 @@ def read_source_manifest(source_dir: Path) -> tuple[dict, list[dict]]:
 
 
 def inspect_tsv(path: Path) -> tuple[list[str], int, int]:
-    with path.open("r", encoding="utf-8", newline="") as source:
-        reader = csv.reader(source, delimiter="\t", quotechar='"')
-        try:
-            header = next(reader)
-        except StopIteration:
+    with path.open("rb") as source:
+        raw_header = source.readline()
+        if not raw_header:
             return [], 0, 0
-        record_count = 0
-        malformed_count = 0
-        for row in reader:
-            record_count += 1
-            if len(row) != len(header):
-                malformed_count += 1
+        header = raw_header.rstrip(b"\r\n").decode("utf-8").split("\t")
+    record_count = 0
+    malformed_count = 0
+    id_field = "col:ID" if "col:ID" in header else ""
+    for record in iter_physical_tsv_records(
+        path,
+        id_field=id_field,
+        expected_header=header,
+    ):
+        record_count += 1
+        if len(record.raw_fields) != len(header):
+            malformed_count += 1
     return header, record_count, malformed_count
 
 
 def stream_tsv(path: Path):
-    with path.open("r", encoding="utf-8", newline="") as source:
-        for line_number, line in enumerate(source, start=1):
-            if line_number == 1:
-                parsed_header = next(csv.reader([line], delimiter="\t", quotechar='"'))
-                yield 1, parsed_header, None
-                continue
-            parsed = next(
-                csv.reader([line], delimiter="\t", quotechar='"'),
-                [],
-            )
-            yield line_number, None, parsed
+    with path.open("rb") as source:
+        raw_header = source.readline()
+        if not raw_header:
+            return
+        header = raw_header.rstrip(b"\r\n").decode("utf-8").split("\t")
+    yield 1, header, None
+    id_field = "col:ID" if "col:ID" in header else ""
+    for record in iter_physical_tsv_records(
+        path,
+        id_field=id_field,
+        expected_header=header,
+    ):
+        yield record.physical_line_number, None, record.raw_fields
 
 
 def _required_text(value: str | None) -> bool:
@@ -602,42 +617,33 @@ def ingest_catalogue_of_life_base(
 
     def valid_rows(source_table: str, retain_malformed: bool = True):
         path = source_dir / source_table
-        with path.open("r", encoding="utf-8", newline="") as source:
-            reader = csv.reader(source, delimiter="\t", quotechar='"')
-            try:
-                header = next(reader)
-            except StopIteration:
+        with path.open("rb") as source:
+            raw_header = source.readline()
+            if not raw_header:
                 return
-            table_headers[source_table] = header
-            data_rows = 0
-            previous_line = reader.line_num
-            for row in reader:
-                start_line = previous_line + 1
-                end_line = reader.line_num
-                source_line = start_line
-                previous_line = end_line
-                data_rows += 1
-                if len(row) != len(header):
-                    if retain_malformed:
-                        raw_line = ""
-                        with path.open("r", encoding="utf-8", newline="") as raw_source:
-                            raw_lines = []
-                            for raw_line_number, raw_source_line in enumerate(raw_source, start=1):
-                                if start_line <= raw_line_number <= end_line:
-                                    raw_lines.append(raw_source_line.rstrip("\r\n"))
-                                if raw_line_number > end_line:
-                                    break
-                            raw_line = "\n".join(raw_lines)
-                        append_malformed(
-                            source_table,
-                            source_line,
-                            raw_line,
-                            row,
-                            len(header),
-                        )
-                    continue
-                yield source_line, dict(zip(header, row))
-            table_counts[source_table] = data_rows
+            header = raw_header.rstrip(b"\r\n").decode("utf-8").split("\t")
+        table_headers[source_table] = header
+        id_field = "col:ID" if "col:ID" in header else ""
+        data_rows = 0
+        for record in iter_physical_tsv_records(
+            path,
+            id_field=id_field,
+            expected_header=header,
+        ):
+            data_rows += 1
+            row = record.raw_fields
+            if len(row) != len(header):
+                if retain_malformed:
+                    append_malformed(
+                        source_table,
+                        record.physical_line_number,
+                        record.raw_bytes.decode("utf-8", errors="replace").rstrip("\r\n"),
+                        row,
+                        len(header),
+                    )
+                continue
+            yield record.physical_line_number, dict(zip(header, row))
+        table_counts[source_table] = data_rows
 
     # NameUsage identifiers and compact indexes.
     nu_identifier_path = index_dir / "nameusage-identifiers.jsonl.gz"

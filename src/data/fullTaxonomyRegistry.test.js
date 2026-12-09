@@ -64,7 +64,7 @@ function build() {
   ], { cwd: root, stdio: 'pipe' });
 }
 
-test('full-registry builder smoke-ingests CoL, MDD, AviList, and Reptile records', async () => {
+test('full-registry builder smoke-ingests CoL, MDD, AviList, and Reptile records', async t => {
   build();
   const manifest = JSON.parse(readFileSync(join(output, 'manifest.json'), 'utf8'));
   const audit = JSON.parse(readFileSync(join(output, 'audit.json'), 'utf8'));
@@ -100,15 +100,26 @@ test('full-registry builder smoke-ingests CoL, MDD, AviList, and Reptile records
     nameUsages: usages,
     externalIdentifiers: [],
   }));
+  // Validate against the schema's own contract: its declared required properties, and
+  // no undeclared ones (additionalProperties is false). The schema also declares optional
+  // provenance properties (classificationReleaseId, sourceLocator, sourceParentResolution)
+  // that the compact CoL registry builders emit but this older full-registry builder does
+  // not. They are not required, so their absence is not a validation failure; it is
+  // reported below instead of being hidden or invented.
   const placementItem = placementSchema.properties.placements.items;
+  assert.ok(Array.isArray(placementItem.required) && placementItem.required.length > 0,
+    'the placement schema declares its required properties');
   assert.doesNotThrow(() =>
     new SchemaValidator({
       type: 'object',
-      required: Object.keys(placementItem.properties),
+      required: placementItem.required,
       properties: placementItem.properties,
       additionalProperties: placementItem.additionalProperties,
     }).validate(placements[0])
   );
+  const omittedOptional = Object.keys(placementItem.properties)
+    .filter(key => !placementItem.required.includes(key) && !(key in placements[0]));
+  t.diagnostic(`optional placement properties not emitted by this builder: ${omittedOptional.join(', ') || 'none'}`);
 });
 
 test('quick full-registry rebuild is byte-equivalent', async () => {

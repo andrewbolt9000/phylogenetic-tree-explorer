@@ -52,9 +52,11 @@ else:
 
 csv.field_size_limit(sys.maxsize)
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = ROOT / "data/taxonomy-registry-tetrapod-multi-source-v1"
+DEFAULT_OUTPUT = ROOT / "data/taxonomy-registry-tetrapod-multi-source-v1-col-parser-repair-hybrid-identity-v1"
+DEFAULT_IDENTITY_SOURCE = ROOT / "data/taxonomy-registry-tetrapod-multi-source-v1"
 FIXED_CREATED_AT = "2026-12-01T00:00:00Z"
-BUILDER_VERSION = "multi-source-tetrapod-registry-builder-v1"
+BUILDER_VERSION = "multi-source-tetrapod-registry-builder-v3-col-parser-repair-hybrid-identity"
+IDENTITY_POLICY_VERSION = "cladovision-hybrid-source-identity-v1"
 SCHEMA_VERSION = "1.0"
 TETRAPOD_CLASSES = {"Mammalia", "Aves", "Reptilia", "Amphibia"}
 COL_BOUNDARY_IDS = {"6224G", "V2", "RP", "PH", "9CK8W"}  # class roots + Tetrapoda
@@ -100,6 +102,14 @@ def canonical_hash(value: dict | list | str) -> str:
         value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
     ).encode("utf-8")
     return hashlib.sha256(data).hexdigest()
+
+
+def display_path(path: Path) -> str:
+    resolved = path.resolve()
+    try:
+        return str(resolved.relative_to(ROOT))
+    except ValueError:
+        return str(resolved)
 
 
 def norm_name(value: str | None) -> str:
@@ -198,9 +208,210 @@ def setup_index(path: Path) -> sqlite3.Connection:
         );
         CREATE INDEX IF NOT EXISTS match_name ON match_index(name_key);
         CREATE INDEX IF NOT EXISTS match_external ON match_index(external_key);
+        CREATE TABLE IF NOT EXISTS prior_identity (
+          source_snapshot_id TEXT NOT NULL,
+          source_file TEXT NOT NULL,
+          record_ordinal INTEGER NOT NULL,
+          record_hash TEXT NOT NULL,
+          source_occurrence_id TEXT NOT NULL,
+          usage_id TEXT NOT NULL,
+          concept_id TEXT,
+          placement_id TEXT NOT NULL,
+          PRIMARY KEY (
+            source_snapshot_id, source_file, record_ordinal, record_hash
+          )
+        );
+        CREATE TABLE IF NOT EXISTS allocated_identity (
+          kind TEXT NOT NULL,
+          identity_id TEXT NOT NULL,
+          occurrence_id TEXT NOT NULL,
+          PRIMARY KEY (kind, identity_id)
+        );
         """
     )
     return connection
+
+
+def _read_package_component(package: Path, manifest: dict, component_path: str):
+    component = next(
+        (
+            item for item in manifest.get("components", [])
+            if item.get("path") == component_path
+        ),
+        None,
+    )
+    if component is None:
+        raise ValueError(f"prior package manifest is missing {component_path}")
+    path = package / component_path
+    if (
+        not path.is_file()
+        or path.stat().st_size != component.get("sizeBytes")
+        or sha256_file(path) != component.get("sha256")
+    ):
+        raise ValueError(f"prior package component failed integrity checks: {component_path}")
+    with gzip.open(path, "rt", encoding="utf-8") as source:
+        for line in source:
+            if line.strip():
+                yield json.loads(line)
+
+
+def load_prior_identities(connection: sqlite3.Connection, package: Path) -> int:
+    """Load prior IDs keyed only by complete source identity evidence."""
+    manifest_path = package / "manifest.json"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"prior identity package is missing manifest: {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS prior_occurrences (
+          id TEXT PRIMARY KEY,
+          source_snapshot_id TEXT NOT NULL,
+          source_file TEXT NOT NULL,
+          record_ordinal INTEGER NOT NULL,
+          record_hash TEXT NOT NULL,
+          usage_id TEXT,
+          concept_id TEXT,
+          placement_id TEXT
+        )
+        """
+    )
+    connection.execute("DELETE FROM prior_occurrences")
+    connection.execute("DELETE FROM prior_identity")
+    for source_key in SOURCE_DEFINITIONS:
+        prefix = f"components/{source_key}/"
+        for record in _read_package_component(
+            package, manifest, prefix + "source-records.jsonl.gz"
+        ):
+            coordinate = record.get("coordinate") or {}
+            if coordinate.get("kind") not in {"byte_range", "xlsx_row"}:
+                raise ValueError("prior source record has unsupported coordinates")
+            connection.execute(
+                """
+                INSERT INTO prior_occurrences
+                (id, source_snapshot_id, source_file, record_ordinal, record_hash)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    record["id"],
+                    record["sourceSnapshotId"],
+                    record["sourceFile"],
+                    record["recordOrdinal"],
+                    record["sourceRecordSha256"],
+                ),
+            )
+        for record in _read_package_component(
+            package, manifest, prefix + "name-usages.jsonl.gz"
+        ):
+            connection.execute(
+                "UPDATE prior_occurrences SET usage_id = ? WHERE id = ?",
+                (record["id"], record["sourceRecordOccurrenceId"]),
+            )
+        for record in _read_package_component(
+            package, manifest, prefix + "concepts.jsonl.gz"
+        ):
+            connection.execute(
+                "UPDATE prior_occurrences SET concept_id = ? WHERE id = ?",
+                (record["id"], record["sourceRecordOccurrenceId"]),
+            )
+        for record in _read_package_component(
+            package, manifest, prefix + "placements.jsonl.gz"
+        ):
+            connection.execute(
+                "UPDATE prior_occurrences SET placement_id = ? WHERE id = ?",
+                (record["id"], record["sourceRecordOccurrenceId"]),
+            )
+    connection.execute(
+        """
+        INSERT OR REPLACE INTO prior_identity
+        SELECT source_snapshot_id, source_file, record_ordinal, record_hash,
+               id, usage_id, concept_id, placement_id
+        FROM prior_occurrences
+        WHERE usage_id IS NOT NULL AND placement_id IS NOT NULL
+        """
+    )
+    incomplete = connection.execute(
+        """
+        SELECT COUNT(*) FROM prior_occurrences
+        WHERE usage_id IS NULL OR placement_id IS NULL
+        """
+    ).fetchone()[0]
+    if incomplete:
+        raise ValueError(
+            f"prior identity package contains {incomplete} source records "
+            "without usage or placement references"
+        )
+    return connection.execute("SELECT COUNT(*) FROM prior_identity").fetchone()[0]
+
+
+def identity_ids(
+    connection: sqlite3.Connection,
+    manifest: dict,
+    source_file: str,
+    ordinal: int,
+    record_hash: str,
+    locator_occurrence_id: str,
+    *,
+    needs_concept: bool,
+) -> dict:
+    prior = connection.execute(
+        """
+        SELECT source_occurrence_id, usage_id, concept_id, placement_id
+        FROM prior_identity
+        WHERE source_snapshot_id = ? AND source_file = ?
+          AND record_ordinal = ? AND record_hash = ?
+        """,
+        (manifest["snapshotId"], source_file, ordinal, record_hash),
+    ).fetchone()
+    preserve = prior is not None and (not needs_concept or prior[2] is not None)
+    if preserve:
+        occurrence_id, usage_id, concept_id, placement_id = prior
+    else:
+        occurrence_id = deterministic_uuid(
+            "source-occurrence",
+            f"{BUILDER_VERSION}:{manifest['snapshotId']}:{source_file}:"
+            f"{ordinal}:{record_hash}",
+        )
+        usage_id = deterministic_uuid(
+            "name-usage", f"{BUILDER_VERSION}:{occurrence_id}"
+        )
+        concept_id = (
+            deterministic_uuid("taxon", f"{BUILDER_VERSION}:{occurrence_id}")
+            if needs_concept
+            else None
+        )
+        placement_id = deterministic_uuid(
+            "classification-placement", f"{BUILDER_VERSION}:{occurrence_id}"
+        )
+
+    identities = {
+        "source-occurrence": occurrence_id,
+        "name-usage": usage_id,
+        "taxon": concept_id,
+        "classification-placement": placement_id,
+    }
+    for kind, identity_id in identities.items():
+        if identity_id is None:
+            continue
+        previous = connection.execute(
+            "SELECT occurrence_id FROM allocated_identity "
+            "WHERE kind = ? AND identity_id = ?",
+            (kind, identity_id),
+        ).fetchone()
+        if previous is not None and previous[0] != occurrence_id:
+            raise ValueError(f"duplicate {kind} identity allocated: {identity_id}")
+        connection.execute(
+            "INSERT OR IGNORE INTO allocated_identity VALUES (?, ?, ?)",
+            (kind, identity_id, occurrence_id),
+        )
+    return {
+        "sourceOccurrenceId": occurrence_id,
+        "nameUsageId": usage_id,
+        "conceptId": concept_id,
+        "placementId": placement_id,
+        "migrationCategory": "preserved" if preserve else (
+            "review_required" if prior is not None else "new_or_migrated"
+        ),
+    }
 
 
 def add_match_index(
@@ -248,6 +459,7 @@ def write_checkpoint(
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     data = {
         "builderVersion": BUILDER_VERSION,
+        "identityPolicyVersion": IDENTITY_POLICY_VERSION,
         "source": source_key,
         "components": {
             kind: {
@@ -270,7 +482,27 @@ def write_checkpoint(
 
 def source_checkpoint_complete(checkpoint_dir: Path, source_key: str) -> bool:
     path = checkpoint_dir / f"{source_key}.complete.json"
-    return path.is_file()
+    if not path.is_file():
+        return False
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if (
+        data.get("builderVersion") != BUILDER_VERSION
+        or data.get("identityPolicyVersion") != IDENTITY_POLICY_VERSION
+    ):
+        raise RuntimeError(
+            f"checkpoint is from a different builder or identity policy: {path}"
+        )
+    for component in data.get("components", {}).values():
+        component_path = Path(component["path"])
+        if (
+            not component_path.is_file()
+            or component_path.stat().st_size != component["sizeBytes"]
+            or sha256_file(component_path) != component["sha256"]
+        ):
+            raise RuntimeError(
+                f"checkpoint component failed integrity checks: {component_path}"
+            )
+    return True
 
 
 def reset_incomplete_source(
@@ -305,46 +537,11 @@ def selected_col_record(row: dict) -> bool:
 
 
 def iter_col_source_records(path: Path):
-    """Yield logical CoL records plus physically recoverable boundary rows."""
-    found_boundaries = set()
+    """Yield every CoL physical data row with a consistent logical ordinal."""
     for record in iter_delimited_records(
         path, delimiter="\t", id_field="col:ID"
     ):
-        if record.provider_record_id in COL_BOUNDARY_IDS:
-            found_boundaries.add(record.provider_record_id)
         yield record
-
-    missing = COL_BOUNDARY_IDS - found_boundaries
-    if not missing:
-        return
-
-    with path.open("rb") as source:
-        raw_header = source.readline()
-        header = next(csv.reader([raw_header.decode("utf-8")], delimiter="\t"))
-        offset = len(raw_header)
-        for record_ordinal, raw_line in enumerate(source, start=1):
-            row = next(csv.reader(
-                [raw_line.decode("utf-8").rstrip("\r\n")],
-                delimiter="\t",
-            ))
-            fields = dict(zip(header, row))
-            provider_id = fields.get("col:ID")
-            if (
-                provider_id in missing
-                and len(row) == len(header)
-                and fields.get("col:status") == "accepted"
-            ):
-                yield ParsedSourceRecord(
-                    record_ordinal=record_ordinal + 1,
-                    provider_record_id=provider_id,
-                    fields=fields,
-                    raw_fields=row,
-                    header=header,
-                    byte_offset=offset,
-                    byte_length=len(raw_line),
-                    raw_bytes=raw_line,
-                )
-            offset += len(raw_line)
 
 
 def emit_col_base(
@@ -385,20 +582,18 @@ def emit_col_base(
         )
         selected.add(record.record_ordinal)
         provider_id = row.get("col:ID") or None
-        usage_id = deterministic_uuid(
-            "name-usage", f"{BUILDER_VERSION}:{locator['recordOccurrenceId']}"
+        identities = identity_ids(
+            connection,
+            manifest,
+            definition["sourceFile"],
+            record.record_ordinal,
+            locator["sourceRecordSha256"],
+            locator["recordOccurrenceId"],
+            needs_concept=row.get("col:status") == "accepted",
         )
-        concept_id = (
-            deterministic_uuid(
-                "taxon", f"{BUILDER_VERSION}:{locator['recordOccurrenceId']}"
-            )
-            if row.get("col:status") == "accepted"
-            else None
-        )
-        placement_id = deterministic_uuid(
-            "classification-placement",
-            f"{BUILDER_VERSION}:{locator['recordOccurrenceId']}",
-        )
+        usage_id = identities["nameUsageId"]
+        concept_id = identities["conceptId"]
+        placement_id = identities["placementId"]
         if provider_id is not None:
             accepted_by_provider.setdefault(provider_id, [])
             by_provider_occurrence.setdefault(provider_id, []).append(
@@ -421,6 +616,7 @@ def emit_col_base(
             concept_id,
             placement_id,
             row.get("col:status") or "<empty>",
+            identities["sourceOccurrenceId"],
         )
 
     writers = create_writers(staging, key)
@@ -439,7 +635,14 @@ def emit_col_base(
             )
             occurrence_id = locator["recordOccurrenceId"]
             indexed = local_index[occurrence_id]
-            provider_id, usage_id, concept_id, placement_id, source_status = indexed
+            (
+                provider_id,
+                usage_id,
+                concept_id,
+                placement_id,
+                source_status,
+                occurrence_id,
+            ) = indexed
             if provider_id != record.provider_record_id:
                 continue
             accepted_target = row.get("col:parentID") if source_status == "synonym" else None
@@ -745,22 +948,25 @@ def emit_non_col(
         local_definition = dict(definition)
         local_definition["sourceFile"] = source_file
         local_definition["table"] = source_table
-        occurrence_id = source_occurrence_id(
+        locator_occurrence_id = source_occurrence_id(
             manifest["snapshotId"], source_file, record_ordinal
         )
-        usage_id = deterministic_uuid(
-            "name-usage", f"{BUILDER_VERSION}:{occurrence_id}"
+        identities = identity_ids(
+            connection,
+            manifest,
+            source_file,
+            record_ordinal,
+            record_hash,
+            locator_occurrence_id,
+            needs_concept=source_status not in {"synonym", "ambiguous synonym"},
         )
-        placement_id = deterministic_uuid(
-            "classification-placement",
-            f"{BUILDER_VERSION}:{occurrence_id}",
-        )
+        occurrence_id = identities["sourceOccurrenceId"]
+        usage_id = identities["nameUsageId"]
+        placement_id = identities["placementId"]
         concept_id = (
             target_concept_id
             if source_status in {"synonym", "ambiguous synonym"}
-            else deterministic_uuid(
-                "taxon", f"{BUILDER_VERSION}:{occurrence_id}"
-            )
+            else identities["conceptId"]
         )
         writers["source_records"].write(source_record(
             local_definition,
@@ -927,9 +1133,15 @@ def emit_non_col(
                 occurrence_id = source_occurrence_id(
                     manifest["snapshotId"], species_path.name, record.record_ordinal
                 )
-                concept_id = deterministic_uuid(
-                    "taxon", f"{BUILDER_VERSION}:{occurrence_id}"
-                )
+                concept_id = identity_ids(
+                    connection,
+                    manifest,
+                    species_path.name,
+                    record.record_ordinal,
+                    record.record_hash,
+                    occurrence_id,
+                    needs_concept=True,
+                )["conceptId"]
                 species_ids[provider_id] = concept_id
                 emit(
                     record.record_ordinal,
@@ -1417,7 +1629,12 @@ def component_provider_from_path(path: str) -> str:
     return "reconciliation"
 
 
-def build_registry(output: Path, *, resume: bool = False) -> dict:
+def build_registry(
+    output: Path,
+    *,
+    resume: bool = False,
+    identity_source: Path | None = None,
+) -> dict:
     output = output.resolve()
     if output.exists():
         raise FileExistsError(f"registry output already exists: {output}")
@@ -1433,14 +1650,57 @@ def build_registry(output: Path, *, resume: bool = False) -> dict:
         raise RuntimeError(
             f"staging directory already exists: {staging}; inspect or use --resume"
         )
-    if not staging.exists():
+    created_staging = not staging.exists()
+    if created_staging:
         staging.mkdir()
+    identity_source_manifest_hash = (
+        sha256_file(identity_source.resolve() / "manifest.json")
+        if identity_source is not None
+        else None
+    )
+    build_configuration = {
+        "builderVersion": BUILDER_VERSION,
+        "identityPolicyVersion": IDENTITY_POLICY_VERSION,
+        "identitySource": (
+            str(identity_source.resolve())
+            if identity_source is not None
+            else None
+        ),
+        "identitySourceManifestSha256": identity_source_manifest_hash,
+        "sourceManifestSha256": {
+            key: sha256_file(ROOT / definition["manifest"])
+            for key, definition in sorted(SOURCE_DEFINITIONS.items())
+        },
+    }
+    configuration_path = staging / "build-configuration.json"
+    if created_staging:
+        configuration_path.write_text(
+            json.dumps(build_configuration, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+    else:
+        if not resume or not configuration_path.is_file():
+            raise RuntimeError(
+                f"staging has no matching build configuration; refusing resume: {staging}"
+            )
+        existing_configuration = json.loads(
+            configuration_path.read_text(encoding="utf-8")
+        )
+        if existing_configuration != build_configuration:
+            raise RuntimeError(
+                f"staging configuration differs from requested inputs: {staging}"
+            )
     checkpoint_dir = staging / "checkpoints"
     database_path = staging / "build-index.sqlite"
     connection = setup_index(database_path)
     counters = Counter()
     started = time.monotonic()
     try:
+        identity_source_count = (
+            load_prior_identities(connection, identity_source.resolve())
+            if identity_source is not None
+            else 0
+        )
         emit_col_base(staging, checkpoint_dir, connection, counters)
         emit_non_col(staging, checkpoint_dir, connection, counters, "mdd")
         emit_non_col(staging, checkpoint_dir, connection, counters, "avilist")
@@ -1537,6 +1797,31 @@ def build_registry(output: Path, *, resume: bool = False) -> dict:
         },
         "provenance": {
             "builder": BUILDER_VERSION,
+            "identityPolicy": {
+                "version": IDENTITY_POLICY_VERSION,
+                "preservedFromPackage": (
+                    display_path(identity_source)
+                    if identity_source is not None
+                    else None
+                ),
+                "priorBuilderVersion": (
+                    json.loads((identity_source / "manifest.json").read_text(
+                        encoding="utf-8"
+                    )).get("provenance", {}).get("builder")
+                    if identity_source is not None
+                    else None
+                ),
+                "matchingCriteria": [
+                    "sourceSnapshotId",
+                    "sourceFile",
+                    "recordOrdinal",
+                    "sourceRecordSha256",
+                ],
+                "fallback": (
+                    "new versioned IDs for incomplete, unmatched, or ambiguous evidence"
+                ),
+                "priorIdentityRecordCount": identity_source_count,
+            },
             "scope": "complete retained CoL Base tetrapod, MDD, AviList, and Reptile Database",
             "sources": [
                 {
@@ -1570,6 +1855,8 @@ def build_registry(output: Path, *, resume: bool = False) -> dict:
     audit = {
         "schemaVersion": SCHEMA_VERSION,
         "builderVersion": BUILDER_VERSION,
+        "identityPolicyVersion": IDENTITY_POLICY_VERSION,
+        "priorIdentityRecordCount": identity_source_count,
         "registrySnapshotId": registry_snapshot_id,
         "counts": reproducible_counts(staging, components),
         "components": [
@@ -1608,6 +1895,7 @@ def build_registry(output: Path, *, resume: bool = False) -> dict:
         "manifest": manifest,
         "audit": audit,
         "output": output,
+        "identitySource": identity_source,
     }
 
 
@@ -1615,19 +1903,34 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument(
+        "--identity-source",
+        type=Path,
+        default=DEFAULT_IDENTITY_SOURCE if DEFAULT_IDENTITY_SOURCE.is_dir() else None,
+        help="read-only previous registry used for evidence-qualified identity preservation",
+    )
+    parser.add_argument(
         "--resume",
         action="store_true",
         help="resume a fixed staging directory after verified source checkpoints",
     )
     args = parser.parse_args()
     try:
-        result = build_registry(args.output, resume=args.resume)
-    except (FileExistsError, RuntimeError, OSError) as error:
+        result = build_registry(
+            args.output,
+            resume=args.resume,
+            identity_source=args.identity_source,
+        )
+    except (FileExistsError, RuntimeError, OSError, ValueError) as error:
         print(str(error), file=sys.stderr)
         raise SystemExit(1) from error
     print(json.dumps({
         "staging": str(result["staging"]),
         "output": str(result["output"]),
+        "identitySource": (
+            str(result["identitySource"])
+            if result["identitySource"] is not None
+            else None
+        ),
         "audit": result["audit"],
         "nextStep": "validate staging, then atomically publish",
     }, indent=2, sort_keys=True))

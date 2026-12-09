@@ -47,6 +47,7 @@ class ParsedSourceRecord:
     byte_offset: int
     byte_length: int
     raw_bytes: bytes
+    physical_line_number: int | None = None
 
     @property
     def record_hash(self) -> str:
@@ -82,17 +83,66 @@ def iter_tsv_records(
     yield from iter_delimited_records(path, delimiter="\t", id_field=id_field)
 
 
+def iter_physical_tsv_records(
+    path: Path,
+    *,
+    id_field: str,
+    expected_header: list[str] | None = None,
+) -> Iterator[ParsedSourceRecord]:
+    """Parse literal TSV physical lines without CSV quote interpretation.
+
+    Header line 1 is excluded from the data ordinal. The first data line has
+    record_ordinal=1, including malformed and semantically invalid rows.
+    """
+    with path.open("rb") as source:
+        raw_header = source.readline()
+        if not raw_header:
+            raise SourceLocatorError(f"missing TSV header: {path}")
+        header_bytes = raw_header.rstrip(b"\r\n")
+        try:
+            header = header_bytes.decode("utf-8").split("\t")
+        except UnicodeDecodeError as error:
+            raise SourceLocatorError(f"TSV header is not UTF-8: {path}") from error
+        if expected_header is not None and header != expected_header:
+            raise SourceLocatorError(
+                f"TSV header mismatch: {path}: expected {expected_header!r}, got {header!r}"
+            )
+        byte_offset = len(raw_header)
+        for physical_line_number, raw_line in enumerate(source, start=2):
+            byte_length = len(raw_line)
+            content = raw_line.rstrip(b"\r\n")
+            row = content.decode("utf-8").split("\t")
+            record_ordinal = physical_line_number - 1
+            fields = dict(zip(header, row)) if len(row) == len(header) else {}
+            yield ParsedSourceRecord(
+                record_ordinal=record_ordinal,
+                provider_record_id=(
+                    fields.get(id_field) or None
+                    if len(row) == len(header)
+                    else None
+                ),
+                fields=fields,
+                raw_fields=row,
+                header=header,
+                byte_offset=byte_offset,
+                byte_length=byte_length,
+                raw_bytes=raw_line,
+                physical_line_number=physical_line_number,
+            )
+            byte_offset += byte_length
+
+
 def iter_delimited_records(
     path: Path,
     *,
     delimiter: str,
     id_field: str,
 ) -> Iterator[ParsedSourceRecord]:
-    """Stream logical TSV records with exact byte ranges.
+    if delimiter == "\t":
+        yield from iter_physical_tsv_records(path, id_field=id_field)
+        return
 
-    csv.reader consumes physical lines from TrackingBinaryLines, so quoted
-    embedded newlines remain inside one logical record and the byte end is exact.
-    """
+    """Stream non-TSV delimited records with exact byte ranges."""
 
     with path.open("rb") as source:
         lines = TrackingBinaryLines(source)
