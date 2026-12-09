@@ -1,0 +1,6722 @@
+{
+  "environment": {
+    "node": "v22.23.4",
+    "v8": "12.4.254.21-node.57",
+    "platform": "Darwin 24.6.0 x64",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "logicalCpus": 8,
+    "memoryGiB": 8,
+    "d3Force": "3.0.1",
+    "execArgv": [
+      "--expose-gc"
+    ],
+    "gcExposed": true,
+    "seed": 20261208,
+    "quick": false
+  },
+  "modes": [
+    "ticks",
+    "ops",
+    "dynamic",
+    "profile"
+  ],
+  "sizes": [
+    189,
+    1001,
+    5001
+  ],
+  "scenarios": [
+    "force",
+    "cartesian",
+    "radial",
+    "temporal",
+    "locks",
+    "chains",
+    "mixed"
+  ],
+  "ticks": [
+    {
+      "scenario": "force",
+      "size": 189,
+      "structure": {
+        "nodes": 189,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 13.055,
+        "lockSetupMs": 0.072
+      },
+      "warmTicks": 300,
+      "measuredTicks": 500,
+      "tick": {
+        "n": 500,
+        "mean": 2.068,
+        "median": 1.293,
+        "p95": 4.543,
+        "p99": 12.404,
+        "min": 1.011,
+        "max": 93.912
+      },
+      "forcesTotal": {
+        "n": 500,
+        "mean": 1.914,
+        "median": 1.148,
+        "p95": 4.329,
+        "p99": 12.23,
+        "min": 0.931,
+        "max": 93.772
+      },
+      "forces": {
+        "charge": {
+          "n": 500,
+          "mean": 1.352,
+          "median": 0.782,
+          "p95": 2.612,
+          "p99": 10.98,
+          "min": 0.652,
+          "max": 90.464
+        },
+        "collide": {
+          "n": 500,
+          "mean": 0.555,
+          "median": 0.298,
+          "p95": 0.991,
+          "p99": 6.391,
+          "min": 0.267,
+          "max": 32.802
+        },
+        "link": {
+          "n": 500,
+          "mean": 0.007,
+          "median": 0.006,
+          "p95": 0.007,
+          "p99": 0.01,
+          "min": 0.005,
+          "max": 0.192
+        }
+      },
+      "engineOverhead": {
+        "n": 500,
+        "mean": 0.155,
+        "median": 0.094,
+        "p95": 0.34,
+        "p99": 0.944,
+        "min": 0.077,
+        "max": 7.267
+      },
+      "gc": {
+        "count": 121,
+        "totalMs": 119.407,
+        "maxMs": 30.967,
+        "byKind": {
+          "minor": {
+            "count": 120,
+            "totalMs": 118.53020489215851
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 0.8763720095157623
+          }
+        },
+        "perTick": 0.242,
+        "msPerTick": 0.239
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "cartesian",
+      "size": 189,
+      "structure": {
+        "nodes": 189,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 12.643,
+        "lockSetupMs": 0.002
+      },
+      "warmTicks": 300,
+      "measuredTicks": 500,
+      "tick": {
+        "n": 500,
+        "mean": 2.678,
+        "median": 1.508,
+        "p95": 8.69,
+        "p99": 16.367,
+        "min": 1.17,
+        "max": 63.399
+      },
+      "forcesTotal": {
+        "n": 500,
+        "mean": 2.504,
+        "median": 1.349,
+        "p95": 8.556,
+        "p99": 16.219,
+        "min": 1.079,
+        "max": 63.244
+      },
+      "forces": {
+        "charge": {
+          "n": 500,
+          "mean": 1.85,
+          "median": 0.931,
+          "p95": 6.888,
+          "p99": 14.602,
+          "min": 0.77,
+          "max": 62.442
+        },
+        "collide": {
+          "n": 500,
+          "mean": 0.633,
+          "median": 0.347,
+          "p95": 1.198,
+          "p99": 7.22,
+          "min": 0.303,
+          "max": 15.064
+        },
+        "link": {
+          "n": 500,
+          "mean": 0.021,
+          "median": 0.006,
+          "p95": 0.007,
+          "p99": 0.025,
+          "min": 0.005,
+          "max": 7.224
+        }
+      },
+      "engineOverhead": {
+        "n": 500,
+        "mean": 0.174,
+        "median": 0.119,
+        "p95": 0.34,
+        "p99": 0.901,
+        "min": 0.09,
+        "max": 5.367
+      },
+      "gc": {
+        "count": 63,
+        "totalMs": 70.456,
+        "maxMs": 16.117,
+        "byKind": {
+          "minor": {
+            "count": 63,
+            "totalMs": 70.45630699396133
+          }
+        },
+        "perTick": 0.126,
+        "msPerTick": 0.141
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "radial",
+      "size": 189,
+      "structure": {
+        "nodes": 189,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 3.79,
+        "lockSetupMs": 0.002
+      },
+      "warmTicks": 300,
+      "measuredTicks": 500,
+      "tick": {
+        "n": 500,
+        "mean": 3.348,
+        "median": 1.835,
+        "p95": 13.258,
+        "p99": 21.573,
+        "min": 1.241,
+        "max": 33.66
+      },
+      "forcesTotal": {
+        "n": 500,
+        "mean": 2.745,
+        "median": 1.505,
+        "p95": 11.019,
+        "p99": 18.591,
+        "min": 1.043,
+        "max": 33.169
+      },
+      "forces": {
+        "charge": {
+          "n": 500,
+          "mean": 1.906,
+          "median": 1.007,
+          "p95": 6.963,
+          "p99": 16.732,
+          "min": 0.753,
+          "max": 24.055
+        },
+        "collide": {
+          "n": 500,
+          "mean": 0.832,
+          "median": 0.366,
+          "p95": 2.2,
+          "p99": 10.415,
+          "min": 0.284,
+          "max": 31.397
+        },
+        "link": {
+          "n": 500,
+          "mean": 0.008,
+          "median": 0.006,
+          "p95": 0.008,
+          "p99": 0.051,
+          "min": 0.005,
+          "max": 0.162
+        }
+      },
+      "engineOverhead": {
+        "n": 500,
+        "mean": 0.602,
+        "median": 0.263,
+        "p95": 1.127,
+        "p99": 10.16,
+        "min": 0.196,
+        "max": 20.011
+      },
+      "gc": {
+        "count": 68,
+        "totalMs": 60.029,
+        "maxMs": 6.235,
+        "byKind": {
+          "minor": {
+            "count": 68,
+            "totalMs": 60.02905121445656
+          }
+        },
+        "perTick": 0.136,
+        "msPerTick": 0.12
+      },
+      "correctness": {
+        "maxPositionResidual": 1.1368683772161603e-13,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "temporal",
+      "size": 189,
+      "structure": {
+        "nodes": 189,
+        "edges": 188,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 48.533,
+        "lockSetupMs": 0.002
+      },
+      "warmTicks": 300,
+      "measuredTicks": 500,
+      "tick": {
+        "n": 500,
+        "mean": 3.419,
+        "median": 1.805,
+        "p95": 12.554,
+        "p99": 17.387,
+        "min": 1.356,
+        "max": 65.194
+      },
+      "forcesTotal": {
+        "n": 500,
+        "mean": 2.498,
+        "median": 1.335,
+        "p95": 10.717,
+        "p99": 15.826,
+        "min": 1.028,
+        "max": 57.544
+      },
+      "forces": {
+        "charge": {
+          "n": 500,
+          "mean": 1.755,
+          "median": 0.9,
+          "p95": 8.965,
+          "p99": 12.928,
+          "min": 0.725,
+          "max": 33.669
+        },
+        "collide": {
+          "n": 500,
+          "mean": 0.743,
+          "median": 0.358,
+          "p95": 1.091,
+          "p99": 10.506,
+          "min": 0.301,
+          "max": 26.118
+        }
+      },
+      "engineOverhead": {
+        "n": 500,
+        "mean": 0.921,
+        "median": 0.404,
+        "p95": 2.674,
+        "p99": 11.046,
+        "min": 0.322,
+        "max": 33.795
+      },
+      "gc": {
+        "count": 66,
+        "totalMs": 58.352,
+        "maxMs": 11.936,
+        "byKind": {
+          "minor": {
+            "count": 66,
+            "totalMs": 58.35218095779419
+          }
+        },
+        "perTick": 0.132,
+        "msPerTick": 0.117
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 2.842170943040401e-14,
+        "maxEdgeVelocityResidual": 6.832141690000965e-16,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "locks",
+      "size": 189,
+      "structure": {
+        "nodes": 189,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 12,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 2.788,
+        "lockSetupMs": 6.237
+      },
+      "warmTicks": 300,
+      "measuredTicks": 500,
+      "tick": {
+        "n": 500,
+        "mean": 4.421,
+        "median": 2.105,
+        "p95": 15.467,
+        "p99": 33.547,
+        "min": 1.103,
+        "max": 137.072
+      },
+      "forcesTotal": {
+        "n": 500,
+        "mean": 4.008,
+        "median": 1.881,
+        "p95": 14.436,
+        "p99": 30.605,
+        "min": 1.001,
+        "max": 136.939
+      },
+      "forces": {
+        "charge": {
+          "n": 500,
+          "mean": 2.714,
+          "median": 1.255,
+          "p95": 12.582,
+          "p99": 24.57,
+          "min": 0.717,
+          "max": 42.832
+        },
+        "collide": {
+          "n": 500,
+          "mean": 1.28,
+          "median": 0.479,
+          "p95": 2.353,
+          "p99": 15.063,
+          "min": 0.276,
+          "max": 129.024
+        },
+        "link": {
+          "n": 500,
+          "mean": 0.014,
+          "median": 0.006,
+          "p95": 0.018,
+          "p99": 0.195,
+          "min": 0.005,
+          "max": 1.47
+        }
+      },
+      "engineOverhead": {
+        "n": 500,
+        "mean": 0.413,
+        "median": 0.129,
+        "p95": 0.741,
+        "p99": 4.917,
+        "min": 0.084,
+        "max": 31.821
+      },
+      "gc": {
+        "count": 64,
+        "totalMs": 95.045,
+        "maxMs": 23.805,
+        "byKind": {
+          "minor": {
+            "count": 64,
+            "totalMs": 95.04472896456718
+          }
+        },
+        "perTick": 0.128,
+        "msPerTick": 0.19
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "chains",
+      "size": 189,
+      "structure": {
+        "nodes": 189,
+        "edges": 188,
+        "chains": 4,
+        "chainLinks": 16,
+        "longestChain": 4,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 4,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 17.454,
+        "lockSetupMs": 174.964
+      },
+      "warmTicks": 300,
+      "measuredTicks": 500,
+      "tick": {
+        "n": 500,
+        "mean": 4.341,
+        "median": 2.015,
+        "p95": 15.738,
+        "p99": 38.346,
+        "min": 1.564,
+        "max": 90.973
+      },
+      "forcesTotal": {
+        "n": 500,
+        "mean": 2.661,
+        "median": 1.265,
+        "p95": 9.706,
+        "p99": 26.904,
+        "min": 1.034,
+        "max": 73.402
+      },
+      "forces": {
+        "charge": {
+          "n": 500,
+          "mean": 1.72,
+          "median": 0.863,
+          "p95": 5.27,
+          "p99": 17.351,
+          "min": 0.733,
+          "max": 37.447
+        },
+        "collide": {
+          "n": 500,
+          "mean": 0.941,
+          "median": 0.335,
+          "p95": 1.418,
+          "p99": 12.825,
+          "min": 0.299,
+          "max": 57.035
+        }
+      },
+      "engineOverhead": {
+        "n": 500,
+        "mean": 1.68,
+        "median": 0.688,
+        "p95": 5.272,
+        "p99": 18.714,
+        "min": 0.52,
+        "max": 46.457
+      },
+      "gc": {
+        "count": 72,
+        "totalMs": 62.527,
+        "maxMs": 11.866,
+        "byKind": {
+          "minor": {
+            "count": 72,
+            "totalMs": 62.52661406993866
+          }
+        },
+        "perTick": 0.144,
+        "msPerTick": 0.125
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 5.151434834260726e-13,
+        "maxEdgeVelocityResidual": 2.406552799042969e-18,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "mixed",
+      "size": 189,
+      "structure": {
+        "nodes": 189,
+        "edges": 37,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 4,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 6.401,
+        "lockSetupMs": 9.101
+      },
+      "warmTicks": 300,
+      "measuredTicks": 500,
+      "tick": {
+        "n": 500,
+        "mean": 4.045,
+        "median": 2.161,
+        "p95": 14.926,
+        "p99": 26.492,
+        "min": 1.514,
+        "max": 94.46
+      },
+      "forcesTotal": {
+        "n": 500,
+        "mean": 2.672,
+        "median": 1.396,
+        "p95": 10.752,
+        "p99": 18.886,
+        "min": 1.038,
+        "max": 89.417
+      },
+      "forces": {
+        "charge": {
+          "n": 500,
+          "mean": 1.782,
+          "median": 0.931,
+          "p95": 3.716,
+          "p99": 14.962,
+          "min": 0.742,
+          "max": 88.263
+        },
+        "collide": {
+          "n": 500,
+          "mean": 0.883,
+          "median": 0.357,
+          "p95": 1.921,
+          "p99": 12.902,
+          "min": 0.291,
+          "max": 17.374
+        },
+        "link": {
+          "n": 500,
+          "mean": 0.008,
+          "median": 0.005,
+          "p95": 0.009,
+          "p99": 0.058,
+          "min": 0.005,
+          "max": 0.431
+        }
+      },
+      "engineOverhead": {
+        "n": 500,
+        "mean": 1.373,
+        "median": 0.61,
+        "p95": 4.286,
+        "p99": 14.4,
+        "min": 0.476,
+        "max": 25.435
+      },
+      "gc": {
+        "count": 75,
+        "totalMs": 186.728,
+        "maxMs": 30.334,
+        "byKind": {
+          "minor": {
+            "count": 74,
+            "totalMs": 165.57199773192406
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 21.15583300590515
+          }
+        },
+        "perTick": 0.15,
+        "msPerTick": 0.373
+      },
+      "correctness": {
+        "maxPositionResidual": 1.1368683772161603e-13,
+        "maxEdgeLengthResidual": 1.4814816040598089e-12,
+        "maxEdgeVelocityResidual": 4.525365589504715e-19,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "force",
+      "size": 1001,
+      "structure": {
+        "nodes": 1001,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 18.585,
+        "lockSetupMs": 0.001
+      },
+      "warmTicks": 100,
+      "measuredTicks": 200,
+      "tick": {
+        "n": 200,
+        "mean": 29.587,
+        "median": 16.391,
+        "p95": 85.9,
+        "p99": 227.734,
+        "min": 9.337,
+        "max": 314.63
+      },
+      "forcesTotal": {
+        "n": 200,
+        "mean": 27.978,
+        "median": 15.418,
+        "p95": 70.17,
+        "p99": 216.17,
+        "min": 8.712,
+        "max": 311.622
+      },
+      "forces": {
+        "charge": {
+          "n": 200,
+          "mean": 22.004,
+          "median": 11.049,
+          "p95": 58.603,
+          "p99": 148.609,
+          "min": 6.101,
+          "max": 302.967
+        },
+        "collide": {
+          "n": 200,
+          "mean": 5.873,
+          "median": 3.076,
+          "p95": 17.836,
+          "p99": 39.658,
+          "min": 1.891,
+          "max": 65.774
+        },
+        "link": {
+          "n": 200,
+          "mean": 0.101,
+          "median": 0.035,
+          "p95": 0.211,
+          "p99": 1.797,
+          "min": 0.031,
+          "max": 3.398
+        }
+      },
+      "engineOverhead": {
+        "n": 200,
+        "mean": 1.608,
+        "median": 0.754,
+        "p95": 4.118,
+        "p99": 18.468,
+        "min": 0.501,
+        "max": 25.442
+      },
+      "gc": {
+        "count": 182,
+        "totalMs": 550.331,
+        "maxMs": 187.453,
+        "byKind": {
+          "minor": {
+            "count": 181,
+            "totalMs": 547.6381962001324
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 2.692701995372772
+          }
+        },
+        "perTick": 0.91,
+        "msPerTick": 2.752
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "cartesian",
+      "size": 1001,
+      "structure": {
+        "nodes": 1001,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 16.345,
+        "lockSetupMs": 0.002
+      },
+      "warmTicks": 100,
+      "measuredTicks": 200,
+      "tick": {
+        "n": 200,
+        "mean": 27.555,
+        "median": 22.561,
+        "p95": 62.904,
+        "p99": 100.219,
+        "min": 11.207,
+        "max": 111.047
+      },
+      "forcesTotal": {
+        "n": 200,
+        "mean": 25.653,
+        "median": 20.707,
+        "p95": 58.922,
+        "p99": 85.959,
+        "min": 10.321,
+        "max": 108.11
+      },
+      "forces": {
+        "charge": {
+          "n": 200,
+          "mean": 19.166,
+          "median": 13.693,
+          "p95": 55.736,
+          "p99": 80.139,
+          "min": 7.443,
+          "max": 83.293
+        },
+        "collide": {
+          "n": 200,
+          "mean": 6.413,
+          "median": 3.691,
+          "p95": 17.672,
+          "p99": 26.526,
+          "min": 2.078,
+          "max": 33.82
+        },
+        "link": {
+          "n": 200,
+          "mean": 0.075,
+          "median": 0.043,
+          "p95": 0.185,
+          "p99": 0.538,
+          "min": 0.037,
+          "max": 1.318
+        }
+      },
+      "engineOverhead": {
+        "n": 200,
+        "mean": 1.902,
+        "median": 0.936,
+        "p95": 7.197,
+        "p99": 14.787,
+        "min": 0.662,
+        "max": 48.761
+      },
+      "gc": {
+        "count": 188,
+        "totalMs": 391.182,
+        "maxMs": 30.804,
+        "byKind": {
+          "minor": {
+            "count": 188,
+            "totalMs": 391.1817962229252
+          }
+        },
+        "perTick": 0.94,
+        "msPerTick": 1.956
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "radial",
+      "size": 1001,
+      "structure": {
+        "nodes": 1001,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 21.561,
+        "lockSetupMs": 0.002
+      },
+      "warmTicks": 100,
+      "measuredTicks": 200,
+      "tick": {
+        "n": 200,
+        "mean": 21.012,
+        "median": 16.332,
+        "p95": 37.768,
+        "p99": 99.428,
+        "min": 9.21,
+        "max": 136.244
+      },
+      "forcesTotal": {
+        "n": 200,
+        "mean": 18.668,
+        "median": 14.021,
+        "p95": 35.978,
+        "p99": 89.017,
+        "min": 8.084,
+        "max": 135.046
+      },
+      "forces": {
+        "charge": {
+          "n": 200,
+          "mean": 14.081,
+          "median": 9.453,
+          "p95": 28.947,
+          "p99": 71.349,
+          "min": 6.022,
+          "max": 132.888
+        },
+        "collide": {
+          "n": 200,
+          "mean": 4.54,
+          "median": 2.747,
+          "p95": 15.54,
+          "p99": 23.332,
+          "min": 1.999,
+          "max": 26.2
+        },
+        "link": {
+          "n": 200,
+          "mean": 0.047,
+          "median": 0.035,
+          "p95": 0.085,
+          "p99": 0.28,
+          "min": 0.032,
+          "max": 0.479
+        }
+      },
+      "engineOverhead": {
+        "n": 200,
+        "mean": 2.344,
+        "median": 1.461,
+        "p95": 10.397,
+        "p99": 14.841,
+        "min": 1.111,
+        "max": 26.302
+      },
+      "gc": {
+        "count": 194,
+        "totalMs": 293.277,
+        "maxMs": 16.213,
+        "byKind": {
+          "minor": {
+            "count": 194,
+            "totalMs": 293.27704206109047
+          }
+        },
+        "perTick": 0.97,
+        "msPerTick": 1.466
+      },
+      "correctness": {
+        "maxPositionResidual": 2.2737367544323206e-13,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "temporal",
+      "size": 1001,
+      "structure": {
+        "nodes": 1001,
+        "edges": 1000,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 40.677,
+        "lockSetupMs": 0.002
+      },
+      "warmTicks": 100,
+      "measuredTicks": 200,
+      "tick": {
+        "n": 200,
+        "mean": 29.59,
+        "median": 22.05,
+        "p95": 71.228,
+        "p99": 176.211,
+        "min": 11.525,
+        "max": 212.778
+      },
+      "forcesTotal": {
+        "n": 200,
+        "mean": 21.89,
+        "median": 14.729,
+        "p95": 48.533,
+        "p99": 158.289,
+        "min": 8.019,
+        "max": 171.369
+      },
+      "forces": {
+        "charge": {
+          "n": 200,
+          "mean": 15.758,
+          "median": 10.521,
+          "p95": 32.946,
+          "p99": 80.047,
+          "min": 6.002,
+          "max": 164.613
+        },
+        "collide": {
+          "n": 200,
+          "mean": 6.132,
+          "median": 3.159,
+          "p95": 15.3,
+          "p99": 54.655,
+          "min": 1.994,
+          "max": 149.468
+        }
+      },
+      "engineOverhead": {
+        "n": 200,
+        "mean": 7.7,
+        "median": 4.51,
+        "p95": 20.608,
+        "p99": 38.301,
+        "min": 2.865,
+        "max": 81.362
+      },
+      "gc": {
+        "count": 200,
+        "totalMs": 479.153,
+        "maxMs": 102.575,
+        "byKind": {
+          "minor": {
+            "count": 199,
+            "totalMs": 473.7340921163559
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 5.418503016233444
+          }
+        },
+        "perTick": 1,
+        "msPerTick": 2.396
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 1.1368683772161603e-13,
+        "maxEdgeVelocityResidual": 1.0737663845862533e-14,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "locks",
+      "size": 1001,
+      "structure": {
+        "nodes": 1001,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 62,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 5.081,
+        "lockSetupMs": 52.562
+      },
+      "warmTicks": 100,
+      "measuredTicks": 200,
+      "tick": {
+        "n": 200,
+        "mean": 20.467,
+        "median": 14.355,
+        "p95": 44.945,
+        "p99": 78.74,
+        "min": 9.457,
+        "max": 137.377
+      },
+      "forcesTotal": {
+        "n": 200,
+        "mean": 18.836,
+        "median": 12.91,
+        "p95": 42.548,
+        "p99": 73.01,
+        "min": 8.764,
+        "max": 116.455
+      },
+      "forces": {
+        "charge": {
+          "n": 200,
+          "mean": 14.506,
+          "median": 9.433,
+          "p95": 33.927,
+          "p99": 67.781,
+          "min": 6.24,
+          "max": 96.091
+        },
+        "collide": {
+          "n": 200,
+          "mean": 4.258,
+          "median": 2.686,
+          "p95": 14.366,
+          "p99": 22.724,
+          "min": 1.88,
+          "max": 25.445
+        },
+        "link": {
+          "n": 200,
+          "mean": 0.072,
+          "median": 0.043,
+          "p95": 0.209,
+          "p99": 0.464,
+          "min": 0.036,
+          "max": 2.166
+        }
+      },
+      "engineOverhead": {
+        "n": 200,
+        "mean": 1.63,
+        "median": 0.806,
+        "p95": 4.608,
+        "p99": 20.051,
+        "min": 0.636,
+        "max": 21.664
+      },
+      "gc": {
+        "count": 190,
+        "totalMs": 257.137,
+        "maxMs": 32.205,
+        "byKind": {
+          "minor": {
+            "count": 190,
+            "totalMs": 257.1369546353817
+          }
+        },
+        "perTick": 0.95,
+        "msPerTick": 1.286
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "chains",
+      "size": 1001,
+      "structure": {
+        "nodes": 1001,
+        "edges": 1000,
+        "chains": 8,
+        "chainLinks": 32,
+        "longestChain": 4,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 8,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 132.034,
+        "lockSetupMs": 844.595
+      },
+      "warmTicks": 100,
+      "measuredTicks": 200,
+      "tick": {
+        "n": 200,
+        "mean": 54.88,
+        "median": 37.326,
+        "p95": 148.569,
+        "p99": 278.619,
+        "min": 14.184,
+        "max": 503.918
+      },
+      "forcesTotal": {
+        "n": 200,
+        "mean": 33.397,
+        "median": 22.953,
+        "p95": 92.583,
+        "p99": 167.202,
+        "min": 8.654,
+        "max": 185.942
+      },
+      "forces": {
+        "charge": {
+          "n": 200,
+          "mean": 24.498,
+          "median": 14.62,
+          "p95": 65.839,
+          "p99": 146.438,
+          "min": 6.035,
+          "max": 173.013
+        },
+        "collide": {
+          "n": 200,
+          "mean": 8.898,
+          "median": 4.101,
+          "p95": 28.47,
+          "p99": 88.632,
+          "min": 2.03,
+          "max": 101.363
+        }
+      },
+      "engineOverhead": {
+        "n": 200,
+        "mean": 21.483,
+        "median": 10.594,
+        "p95": 60.526,
+        "p99": 139.516,
+        "min": 4.681,
+        "max": 438.514
+      },
+      "gc": {
+        "count": 197,
+        "totalMs": 661.685,
+        "maxMs": 57.003,
+        "byKind": {
+          "minor": {
+            "count": 195,
+            "totalMs": 598.754321038723
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 57.002682000398636
+          },
+          "major": {
+            "count": 1,
+            "totalMs": 5.927589982748032
+          }
+        },
+        "perTick": 0.985,
+        "msPerTick": 3.308
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 3.552713678800501e-13,
+        "maxEdgeVelocityResidual": 6.410878498328596e-15,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "mixed",
+      "size": 1001,
+      "structure": {
+        "nodes": 1001,
+        "edges": 229,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 23,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 64.624,
+        "lockSetupMs": 194.338
+      },
+      "warmTicks": 100,
+      "measuredTicks": 200,
+      "tick": {
+        "n": 200,
+        "mean": 63.557,
+        "median": 32.906,
+        "p95": 267.673,
+        "p99": 385.466,
+        "min": 12.72,
+        "max": 567.318
+      },
+      "forcesTotal": {
+        "n": 200,
+        "mean": 47.862,
+        "median": 23.07,
+        "p95": 189.062,
+        "p99": 335.059,
+        "min": 9.58,
+        "max": 388.37
+      },
+      "forces": {
+        "charge": {
+          "n": 200,
+          "mean": 37.869,
+          "median": 16.564,
+          "p95": 175.807,
+          "p99": 319.23,
+          "min": 6.389,
+          "max": 386.074
+        },
+        "collide": {
+          "n": 200,
+          "mean": 9.931,
+          "median": 5.037,
+          "p95": 23.379,
+          "p99": 104.68,
+          "min": 2.046,
+          "max": 150.803
+        },
+        "link": {
+          "n": 200,
+          "mean": 0.062,
+          "median": 0.029,
+          "p95": 0.177,
+          "p99": 0.497,
+          "min": 0.024,
+          "max": 2.206
+        }
+      },
+      "engineOverhead": {
+        "n": 200,
+        "mean": 15.695,
+        "median": 6.825,
+        "p95": 49.05,
+        "p99": 222.844,
+        "min": 2.923,
+        "max": 232.259
+      },
+      "gc": {
+        "count": 216,
+        "totalMs": 1295.898,
+        "maxMs": 141.093,
+        "byKind": {
+          "minor": {
+            "count": 214,
+            "totalMs": 1262.406837105751
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 1.9151500165462494
+          },
+          "major": {
+            "count": 1,
+            "totalMs": 31.576063007116318
+          }
+        },
+        "perTick": 1.08,
+        "msPerTick": 6.479
+      },
+      "correctness": {
+        "maxPositionResidual": 4.547473508864641e-13,
+        "maxEdgeLengthResidual": 5.4924953474255744e-12,
+        "maxEdgeVelocityResidual": 9.654113257610049e-17,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "force",
+      "size": 5001,
+      "structure": {
+        "nodes": 5001,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 58.292,
+        "lockSetupMs": 0.002
+      },
+      "warmTicks": 20,
+      "measuredTicks": 60,
+      "tick": {
+        "n": 60,
+        "mean": 136.284,
+        "median": 131.431,
+        "p95": 201.853,
+        "p99": 225.29,
+        "min": 78.837,
+        "max": 225.29
+      },
+      "forcesTotal": {
+        "n": 60,
+        "mean": 126.909,
+        "median": 123.867,
+        "p95": 184.922,
+        "p99": 211.732,
+        "min": 75.182,
+        "max": 211.732
+      },
+      "forces": {
+        "charge": {
+          "n": 60,
+          "mean": 95.951,
+          "median": 91.627,
+          "p95": 144.8,
+          "p99": 181.792,
+          "min": 55.007,
+          "max": 181.792
+        },
+        "collide": {
+          "n": 60,
+          "mean": 29.712,
+          "median": 29.313,
+          "p95": 41.016,
+          "p99": 81.692,
+          "min": 13.232,
+          "max": 81.692
+        },
+        "link": {
+          "n": 60,
+          "mean": 1.247,
+          "median": 0.401,
+          "p95": 6.738,
+          "p99": 19.047,
+          "min": 0.219,
+          "max": 19.047
+        }
+      },
+      "engineOverhead": {
+        "n": 60,
+        "mean": 9.375,
+        "median": 6.792,
+        "p95": 24.208,
+        "p99": 40.327,
+        "min": 3.655,
+        "max": 40.327
+      },
+      "gc": {
+        "count": 347,
+        "totalMs": 798.242,
+        "maxMs": 27.433,
+        "byKind": {
+          "minor": {
+            "count": 343,
+            "totalMs": 765.5029472708702
+          },
+          "incremental": {
+            "count": 2,
+            "totalMs": 1.5063949823379517
+          },
+          "major": {
+            "count": 2,
+            "totalMs": 31.23303997516632
+          }
+        },
+        "perTick": 5.783,
+        "msPerTick": 13.304
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "cartesian",
+      "size": 5001,
+      "structure": {
+        "nodes": 5001,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 39.726,
+        "lockSetupMs": 0.002
+      },
+      "warmTicks": 20,
+      "measuredTicks": 60,
+      "tick": {
+        "n": 60,
+        "mean": 171.714,
+        "median": 135.752,
+        "p95": 383.686,
+        "p99": 534.359,
+        "min": 85.422,
+        "max": 534.359
+      },
+      "forcesTotal": {
+        "n": 60,
+        "mean": 163.005,
+        "median": 129.408,
+        "p95": 358.805,
+        "p99": 482.551,
+        "min": 81.29,
+        "max": 482.551
+      },
+      "forces": {
+        "charge": {
+          "n": 60,
+          "mean": 124.162,
+          "median": 97.743,
+          "p95": 295.062,
+          "p99": 419.279,
+          "min": 55,
+          "max": 419.279
+        },
+        "collide": {
+          "n": 60,
+          "mean": 38.051,
+          "median": 30.76,
+          "p95": 70.633,
+          "p99": 177.102,
+          "min": 13.672,
+          "max": 177.102
+        },
+        "link": {
+          "n": 60,
+          "mean": 0.792,
+          "median": 0.204,
+          "p95": 0.593,
+          "p99": 23.242,
+          "min": 0.158,
+          "max": 23.242
+        }
+      },
+      "engineOverhead": {
+        "n": 60,
+        "mean": 8.709,
+        "median": 4.989,
+        "p95": 26.93,
+        "p99": 53.617,
+        "min": 2.942,
+        "max": 53.617
+      },
+      "gc": {
+        "count": 351,
+        "totalMs": 739.856,
+        "maxMs": 30.564,
+        "byKind": {
+          "minor": {
+            "count": 349,
+            "totalMs": 724.7573547661304
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 1.709623008966446
+          },
+          "major": {
+            "count": 1,
+            "totalMs": 13.388613015413284
+          }
+        },
+        "perTick": 5.85,
+        "msPerTick": 12.331
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "radial",
+      "size": 5001,
+      "structure": {
+        "nodes": 5001,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 90.362,
+        "lockSetupMs": 0.002
+      },
+      "warmTicks": 20,
+      "measuredTicks": 60,
+      "tick": {
+        "n": 60,
+        "mean": 370.781,
+        "median": 306.846,
+        "p95": 915.759,
+        "p99": 1321.6,
+        "min": 98.299,
+        "max": 1321.6
+      },
+      "forcesTotal": {
+        "n": 60,
+        "mean": 350.331,
+        "median": 289.701,
+        "p95": 758.961,
+        "p99": 1280.897,
+        "min": 91.89,
+        "max": 1280.897
+      },
+      "forces": {
+        "charge": {
+          "n": 60,
+          "mean": 255.704,
+          "median": 170.765,
+          "p95": 570.239,
+          "p99": 940.412,
+          "min": 54.198,
+          "max": 940.412
+        },
+        "collide": {
+          "n": 60,
+          "mean": 93.906,
+          "median": 41.479,
+          "p95": 391.653,
+          "p99": 478.453,
+          "min": 15.35,
+          "max": 478.453
+        },
+        "link": {
+          "n": 60,
+          "mean": 0.722,
+          "median": 0.273,
+          "p95": 1.305,
+          "p99": 9.255,
+          "min": 0.169,
+          "max": 9.255
+        }
+      },
+      "engineOverhead": {
+        "n": 60,
+        "mean": 20.449,
+        "median": 13.171,
+        "p95": 45.036,
+        "p99": 156.798,
+        "min": 5.771,
+        "max": 156.798
+      },
+      "gc": {
+        "count": 359,
+        "totalMs": 2727.983,
+        "maxMs": 246.348,
+        "byKind": {
+          "minor": {
+            "count": 355,
+            "totalMs": 2650.8723083734512
+          },
+          "incremental": {
+            "count": 2,
+            "totalMs": 39.09638398885727
+          },
+          "major": {
+            "count": 2,
+            "totalMs": 38.014218002557755
+          }
+        },
+        "perTick": 5.983,
+        "msPerTick": 45.466
+      },
+      "correctness": {
+        "maxPositionResidual": 1.8189894035458565e-12,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "temporal",
+      "size": 5001,
+      "structure": {
+        "nodes": 5001,
+        "edges": 5000,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 0,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 368.818,
+        "lockSetupMs": 0.415
+      },
+      "warmTicks": 20,
+      "measuredTicks": 60,
+      "tick": {
+        "n": 60,
+        "mean": 472.738,
+        "median": 379.279,
+        "p95": 1100.717,
+        "p99": 1345.434,
+        "min": 105.342,
+        "max": 1345.434
+      },
+      "forcesTotal": {
+        "n": 60,
+        "mean": 324.073,
+        "median": 225.601,
+        "p95": 863.787,
+        "p99": 1008.172,
+        "min": 74.396,
+        "max": 1008.172
+      },
+      "forces": {
+        "charge": {
+          "n": 60,
+          "mean": 246.333,
+          "median": 184.519,
+          "p95": 722.785,
+          "p99": 869.902,
+          "min": 57.027,
+          "max": 869.902
+        },
+        "collide": {
+          "n": 60,
+          "mean": 77.74,
+          "median": 36.483,
+          "p95": 281.722,
+          "p99": 686.314,
+          "min": 15.654,
+          "max": 686.314
+        }
+      },
+      "engineOverhead": {
+        "n": 60,
+        "mean": 148.665,
+        "median": 108.787,
+        "p95": 414.589,
+        "p99": 531.221,
+        "min": 27.885,
+        "max": 531.221
+      },
+      "gc": {
+        "count": 363,
+        "totalMs": 2579.427,
+        "maxMs": 206.251,
+        "byKind": {
+          "minor": {
+            "count": 359,
+            "totalMs": 2526.0825156271458
+          },
+          "incremental": {
+            "count": 2,
+            "totalMs": 4.022231012582779
+          },
+          "major": {
+            "count": 2,
+            "totalMs": 49.32177400588989
+          }
+        },
+        "perTick": 6.05,
+        "msPerTick": 42.99
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 5.684341886080801e-13,
+        "maxEdgeVelocityResidual": 2.762615516025192e-14,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "locks",
+      "size": 5001,
+      "structure": {
+        "nodes": 5001,
+        "edges": 0,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 277,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 56.048,
+        "lockSetupMs": 1561.872
+      },
+      "warmTicks": 20,
+      "measuredTicks": 60,
+      "tick": {
+        "n": 60,
+        "mean": 152.886,
+        "median": 135.504,
+        "p95": 243.499,
+        "p99": 408.243,
+        "min": 85.593,
+        "max": 408.243
+      },
+      "forcesTotal": {
+        "n": 60,
+        "mean": 142.764,
+        "median": 128.405,
+        "p95": 225.789,
+        "p99": 403.157,
+        "min": 69.935,
+        "max": 403.157
+      },
+      "forces": {
+        "charge": {
+          "n": 60,
+          "mean": 110.488,
+          "median": 94.525,
+          "p95": 170.393,
+          "p99": 377.98,
+          "min": 53.178,
+          "max": 377.98
+        },
+        "collide": {
+          "n": 60,
+          "mean": 31.547,
+          "median": 28.342,
+          "p95": 57.564,
+          "p99": 86.057,
+          "min": 13.554,
+          "max": 86.057
+        },
+        "link": {
+          "n": 60,
+          "mean": 0.729,
+          "median": 0.264,
+          "p95": 1.056,
+          "p99": 14.898,
+          "min": 0.181,
+          "max": 14.898
+        }
+      },
+      "engineOverhead": {
+        "n": 60,
+        "mean": 10.122,
+        "median": 5.864,
+        "p95": 31.324,
+        "p99": 74.611,
+        "min": 3.259,
+        "max": 74.611
+      },
+      "gc": {
+        "count": 352,
+        "totalMs": 927.748,
+        "maxMs": 51.041,
+        "byKind": {
+          "minor": {
+            "count": 350,
+            "totalMs": 876.0456270575523
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 0.6609030067920685
+          },
+          "major": {
+            "count": 1,
+            "totalMs": 51.0414300262928
+          }
+        },
+        "perTick": 5.867,
+        "msPerTick": 15.462
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 0,
+        "maxEdgeVelocityResidual": 0,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "chains",
+      "size": 5001,
+      "structure": {
+        "nodes": 5001,
+        "edges": 5000,
+        "chains": 11,
+        "chainLinks": 44,
+        "longestChain": 4,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 11,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 546.867,
+        "lockSetupMs": 3047.533
+      },
+      "warmTicks": 20,
+      "measuredTicks": 60,
+      "tick": {
+        "n": 60,
+        "mean": 218.99,
+        "median": 188.272,
+        "p95": 407.265,
+        "p99": 554.195,
+        "min": 128.068,
+        "max": 554.195
+      },
+      "forcesTotal": {
+        "n": 60,
+        "mean": 140.726,
+        "median": 118.432,
+        "p95": 259.63,
+        "p99": 417.502,
+        "min": 69.598,
+        "max": 417.502
+      },
+      "forces": {
+        "charge": {
+          "n": 60,
+          "mean": 107.305,
+          "median": 87.039,
+          "p95": 211.56,
+          "p99": 380.374,
+          "min": 53.677,
+          "max": 380.374
+        },
+        "collide": {
+          "n": 60,
+          "mean": 33.422,
+          "median": 27.704,
+          "p95": 66.596,
+          "p99": 103.931,
+          "min": 15.921,
+          "max": 103.931
+        }
+      },
+      "engineOverhead": {
+        "n": 60,
+        "mean": 78.264,
+        "median": 58.119,
+        "p95": 164.857,
+        "p99": 293.648,
+        "min": 40.291,
+        "max": 293.648
+      },
+      "gc": {
+        "count": 380,
+        "totalMs": 942.22,
+        "maxMs": 93.224,
+        "byKind": {
+          "minor": {
+            "count": 378,
+            "totalMs": 841.8548386991024
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 7.141617000102997
+          },
+          "major": {
+            "count": 1,
+            "totalMs": 93.22363498806953
+          }
+        },
+        "perTick": 6.333,
+        "msPerTick": 15.704
+      },
+      "correctness": {
+        "maxPositionResidual": 0,
+        "maxEdgeLengthResidual": 5.6559201766503975e-12,
+        "maxEdgeVelocityResidual": 3.833953416404168e-14,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "mixed",
+      "size": 5001,
+      "structure": {
+        "nodes": 5001,
+        "edges": 1109,
+        "chains": 0,
+        "chainLinks": 0,
+        "longestChain": 0,
+        "reversedEdges": 0,
+        "unsupportedPieces": 0,
+        "locksActive": 98,
+        "locksDormant": 0
+      },
+      "setup": {
+        "constructMs": 102.2,
+        "lockSetupMs": 2766.028
+      },
+      "warmTicks": 20,
+      "measuredTicks": 60,
+      "tick": {
+        "n": 60,
+        "mean": 210.159,
+        "median": 172.817,
+        "p95": 467.45,
+        "p99": 604.482,
+        "min": 75.538,
+        "max": 604.482
+      },
+      "forcesTotal": {
+        "n": 60,
+        "mean": 164.841,
+        "median": 129.642,
+        "p95": 352.428,
+        "p99": 497.813,
+        "min": 59.995,
+        "max": 497.813
+      },
+      "forces": {
+        "charge": {
+          "n": 60,
+          "mean": 122.315,
+          "median": 95.086,
+          "p95": 302.23,
+          "p99": 390.448,
+          "min": 46.162,
+          "max": 390.448
+        },
+        "collide": {
+          "n": 60,
+          "mean": 42.15,
+          "median": 31.377,
+          "p95": 95.215,
+          "p99": 156.185,
+          "min": 13.677,
+          "max": 156.185
+        },
+        "link": {
+          "n": 60,
+          "mean": 0.376,
+          "median": 0.2,
+          "p95": 0.802,
+          "p99": 5.087,
+          "min": 0.148,
+          "max": 5.087
+        }
+      },
+      "engineOverhead": {
+        "n": 60,
+        "mean": 45.318,
+        "median": 34.43,
+        "p95": 107.348,
+        "p99": 173.55,
+        "min": 15.542,
+        "max": 173.55
+      },
+      "gc": {
+        "count": 388,
+        "totalMs": 1202.269,
+        "maxMs": 46.091,
+        "byKind": {
+          "minor": {
+            "count": 384,
+            "totalMs": 1137.9342470765114
+          },
+          "incremental": {
+            "count": 2,
+            "totalMs": 11.874588996171951
+          },
+          "major": {
+            "count": 2,
+            "totalMs": 52.46010899543762
+          }
+        },
+        "perTick": 6.467,
+        "msPerTick": 20.038
+      },
+      "correctness": {
+        "maxPositionResidual": 1.8189894035458565e-12,
+        "maxEdgeLengthResidual": 3.657874003692996e-11,
+        "maxEdgeVelocityResidual": 1.182343112304806e-12,
+        "withinTolerance": true,
+        "edgeConflicts": 0
+      }
+    }
+  ],
+  "ops": {
+    "189": {
+      "diagnostics": {
+        "measureResiduals": {
+          "n": 60,
+          "mean": 0.055,
+          "median": 0.042,
+          "p95": 0.089,
+          "p99": 0.273,
+          "min": 0.039,
+          "max": 0.273
+        },
+        "isSettled": {
+          "n": 60,
+          "mean": 0.003,
+          "median": 0,
+          "p95": 0.001,
+          "p99": 0.138,
+          "min": 0,
+          "max": 0.138
+        },
+        "predictedRemainingTravel": {
+          "n": 60,
+          "mean": 0.479,
+          "median": 0.037,
+          "p95": 0.887,
+          "p99": 22.416,
+          "min": 0.024,
+          "max": 22.416
+        },
+        "snapshot": {
+          "n": 60,
+          "mean": 0.047,
+          "median": 0.033,
+          "p95": 0.203,
+          "p99": 0.288,
+          "min": 0.006,
+          "max": 0.288
+        },
+        "edgeReport": {
+          "n": 60,
+          "mean": 0.089,
+          "median": 0.046,
+          "p95": 0.368,
+          "p99": 0.58,
+          "min": 0.043,
+          "max": 0.58
+        },
+        "articulationReport": {
+          "n": 60,
+          "mean": 0.003,
+          "median": 0.002,
+          "p95": 0.007,
+          "p99": 0.069,
+          "min": 0.002,
+          "max": 0.069
+        },
+        "freedomSummary": {
+          "n": 20,
+          "mean": 0.219,
+          "median": 0.111,
+          "p95": 0.227,
+          "p99": 1.786,
+          "min": 0.102,
+          "max": 1.786
+        },
+        "lockReport": {
+          "n": 60,
+          "mean": 0.002,
+          "median": 0.001,
+          "p95": 0.004,
+          "p99": 0.064,
+          "min": 0.001,
+          "max": 0.064
+        },
+        "measureOverlaps": {
+          "n": 10,
+          "mean": 5.105,
+          "median": 2.482,
+          "p95": 24.496,
+          "p99": 24.496,
+          "min": 1.091,
+          "max": 24.496
+        }
+      },
+      "composition": {
+        "setBaseConstraintsAllNodes": {
+          "n": 12,
+          "mean": 6.174,
+          "median": 6.718,
+          "p95": 9.257,
+          "p99": 9.257,
+          "min": 3.297,
+          "max": 9.257
+        },
+        "setBaseConstraintSingle": {
+          "n": 60,
+          "mean": 2.527,
+          "median": 0.401,
+          "p95": 3.475,
+          "p99": 99.92,
+          "min": 0.157,
+          "max": 99.92
+        },
+        "describeConstraints": {
+          "n": 100,
+          "mean": 0.005,
+          "median": 0.002,
+          "p95": 0.008,
+          "p99": 0.035,
+          "min": 0.001,
+          "max": 0.274
+        }
+      },
+      "locks": {
+        "activeLocksPresent": 12,
+        "lockNode": {
+          "n": 30,
+          "mean": 0.798,
+          "median": 0.479,
+          "p95": 3.091,
+          "p99": 4.485,
+          "min": 0.228,
+          "max": 4.485
+        },
+        "unlockNode": {
+          "n": 30,
+          "mean": 1.859,
+          "median": 0.686,
+          "p95": 12.702,
+          "p99": 13.958,
+          "min": 0.229,
+          "max": 13.958
+        },
+        "toggleNodeLock": {
+          "n": 30,
+          "mean": 3.137,
+          "median": 0.56,
+          "p95": 22.059,
+          "p99": 25.433,
+          "min": 0.198,
+          "max": 25.433
+        },
+        "lockAllNodes": {
+          "n": 4,
+          "mean": 14.405,
+          "median": 13.621,
+          "p95": 27.39,
+          "p99": 27.39,
+          "min": 2.989,
+          "max": 27.39
+        },
+        "unlockAllNodes": {
+          "n": 4,
+          "mean": 1.883,
+          "median": 1.462,
+          "p95": 4.082,
+          "p99": 4.082,
+          "min": 0.527,
+          "max": 4.082
+        }
+      },
+      "chains": {
+        "structure": {
+          "nodes": 189,
+          "edges": 188,
+          "chains": 4,
+          "chainLinks": 16,
+          "longestChain": 4,
+          "reversedEdges": 0,
+          "unsupportedPieces": 0,
+          "locksActive": 4,
+          "locksDormant": 0
+        },
+        "lockOnChainNode": {
+          "n": 4,
+          "mean": 4.89,
+          "median": 3.859,
+          "p95": 8.68,
+          "p99": 8.68,
+          "min": 3.161,
+          "max": 8.68
+        },
+        "unlockChainNode": {
+          "n": 4,
+          "mean": 3.444,
+          "median": 3.166,
+          "p95": 5.536,
+          "p99": 5.536,
+          "min": 1.906,
+          "max": 5.536
+        },
+        "solverStatistics": {
+          "solves": 44,
+          "iterations": 0,
+          "maxIterations": 0,
+          "steps": 0,
+          "maxResidual": 2.842170943040401e-14,
+          "failures": 0,
+          "rigid": 0
+        },
+        "tickWithChains": {
+          "n": 500,
+          "mean": 3.111,
+          "median": 1.932,
+          "p95": 10.654,
+          "p99": 18.675,
+          "min": 1.397,
+          "max": 34.089
+        },
+        "tickSameGraphNoLocks": {
+          "n": 500,
+          "mean": 2.459,
+          "median": 1.712,
+          "p95": 9.91,
+          "p99": 11.31,
+          "min": 1.401,
+          "max": 19.097
+        }
+      }
+    },
+    "1001": {
+      "diagnostics": {
+        "measureResiduals": {
+          "n": 60,
+          "mean": 0.594,
+          "median": 0.273,
+          "p95": 1.769,
+          "p99": 8.574,
+          "min": 0.19,
+          "max": 8.574
+        },
+        "isSettled": {
+          "n": 60,
+          "mean": 0,
+          "median": 0,
+          "p95": 0,
+          "p99": 0.009,
+          "min": 0,
+          "max": 0.009
+        },
+        "predictedRemainingTravel": {
+          "n": 60,
+          "mean": 0.273,
+          "median": 0.117,
+          "p95": 0.491,
+          "p99": 7.577,
+          "min": 0.046,
+          "max": 7.577
+        },
+        "snapshot": {
+          "n": 60,
+          "mean": 0.27,
+          "median": 0.037,
+          "p95": 0.39,
+          "p99": 10.896,
+          "min": 0.028,
+          "max": 10.896
+        },
+        "edgeReport": {
+          "n": 60,
+          "mean": 0.853,
+          "median": 0.33,
+          "p95": 2.244,
+          "p99": 8.65,
+          "min": 0.207,
+          "max": 8.65
+        },
+        "articulationReport": {
+          "n": 60,
+          "mean": 0.008,
+          "median": 0.006,
+          "p95": 0.007,
+          "p99": 0.093,
+          "min": 0.006,
+          "max": 0.093
+        },
+        "freedomSummary": {
+          "n": 20,
+          "mean": 3.752,
+          "median": 0.327,
+          "p95": 19.369,
+          "p99": 24.901,
+          "min": 0.165,
+          "max": 24.901
+        },
+        "lockReport": {
+          "n": 60,
+          "mean": 0.006,
+          "median": 0.003,
+          "p95": 0.004,
+          "p99": 0.123,
+          "min": 0.003,
+          "max": 0.123
+        },
+        "measureOverlaps": {
+          "n": 10,
+          "mean": 95.759,
+          "median": 88.939,
+          "p95": 181.169,
+          "p99": 181.169,
+          "min": 50.165,
+          "max": 181.169
+        }
+      },
+      "composition": {
+        "setBaseConstraintsAllNodes": {
+          "n": 12,
+          "mean": 58.252,
+          "median": 31.313,
+          "p95": 340.963,
+          "p99": 340.963,
+          "min": 8.936,
+          "max": 340.963
+        },
+        "setBaseConstraintSingle": {
+          "n": 60,
+          "mean": 1.136,
+          "median": 0.532,
+          "p95": 4.314,
+          "p99": 10.803,
+          "min": 0.241,
+          "max": 10.803
+        },
+        "describeConstraints": {
+          "n": 100,
+          "mean": 0.002,
+          "median": 0.001,
+          "p95": 0.002,
+          "p99": 0.021,
+          "min": 0.001,
+          "max": 0.029
+        }
+      },
+      "locks": {
+        "activeLocksPresent": 62,
+        "lockNode": {
+          "n": 30,
+          "mean": 1.843,
+          "median": 0.929,
+          "p95": 7.496,
+          "p99": 13.079,
+          "min": 0.448,
+          "max": 13.079
+        },
+        "unlockNode": {
+          "n": 30,
+          "mean": 0.972,
+          "median": 0.619,
+          "p95": 2.633,
+          "p99": 5.571,
+          "min": 0.43,
+          "max": 5.571
+        },
+        "toggleNodeLock": {
+          "n": 30,
+          "mean": 1.85,
+          "median": 0.67,
+          "p95": 14.752,
+          "p99": 15.059,
+          "min": 0.429,
+          "max": 15.059
+        },
+        "lockAllNodes": {
+          "n": 4,
+          "mean": 41.895,
+          "median": 29.321,
+          "p95": 94.852,
+          "p99": 94.852,
+          "min": 14.088,
+          "max": 94.852
+        },
+        "unlockAllNodes": {
+          "n": 4,
+          "mean": 15.257,
+          "median": 10.94,
+          "p95": 34.911,
+          "p99": 34.911,
+          "min": 4.238,
+          "max": 34.911
+        }
+      },
+      "chains": {
+        "structure": {
+          "nodes": 1001,
+          "edges": 1000,
+          "chains": 8,
+          "chainLinks": 32,
+          "longestChain": 4,
+          "reversedEdges": 0,
+          "unsupportedPieces": 0,
+          "locksActive": 8,
+          "locksDormant": 0
+        },
+        "lockOnChainNode": {
+          "n": 6,
+          "mean": 64.388,
+          "median": 63.132,
+          "p95": 98.037,
+          "p99": 98.037,
+          "min": 34.482,
+          "max": 98.037
+        },
+        "unlockChainNode": {
+          "n": 6,
+          "mean": 43.744,
+          "median": 21.019,
+          "p95": 151.057,
+          "p99": 151.057,
+          "min": 16.381,
+          "max": 151.057
+        },
+        "dragMove": {
+          "n": 80,
+          "mean": 28.994,
+          "median": 24.922,
+          "p95": 55.483,
+          "p99": 167.921,
+          "min": 12.638,
+          "max": 167.921
+        },
+        "dragEnd": {
+          "n": 1,
+          "mean": 26.365,
+          "median": 26.365,
+          "p95": 26.365,
+          "p99": 26.365,
+          "min": 26.365,
+          "max": 26.365
+        },
+        "dragBegin": {
+          "n": 10,
+          "mean": 37.699,
+          "median": 33.049,
+          "p95": 70.126,
+          "p99": 70.126,
+          "min": 16.619,
+          "max": 70.126
+        },
+        "solverStatistics": {
+          "solves": 448,
+          "iterations": 233,
+          "maxIterations": 4,
+          "steps": 1,
+          "maxResidual": 2.3305801732931286e-12,
+          "failures": 0,
+          "rigid": 91
+        },
+        "tickWithChains": {
+          "n": 200,
+          "mean": 31.219,
+          "median": 24.807,
+          "p95": 65.229,
+          "p99": 130.329,
+          "min": 11.879,
+          "max": 322.835
+        },
+        "tickSameGraphNoLocks": {
+          "n": 200,
+          "mean": 35.787,
+          "median": 24.225,
+          "p95": 99.903,
+          "p99": 207.67,
+          "min": 11.453,
+          "max": 319.045
+        }
+      }
+    },
+    "5001": {
+      "diagnostics": {
+        "measureResiduals": {
+          "n": 15,
+          "mean": 3.721,
+          "median": 2.082,
+          "p95": 13.485,
+          "p99": 13.485,
+          "min": 1.295,
+          "max": 13.485
+        },
+        "isSettled": {
+          "n": 15,
+          "mean": 0.001,
+          "median": 0,
+          "p95": 0.009,
+          "p99": 0.009,
+          "min": 0,
+          "max": 0.009
+        },
+        "predictedRemainingTravel": {
+          "n": 15,
+          "mean": 0.418,
+          "median": 0.415,
+          "p95": 0.555,
+          "p99": 0.555,
+          "min": 0.285,
+          "max": 0.555
+        },
+        "snapshot": {
+          "n": 15,
+          "mean": 0.42,
+          "median": 0.297,
+          "p95": 1.43,
+          "p99": 1.43,
+          "min": 0.177,
+          "max": 1.43
+        },
+        "edgeReport": {
+          "n": 15,
+          "mean": 2.317,
+          "median": 1.68,
+          "p95": 10.783,
+          "p99": 10.783,
+          "min": 1.352,
+          "max": 10.783
+        },
+        "articulationReport": {
+          "n": 15,
+          "mean": 0.034,
+          "median": 0.028,
+          "p95": 0.091,
+          "p99": 0.091,
+          "min": 0.027,
+          "max": 0.091
+        },
+        "freedomSummary": {
+          "n": 5,
+          "mean": 3.097,
+          "median": 1.138,
+          "p95": 11.026,
+          "p99": 11.026,
+          "min": 0.973,
+          "max": 11.026
+        },
+        "lockReport": {
+          "n": 15,
+          "mean": 0.018,
+          "median": 0.009,
+          "p95": 0.074,
+          "p99": 0.074,
+          "min": 0.009,
+          "max": 0.074
+        },
+        "measureOverlaps": {
+          "n": 3,
+          "mean": 1822.161,
+          "median": 1813.027,
+          "p95": 2183.673,
+          "p99": 2183.673,
+          "min": 1469.785,
+          "max": 2183.673
+        }
+      },
+      "composition": {
+        "setBaseConstraintsAllNodes": {
+          "n": 4,
+          "mean": 122.87,
+          "median": 70.092,
+          "p95": 288.711,
+          "p99": 288.711,
+          "min": 62.583,
+          "max": 288.711
+        },
+        "setBaseConstraintSingle": {
+          "n": 60,
+          "mean": 9.733,
+          "median": 3.445,
+          "p95": 21.343,
+          "p99": 128.641,
+          "min": 1.614,
+          "max": 128.641
+        },
+        "describeConstraints": {
+          "n": 100,
+          "mean": 0.004,
+          "median": 0.001,
+          "p95": 0.002,
+          "p99": 0.006,
+          "min": 0.001,
+          "max": 0.325
+        }
+      },
+      "locks": {
+        "activeLocksPresent": 277,
+        "lockNode": {
+          "n": 10,
+          "mean": 7.74,
+          "median": 4.721,
+          "p95": 26.377,
+          "p99": 26.377,
+          "min": 2.068,
+          "max": 26.377
+        },
+        "unlockNode": {
+          "n": 10,
+          "mean": 2.752,
+          "median": 2.51,
+          "p95": 4.129,
+          "p99": 4.129,
+          "min": 1.996,
+          "max": 4.129
+        },
+        "toggleNodeLock": {
+          "n": 10,
+          "mean": 2.684,
+          "median": 2.565,
+          "p95": 3.398,
+          "p99": 3.398,
+          "min": 1.962,
+          "max": 3.398
+        },
+        "lockAllNodes": {
+          "n": 2,
+          "mean": 174.436,
+          "median": 174.436,
+          "p95": 257.623,
+          "p99": 257.623,
+          "min": 91.25,
+          "max": 257.623
+        },
+        "unlockAllNodes": {
+          "n": 2,
+          "mean": 84.169,
+          "median": 84.169,
+          "p95": 143.014,
+          "p99": 143.014,
+          "min": 25.323,
+          "max": 143.014
+        }
+      },
+      "chains": {
+        "structure": {
+          "nodes": 5001,
+          "edges": 5000,
+          "chains": 11,
+          "chainLinks": 44,
+          "longestChain": 4,
+          "reversedEdges": 0,
+          "unsupportedPieces": 0,
+          "locksActive": 11,
+          "locksDormant": 0
+        },
+        "lockOnChainNode": {
+          "n": 6,
+          "mean": 197.947,
+          "median": 174.056,
+          "p95": 281.175,
+          "p99": 281.175,
+          "min": 151.92,
+          "max": 281.175
+        },
+        "unlockChainNode": {
+          "n": 6,
+          "mean": 168.266,
+          "median": 158.819,
+          "p95": 219.534,
+          "p99": 219.534,
+          "min": 130.959,
+          "max": 219.534
+        },
+        "dragMove": {
+          "n": 80,
+          "mean": 201.599,
+          "median": 173.724,
+          "p95": 352.102,
+          "p99": 589.048,
+          "min": 102.804,
+          "max": 589.048
+        },
+        "dragEnd": {
+          "n": 1,
+          "mean": 188.417,
+          "median": 188.417,
+          "p95": 188.417,
+          "p99": 188.417,
+          "min": 188.417,
+          "max": 188.417
+        },
+        "dragBegin": {
+          "n": 10,
+          "mean": 174.947,
+          "median": 164.411,
+          "p95": 259.617,
+          "p99": 259.617,
+          "min": 114.5,
+          "max": 259.617
+        },
+        "solverStatistics": {
+          "solves": 838,
+          "iterations": 0,
+          "maxIterations": 0,
+          "steps": 0,
+          "maxResidual": 4.433786671143025e-12,
+          "failures": 0,
+          "rigid": 182
+        },
+        "tickWithChains": {
+          "n": 60,
+          "mean": 212.487,
+          "median": 184.756,
+          "p95": 340.755,
+          "p99": 486.863,
+          "min": 114.247,
+          "max": 486.863
+        },
+        "tickSameGraphNoLocks": {
+          "n": 60,
+          "mean": 161.829,
+          "median": 138.764,
+          "p95": 273.331,
+          "p99": 465.7,
+          "min": 86.911,
+          "max": 465.7
+        }
+      }
+    }
+  },
+  "dynamic": [
+    {
+      "scenario": "force",
+      "size": 189,
+      "lockExisting": false,
+      "pool": 223,
+      "visible": 181,
+      "nodesAddedPerExpand": 22,
+      "nodesRemovedPerCollapse": 22,
+      "expand": {
+        "n": 10,
+        "mean": 2.534,
+        "median": 1.528,
+        "p95": 10.104,
+        "p99": 10.104,
+        "min": 1.109,
+        "max": 10.104
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 1.125,
+        "median": 1.063,
+        "p95": 2.264,
+        "p99": 2.264,
+        "min": 0.546,
+        "max": 2.264
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 3.081,
+        "median": 2.871,
+        "p95": 4.648,
+        "p99": 4.648,
+        "min": 1.79,
+        "max": 4.648
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.008,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.029,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "link": {
+          "initializeMsPerGraphChange": 0.088,
+          "graphChangedMsPerGraphChange": 0.355
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 4,
+        "totalMs": 60.615,
+        "maxMs": 58.036,
+        "byKind": {
+          "minor": {
+            "count": 3,
+            "totalMs": 59.7771720290184
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 0.8379559814929962
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 0,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "force",
+      "size": 189,
+      "lockExisting": true,
+      "pool": 223,
+      "visible": 181,
+      "nodesAddedPerExpand": 22,
+      "nodesRemovedPerCollapse": 22,
+      "expand": {
+        "n": 10,
+        "mean": 5.301,
+        "median": 4.016,
+        "p95": 14.555,
+        "p99": 14.555,
+        "min": 3.042,
+        "max": 14.555
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 1.709,
+        "median": 1.475,
+        "p95": 2.918,
+        "p99": 2.918,
+        "min": 1.226,
+        "max": 2.918
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 1.99,
+        "median": 1.491,
+        "p95": 3.834,
+        "p99": 3.834,
+        "min": 1.131,
+        "max": 3.834
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.007,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.002,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "link": {
+          "initializeMsPerGraphChange": 0.088,
+          "graphChangedMsPerGraphChange": 0.086
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 5,
+        "totalMs": 8.644,
+        "maxMs": 2.578,
+        "byKind": {
+          "minor": {
+            "count": 5,
+            "totalMs": 8.64359700679779
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 0,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "temporal",
+      "size": 189,
+      "lockExisting": false,
+      "pool": 223,
+      "visible": 181,
+      "nodesAddedPerExpand": 22,
+      "nodesRemovedPerCollapse": 22,
+      "expand": {
+        "n": 10,
+        "mean": 11.016,
+        "median": 5.664,
+        "p95": 36.912,
+        "p99": 36.912,
+        "min": 2.878,
+        "max": 36.912
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 12.203,
+        "median": 6.367,
+        "p95": 40.183,
+        "p99": 40.183,
+        "min": 2.544,
+        "max": 40.183
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 10.633,
+        "median": 4.689,
+        "p95": 64.171,
+        "p99": 64.171,
+        "min": 2.135,
+        "max": 64.171
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.008,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.056,
+          "graphChangedMsPerGraphChange": 0
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 6,
+        "totalMs": 9.594,
+        "maxMs": 2.584,
+        "byKind": {
+          "minor": {
+            "count": 5,
+            "totalMs": 8.5258110165596
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 1.0683660209178925
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 3.552713678800501e-14,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "mixed",
+      "size": 189,
+      "lockExisting": false,
+      "pool": 223,
+      "visible": 181,
+      "nodesAddedPerExpand": 22,
+      "nodesRemovedPerCollapse": 22,
+      "expand": {
+        "n": 10,
+        "mean": 4.077,
+        "median": 2.46,
+        "p95": 13.512,
+        "p99": 13.512,
+        "min": 1.302,
+        "max": 13.512
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 17.07,
+        "median": 2.727,
+        "p95": 132.118,
+        "p99": 132.118,
+        "min": 1.024,
+        "max": 132.118
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 21.564,
+        "median": 3.75,
+        "p95": 130.954,
+        "p99": 130.954,
+        "min": 1.625,
+        "max": 130.954
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.005,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.003,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "link": {
+          "initializeMsPerGraphChange": 0.037,
+          "graphChangedMsPerGraphChange": 0.468
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 3,
+        "totalMs": 49.872,
+        "maxMs": 45.392,
+        "byKind": {
+          "minor": {
+            "count": 3,
+            "totalMs": 49.87229299545288
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 8.988365607365267e-13,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "force",
+      "size": 1001,
+      "lockExisting": false,
+      "pool": 1181,
+      "visible": 997,
+      "nodesAddedPerExpand": 83,
+      "nodesRemovedPerCollapse": 83,
+      "expand": {
+        "n": 10,
+        "mean": 16.105,
+        "median": 5.063,
+        "p95": 118.289,
+        "p99": 118.289,
+        "min": 2.579,
+        "max": 118.289
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 6.912,
+        "median": 2.886,
+        "p95": 30.149,
+        "p99": 30.149,
+        "min": 2.271,
+        "max": 30.149
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 38.914,
+        "median": 12.82,
+        "p95": 176.409,
+        "p99": 176.409,
+        "min": 9.596,
+        "max": 176.409
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.202,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.059,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "link": {
+          "initializeMsPerGraphChange": 1.213,
+          "graphChangedMsPerGraphChange": 1.638
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 14,
+        "totalMs": 79.864,
+        "maxMs": 38.775,
+        "byKind": {
+          "minor": {
+            "count": 13,
+            "totalMs": 77.72468495368958
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 2.1395449936389923
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 0,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "force",
+      "size": 1001,
+      "lockExisting": true,
+      "pool": 1181,
+      "visible": 997,
+      "nodesAddedPerExpand": 83,
+      "nodesRemovedPerCollapse": 83,
+      "expand": {
+        "n": 10,
+        "mean": 38.873,
+        "median": 26.25,
+        "p95": 164.661,
+        "p99": 164.661,
+        "min": 14.385,
+        "max": 164.661
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 12.75,
+        "median": 12.808,
+        "p95": 19.091,
+        "p99": 19.091,
+        "min": 5.943,
+        "max": 19.091
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 18.273,
+        "median": 15.085,
+        "p95": 31.013,
+        "p99": 31.013,
+        "min": 11.944,
+        "max": 31.013
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.061,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.021,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "link": {
+          "initializeMsPerGraphChange": 0.385,
+          "graphChangedMsPerGraphChange": 0.752
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 30,
+        "totalMs": 91.285,
+        "maxMs": 7.12,
+        "byKind": {
+          "minor": {
+            "count": 29,
+            "totalMs": 90.24329194426537
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 1.0421310067176819
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 0,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "temporal",
+      "size": 1001,
+      "lockExisting": false,
+      "pool": 1181,
+      "visible": 997,
+      "nodesAddedPerExpand": 83,
+      "nodesRemovedPerCollapse": 83,
+      "expand": {
+        "n": 10,
+        "mean": 31.423,
+        "median": 29.6,
+        "p95": 47.39,
+        "p99": 47.39,
+        "min": 20.51,
+        "max": 47.39
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 27.45,
+        "median": 21.322,
+        "p95": 64.861,
+        "p99": 64.861,
+        "min": 13.529,
+        "max": 64.861
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 21.441,
+        "median": 21.812,
+        "p95": 33.228,
+        "p99": 33.228,
+        "min": 14.057,
+        "max": 33.228
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.049,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.01,
+          "graphChangedMsPerGraphChange": 0
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 26,
+        "totalMs": 36.198,
+        "maxMs": 3.593,
+        "byKind": {
+          "minor": {
+            "count": 26,
+            "totalMs": 36.197775065898895
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 1.2079226507921703e-13,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "mixed",
+      "size": 1001,
+      "lockExisting": false,
+      "pool": 1181,
+      "visible": 997,
+      "nodesAddedPerExpand": 83,
+      "nodesRemovedPerCollapse": 83,
+      "expand": {
+        "n": 10,
+        "mean": 19.304,
+        "median": 17.438,
+        "p95": 36.421,
+        "p99": 36.421,
+        "min": 6.491,
+        "max": 36.421
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 13.485,
+        "median": 12.658,
+        "p95": 21.01,
+        "p99": 21.01,
+        "min": 5.904,
+        "max": 21.01
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 29.06,
+        "median": 31.276,
+        "p95": 47.488,
+        "p99": 47.488,
+        "min": 13.717,
+        "max": 47.488
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.069,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.013,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "link": {
+          "initializeMsPerGraphChange": 1.05,
+          "graphChangedMsPerGraphChange": 0.889
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 20,
+        "totalMs": 95.996,
+        "maxMs": 14.04,
+        "byKind": {
+          "minor": {
+            "count": 19,
+            "totalMs": 81.95527398586273
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 14.040397018194199
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 5.7482907322992105e-12,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "force",
+      "size": 5001,
+      "lockExisting": false,
+      "pool": 5901,
+      "visible": 4973,
+      "nodesAddedPerExpand": 379,
+      "nodesRemovedPerCollapse": 379,
+      "expand": {
+        "n": 10,
+        "mean": 31.423,
+        "median": 23.211,
+        "p95": 88.319,
+        "p99": 88.319,
+        "min": 12.446,
+        "max": 88.319
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 20.336,
+        "median": 19.596,
+        "p95": 30.824,
+        "p99": 30.824,
+        "min": 12.59,
+        "max": 30.824
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 95.438,
+        "median": 66.926,
+        "p95": 290.705,
+        "p99": 290.705,
+        "min": 55.129,
+        "max": 290.705
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.428,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.056,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "link": {
+          "initializeMsPerGraphChange": 2.338,
+          "graphChangedMsPerGraphChange": 4.597
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 75,
+        "totalMs": 204.342,
+        "maxMs": 15.421,
+        "byKind": {
+          "minor": {
+            "count": 73,
+            "totalMs": 188.29937183856964
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 0.6215989887714386
+          },
+          "major": {
+            "count": 1,
+            "totalMs": 15.421483010053635
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 0,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "force",
+      "size": 5001,
+      "lockExisting": true,
+      "pool": 5901,
+      "visible": 4973,
+      "nodesAddedPerExpand": 379,
+      "nodesRemovedPerCollapse": 379,
+      "expand": {
+        "n": 10,
+        "mean": 140.116,
+        "median": 144.362,
+        "p95": 206.646,
+        "p99": 206.646,
+        "min": 84.321,
+        "max": 206.646
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 61.651,
+        "median": 57.474,
+        "p95": 102.062,
+        "p99": 102.062,
+        "min": 43.045,
+        "max": 102.062
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 88.124,
+        "median": 75.895,
+        "p95": 202.306,
+        "p99": 202.306,
+        "min": 51.447,
+        "max": 202.306
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.093,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.035,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "link": {
+          "initializeMsPerGraphChange": 1.691,
+          "graphChangedMsPerGraphChange": 4.778
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 154,
+        "totalMs": 564.606,
+        "maxMs": 48.532,
+        "byKind": {
+          "minor": {
+            "count": 148,
+            "totalMs": 484.19714322686195
+          },
+          "incremental": {
+            "count": 3,
+            "totalMs": 1.4498469829559326
+          },
+          "major": {
+            "count": 3,
+            "totalMs": 78.95950302481651
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 0,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "temporal",
+      "size": 5001,
+      "lockExisting": false,
+      "pool": 5901,
+      "visible": 4973,
+      "nodesAddedPerExpand": 379,
+      "nodesRemovedPerCollapse": 379,
+      "expand": {
+        "n": 10,
+        "mean": 219.309,
+        "median": 203.74,
+        "p95": 332.602,
+        "p99": 332.602,
+        "min": 148.975,
+        "max": 332.602
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 243.107,
+        "median": 198.832,
+        "p95": 466.918,
+        "p99": 466.918,
+        "min": 143.257,
+        "max": 466.918
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 143.896,
+        "median": 129.971,
+        "p95": 212.496,
+        "p99": 212.496,
+        "min": 101.208,
+        "max": 212.496
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.163,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.199,
+          "graphChangedMsPerGraphChange": 0
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 137,
+        "totalMs": 769.701,
+        "maxMs": 55.414,
+        "byKind": {
+          "minor": {
+            "count": 133,
+            "totalMs": 681.5526921749115
+          },
+          "incremental": {
+            "count": 2,
+            "totalMs": 1.9294660091400146
+          },
+          "major": {
+            "count": 2,
+            "totalMs": 86.21932202577591
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 6.821210263296962e-13,
+        "edgeConflicts": 0
+      }
+    },
+    {
+      "scenario": "mixed",
+      "size": 5001,
+      "lockExisting": false,
+      "pool": 5901,
+      "visible": 4973,
+      "nodesAddedPerExpand": 379,
+      "nodesRemovedPerCollapse": 379,
+      "expand": {
+        "n": 10,
+        "mean": 80.389,
+        "median": 65.241,
+        "p95": 152.744,
+        "p99": 152.744,
+        "min": 45.506,
+        "max": 152.744
+      },
+      "collapse": {
+        "n": 10,
+        "mean": 71.109,
+        "median": 66.274,
+        "p95": 140.85,
+        "p99": 140.85,
+        "min": 49.102,
+        "max": 140.85
+      },
+      "tickAfterGraphChange": {
+        "n": 10,
+        "mean": 143.011,
+        "median": 137.31,
+        "p95": 250.691,
+        "p99": 250.691,
+        "min": 97.601,
+        "max": 250.691
+      },
+      "forceReinitialization": {
+        "charge": {
+          "initializeMsPerGraphChange": 0.067,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "collide": {
+          "initializeMsPerGraphChange": 0.038,
+          "graphChangedMsPerGraphChange": 0
+        },
+        "link": {
+          "initializeMsPerGraphChange": 2.7,
+          "graphChangedMsPerGraphChange": 6.44
+        }
+      },
+      "initializeCallsPerOperationPair": 2,
+      "gc": {
+        "count": 108,
+        "totalMs": 317.105,
+        "maxMs": 16.693,
+        "byKind": {
+          "minor": {
+            "count": 106,
+            "totalMs": 300.7990501523018
+          },
+          "incremental": {
+            "count": 1,
+            "totalMs": 0.7377200126647949
+          },
+          "major": {
+            "count": 1,
+            "totalMs": 15.568479984998703
+          }
+        }
+      },
+      "correctness": {
+        "withinTolerance": true,
+        "maxEdgeLengthResidual": 5.4711790653527714e-11,
+        "edgeConflicts": 0
+      }
+    }
+  ],
+  "profile": [
+    {
+      "scenario": "force",
+      "size": 189,
+      "ticks": 150,
+      "msPerTick": 2.76,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 1.193,
+          "share": 0.432
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 0.548,
+          "share": 0.199
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 0.355,
+          "share": 0.129
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 0.295,
+          "share": 0.107
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.132,
+          "share": 0.048
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 0.099,
+          "share": 0.036
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 0.087,
+          "share": 0.032
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.027,
+          "share": 0.01
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.024,
+          "share": 0.009
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 0.566,
+          "share": 0.205
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 0.539,
+          "share": 0.195
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 0.508,
+          "share": 0.184
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 0.355,
+          "share": 0.129
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.185,
+          "share": 0.067
+        },
+        {
+          "name": "(anonymous)",
+          "where": "src/motion/benchmark/run.mjs:381",
+          "msPerTick": 0.121,
+          "share": 0.044
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.09,
+          "share": 0.032
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 0.088,
+          "share": 0.032
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 0.087,
+          "share": 0.032
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.055,
+          "share": 0.02
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.043,
+          "share": 0.015
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 0.04,
+          "share": 0.015
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:182",
+          "msPerTick": 0.027,
+          "share": 0.01
+        },
+        {
+          "name": "quadtree",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:347",
+          "msPerTick": 0.018,
+          "share": 0.007
+        }
+      ]
+    },
+    {
+      "scenario": "cartesian",
+      "size": 189,
+      "ticks": 150,
+      "msPerTick": 2.235,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 0.929,
+          "share": 0.415
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 0.381,
+          "share": 0.17
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 0.265,
+          "share": 0.119
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 0.249,
+          "share": 0.111
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 0.233,
+          "share": 0.104
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.1,
+          "share": 0.045
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 0.062,
+          "share": 0.028
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.014,
+          "share": 0.006
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.002,
+          "share": 0.001
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.002,
+          "share": 0.001
+        }
+      ],
+      "top": [
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 0.497,
+          "share": 0.222
+        },
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 0.395,
+          "share": 0.177
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 0.381,
+          "share": 0.17
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 0.248,
+          "share": 0.111
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.164,
+          "share": 0.073
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 0.136,
+          "share": 0.061
+        },
+        {
+          "name": "jiggle",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:53",
+          "msPerTick": 0.081,
+          "share": 0.036
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.072,
+          "share": 0.032
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 0.062,
+          "share": 0.028
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.06,
+          "share": 0.027
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.041,
+          "share": 0.018
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 0.037,
+          "share": 0.017
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 0.017,
+          "share": 0.008
+        },
+        {
+          "name": "stepAlongConstraint",
+          "where": "src/motion/motionDescriptors.js:315",
+          "msPerTick": 0.012,
+          "share": 0.006
+        }
+      ]
+    },
+    {
+      "scenario": "radial",
+      "size": 189,
+      "ticks": 150,
+      "msPerTick": 4.296,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 1.492,
+          "share": 0.347
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 0.723,
+          "share": 0.168
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 0.681,
+          "share": 0.159
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 0.498,
+          "share": 0.116
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 0.253,
+          "share": 0.059
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.241,
+          "share": 0.056
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.23,
+          "share": 0.054
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 0.174,
+          "share": 0.041
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.002,
+          "share": 0
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.002,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 0.723,
+          "share": 0.168
+        },
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 0.723,
+          "share": 0.168
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 0.718,
+          "share": 0.167
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 0.507,
+          "share": 0.118
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.416,
+          "share": 0.097
+        },
+        {
+          "name": "x$2",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:57",
+          "msPerTick": 0.214,
+          "share": 0.05
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 0.174,
+          "share": 0.041
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 0.174,
+          "share": 0.04
+        },
+        {
+          "name": "stepAlongConstraint",
+          "where": "src/motion/motionDescriptors.js:315",
+          "msPerTick": 0.133,
+          "share": 0.031
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 0.106,
+          "share": 0.025
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.08,
+          "share": 0.019
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.075,
+          "share": 0.018
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.072,
+          "share": 0.017
+        },
+        {
+          "name": "projectVelocity",
+          "where": "src/motion/motionDescriptors.js:193",
+          "msPerTick": 0.062,
+          "share": 0.014
+        }
+      ]
+    },
+    {
+      "scenario": "temporal",
+      "size": 189,
+      "ticks": 150,
+      "msPerTick": 3.994,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 1.588,
+          "share": 0.398
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 0.815,
+          "share": 0.204
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 0.742,
+          "share": 0.186
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 0.43,
+          "share": 0.108
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 0.3,
+          "share": 0.075
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 0.102,
+          "share": 0.025
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.017,
+          "share": 0.004
+        }
+      ],
+      "top": [
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 0.876,
+          "share": 0.219
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 0.815,
+          "share": 0.204
+        },
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 0.677,
+          "share": 0.169
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 0.419,
+          "share": 0.105
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.189,
+          "share": 0.047
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.15,
+          "share": 0.038
+        },
+        {
+          "name": "_solveEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2454",
+          "msPerTick": 0.139,
+          "share": 0.035
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.136,
+          "share": 0.034
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.105,
+          "share": 0.026
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 0.102,
+          "share": 0.025
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 0.098,
+          "share": 0.024
+        },
+        {
+          "name": "articulatedEdge",
+          "where": "src/motion/constrainedMotionEngine.js:2474",
+          "msPerTick": 0.09,
+          "share": 0.023
+        },
+        {
+          "name": "_stepEdgeChild",
+          "where": "src/motion/constrainedMotionEngine.js:2374",
+          "msPerTick": 0.068,
+          "share": 0.017
+        },
+        {
+          "name": "_projectEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2354",
+          "msPerTick": 0.051,
+          "share": 0.013
+        }
+      ]
+    },
+    {
+      "scenario": "locks",
+      "size": 189,
+      "ticks": 150,
+      "msPerTick": 12.235,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 3.82,
+          "share": 0.312
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 3.773,
+          "share": 0.308
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 1.543,
+          "share": 0.126
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 0.91,
+          "share": 0.074
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 0.784,
+          "share": 0.064
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 0.759,
+          "share": 0.062
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.471,
+          "share": 0.038
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.121,
+          "share": 0.01
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.029,
+          "share": 0.002
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.024,
+          "share": 0.002
+        }
+      ],
+      "top": [
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 3.768,
+          "share": 0.308
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 2.484,
+          "share": 0.203
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 1.42,
+          "share": 0.116
+        },
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 1.237,
+          "share": 0.101
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 0.91,
+          "share": 0.074
+        },
+        {
+          "name": "x$2",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:57",
+          "msPerTick": 0.452,
+          "share": 0.037
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.403,
+          "share": 0.033
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.38,
+          "share": 0.031
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.361,
+          "share": 0.03
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 0.193,
+          "share": 0.016
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.186,
+          "share": 0.015
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 0.123,
+          "share": 0.01
+        },
+        {
+          "name": "(anonymous)",
+          "where": "src/motion/benchmark/run.mjs:381",
+          "msPerTick": 0.121,
+          "share": 0.01
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 0.099,
+          "share": 0.008
+        }
+      ]
+    },
+    {
+      "scenario": "chains",
+      "size": 189,
+      "ticks": 150,
+      "msPerTick": 5.288,
+      "categories": [
+        {
+          "name": "other (runtime)",
+          "msPerTick": 2.147,
+          "share": 0.406
+        },
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 0.961,
+          "share": 0.182
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 0.915,
+          "share": 0.173
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 0.663,
+          "share": 0.125
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 0.279,
+          "share": 0.053
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 0.203,
+          "share": 0.038
+        },
+        {
+          "name": "engine: chainSolver",
+          "msPerTick": 0.093,
+          "share": 0.018
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.02,
+          "share": 0.004
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.005,
+          "share": 0.001
+        }
+      ],
+      "top": [
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 2.147,
+          "share": 0.406
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 0.53,
+          "share": 0.1
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 0.465,
+          "share": 0.088
+        },
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 0.45,
+          "share": 0.085
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 0.279,
+          "share": 0.053
+        },
+        {
+          "name": "_solveEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2454",
+          "msPerTick": 0.271,
+          "share": 0.051
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.139,
+          "share": 0.026
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 0.133,
+          "share": 0.025
+        },
+        {
+          "name": "articulatedEdge",
+          "where": "src/motion/constrainedMotionEngine.js:2474",
+          "msPerTick": 0.131,
+          "share": 0.025
+        },
+        {
+          "name": "_stepEdgeChild",
+          "where": "src/motion/constrainedMotionEngine.js:2374",
+          "msPerTick": 0.127,
+          "share": 0.024
+        },
+        {
+          "name": "_projectEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2354",
+          "msPerTick": 0.096,
+          "share": 0.018
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.095,
+          "share": 0.018
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 0.072,
+          "share": 0.014
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.054,
+          "share": 0.01
+        }
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "size": 189,
+      "ticks": 150,
+      "msPerTick": 5.783,
+      "categories": [
+        {
+          "name": "other (runtime)",
+          "msPerTick": 1.676,
+          "share": 0.29
+        },
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 1.555,
+          "share": 0.269
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 1.287,
+          "share": 0.222
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 0.353,
+          "share": 0.061
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 0.296,
+          "share": 0.051
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.188,
+          "share": 0.032
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 0.18,
+          "share": 0.031
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.112,
+          "share": 0.019
+        },
+        {
+          "name": "engine: solutionSelection",
+          "msPerTick": 0.079,
+          "share": 0.014
+        },
+        {
+          "name": "engine: constraintGeometry",
+          "msPerTick": 0.038,
+          "share": 0.007
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.013,
+          "share": 0.002
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.007,
+          "share": 0.001
+        }
+      ],
+      "top": [
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 1.674,
+          "share": 0.289
+        },
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 0.97,
+          "share": 0.168
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 0.547,
+          "share": 0.095
+        },
+        {
+          "name": "_solveEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2454",
+          "msPerTick": 0.355,
+          "share": 0.061
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 0.328,
+          "share": 0.057
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 0.292,
+          "share": 0.05
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.258,
+          "share": 0.045
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.189,
+          "share": 0.033
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 0.18,
+          "share": 0.031
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.148,
+          "share": 0.026
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.133,
+          "share": 0.023
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:182",
+          "msPerTick": 0.112,
+          "share": 0.019
+        },
+        {
+          "name": "articulatedEdge",
+          "where": "src/motion/constrainedMotionEngine.js:2474",
+          "msPerTick": 0.063,
+          "share": 0.011
+        },
+        {
+          "name": "projectVelocity",
+          "where": "src/motion/motionDescriptors.js:193",
+          "msPerTick": 0.059,
+          "share": 0.01
+        }
+      ]
+    },
+    {
+      "scenario": "force",
+      "size": 1001,
+      "ticks": 150,
+      "msPerTick": 19.51,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 10.827,
+          "share": 0.555
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 3.077,
+          "share": 0.158
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 1.721,
+          "share": 0.088
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 1.695,
+          "share": 0.087
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 1.294,
+          "share": 0.066
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 0.614,
+          "share": 0.031
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.198,
+          "share": 0.01
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.045,
+          "share": 0.002
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.031,
+          "share": 0.002
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.007,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 5.406,
+          "share": 0.277
+        },
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 5.097,
+          "share": 0.261
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 2.857,
+          "share": 0.146
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 1.294,
+          "share": 0.066
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.956,
+          "share": 0.049
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 0.929,
+          "share": 0.048
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.638,
+          "share": 0.033
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 0.612,
+          "share": 0.031
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.567,
+          "share": 0.029
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 0.324,
+          "share": 0.017
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.224,
+          "share": 0.011
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 0.22,
+          "share": 0.011
+        },
+        {
+          "name": "x$2",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:57",
+          "msPerTick": 0.143,
+          "share": 0.007
+        },
+        {
+          "name": "tree_visit",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:296",
+          "msPerTick": 0.05,
+          "share": 0.003
+        }
+      ]
+    },
+    {
+      "scenario": "cartesian",
+      "size": 1001,
+      "ticks": 150,
+      "msPerTick": 20.36,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 10.982,
+          "share": 0.539
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 3.293,
+          "share": 0.162
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 1.889,
+          "share": 0.093
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 1.52,
+          "share": 0.075
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 1.307,
+          "share": 0.064
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 0.707,
+          "share": 0.035
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.374,
+          "share": 0.018
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.18,
+          "share": 0.009
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.085,
+          "share": 0.004
+        },
+        {
+          "name": "engine: seededRandom",
+          "msPerTick": 0.022,
+          "share": 0.001
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.002,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 5.69,
+          "share": 0.279
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 5.018,
+          "share": 0.246
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 3.05,
+          "share": 0.15
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 1.52,
+          "share": 0.075
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 0.989,
+          "share": 0.049
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.746,
+          "share": 0.037
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.707,
+          "share": 0.035
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 0.675,
+          "share": 0.033
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.495,
+          "share": 0.024
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 0.275,
+          "share": 0.014
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 0.242,
+          "share": 0.012
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.192,
+          "share": 0.009
+        },
+        {
+          "name": "jiggle",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:53",
+          "msPerTick": 0.157,
+          "share": 0.008
+        },
+        {
+          "name": "stepAlongConstraint",
+          "where": "src/motion/motionDescriptors.js:315",
+          "msPerTick": 0.156,
+          "share": 0.008
+        }
+      ]
+    },
+    {
+      "scenario": "radial",
+      "size": 1001,
+      "ticks": 150,
+      "msPerTick": 25.636,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 14.278,
+          "share": 0.557
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 3.785,
+          "share": 0.148
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 1.78,
+          "share": 0.069
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 1.76,
+          "share": 0.069
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 1.391,
+          "share": 0.054
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 1.217,
+          "share": 0.047
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 0.984,
+          "share": 0.038
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.364,
+          "share": 0.014
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.066,
+          "share": 0.003
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.01,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 7.526,
+          "share": 0.294
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 6.17,
+          "share": 0.241
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 3.392,
+          "share": 0.132
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 1.78,
+          "share": 0.069
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 0.984,
+          "share": 0.038
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 0.785,
+          "share": 0.031
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.762,
+          "share": 0.03
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.707,
+          "share": 0.028
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.616,
+          "share": 0.024
+        },
+        {
+          "name": "stepAlongConstraint",
+          "where": "src/motion/motionDescriptors.js:315",
+          "msPerTick": 0.586,
+          "share": 0.023
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 0.582,
+          "share": 0.023
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 0.393,
+          "share": 0.015
+        },
+        {
+          "name": "projectVelocity",
+          "where": "src/motion/motionDescriptors.js:193",
+          "msPerTick": 0.33,
+          "share": 0.013
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.212,
+          "share": 0.008
+        }
+      ]
+    },
+    {
+      "scenario": "temporal",
+      "size": 1001,
+      "ticks": 150,
+      "msPerTick": 32.001,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 13.145,
+          "share": 0.411
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 9.556,
+          "share": 0.299
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 4.59,
+          "share": 0.143
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 1.69,
+          "share": 0.053
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 1.585,
+          "share": 0.05
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 1.032,
+          "share": 0.032
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.394,
+          "share": 0.012
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.005,
+          "share": 0
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.003,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 6.48,
+          "share": 0.202
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 6.169,
+          "share": 0.193
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 4.381,
+          "share": 0.137
+        },
+        {
+          "name": "_solveEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2454",
+          "msPerTick": 2.664,
+          "share": 0.083
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 1.585,
+          "share": 0.05
+        },
+        {
+          "name": "articulatedEdge",
+          "where": "src/motion/constrainedMotionEngine.js:2474",
+          "msPerTick": 1.472,
+          "share": 0.046
+        },
+        {
+          "name": "_stepEdgeChild",
+          "where": "src/motion/constrainedMotionEngine.js:2374",
+          "msPerTick": 1.391,
+          "share": 0.043
+        },
+        {
+          "name": "_projectEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2354",
+          "msPerTick": 1.221,
+          "share": 0.038
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 1.09,
+          "share": 0.034
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 1.032,
+          "share": 0.032
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.895,
+          "share": 0.028
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.845,
+          "share": 0.026
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.816,
+          "share": 0.025
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.698,
+          "share": 0.022
+        }
+      ]
+    },
+    {
+      "scenario": "locks",
+      "size": 1001,
+      "ticks": 150,
+      "msPerTick": 29.984,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 17.695,
+          "share": 0.59
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 3.339,
+          "share": 0.111
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 2.873,
+          "share": 0.096
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 2.598,
+          "share": 0.087
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 2.102,
+          "share": 0.07
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 0.728,
+          "share": 0.024
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.477,
+          "share": 0.016
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.107,
+          "share": 0.004
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.052,
+          "share": 0.002
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.011,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 8.691,
+          "share": 0.29
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 8.367,
+          "share": 0.279
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 3.006,
+          "share": 0.1
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 2.598,
+          "share": 0.087
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 1.458,
+          "share": 0.049
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 1.234,
+          "share": 0.041
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.857,
+          "share": 0.029
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.757,
+          "share": 0.025
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 0.724,
+          "share": 0.024
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 0.637,
+          "share": 0.021
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.558,
+          "share": 0.019
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 0.334,
+          "share": 0.011
+        },
+        {
+          "name": "x$2",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:57",
+          "msPerTick": 0.263,
+          "share": 0.009
+        },
+        {
+          "name": "x$1",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:279",
+          "msPerTick": 0.186,
+          "share": 0.006
+        }
+      ]
+    },
+    {
+      "scenario": "chains",
+      "size": 1001,
+      "ticks": 150,
+      "msPerTick": 42.833,
+      "categories": [
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 16.537,
+          "share": 0.386
+        },
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 15.411,
+          "share": 0.36
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 4.308,
+          "share": 0.101
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 2.373,
+          "share": 0.055
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 1.857,
+          "share": 0.043
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.803,
+          "share": 0.019
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 0.785,
+          "share": 0.018
+        },
+        {
+          "name": "engine: chainSolver",
+          "msPerTick": 0.728,
+          "share": 0.017
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.021,
+          "share": 0
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.009,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 8.918,
+          "share": 0.208
+        },
+        {
+          "name": "_solveEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2454",
+          "msPerTick": 5.917,
+          "share": 0.138
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 5.901,
+          "share": 0.138
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 4.085,
+          "share": 0.095
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 2.373,
+          "share": 0.055
+        },
+        {
+          "name": "articulatedEdge",
+          "where": "src/motion/constrainedMotionEngine.js:2474",
+          "msPerTick": 2.276,
+          "share": 0.053
+        },
+        {
+          "name": "_projectEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2354",
+          "msPerTick": 2.245,
+          "share": 0.052
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 1.851,
+          "share": 0.043
+        },
+        {
+          "name": "_stepEdgeChild",
+          "where": "src/motion/constrainedMotionEngine.js:2374",
+          "msPerTick": 1.777,
+          "share": 0.041
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 1.191,
+          "share": 0.028
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.933,
+          "share": 0.022
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 0.926,
+          "share": 0.022
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 0.769,
+          "share": 0.018
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.667,
+          "share": 0.016
+        }
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "size": 1001,
+      "ticks": 150,
+      "msPerTick": 30.218,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 11.731,
+          "share": 0.388
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 6.281,
+          "share": 0.208
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 3.756,
+          "share": 0.124
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 2.153,
+          "share": 0.071
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 1.685,
+          "share": 0.056
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 1.611,
+          "share": 0.053
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 1.383,
+          "share": 0.046
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 0.671,
+          "share": 0.022
+        },
+        {
+          "name": "engine: solutionSelection",
+          "msPerTick": 0.481,
+          "share": 0.016
+        },
+        {
+          "name": "engine: constraintGeometry",
+          "msPerTick": 0.385,
+          "share": 0.013
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.075,
+          "share": 0.002
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.006,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 6.478,
+          "share": 0.214
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 4.926,
+          "share": 0.163
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 3.259,
+          "share": 0.108
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 2.153,
+          "share": 0.071
+        },
+        {
+          "name": "_solveEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2454",
+          "msPerTick": 1.777,
+          "share": 0.059
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 1.568,
+          "share": 0.052
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 1.094,
+          "share": 0.036
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 1.06,
+          "share": 0.035
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 0.91,
+          "share": 0.03
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 0.678,
+          "share": 0.022
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 0.631,
+          "share": 0.021
+        },
+        {
+          "name": "articulatedEdge",
+          "where": "src/motion/constrainedMotionEngine.js:2474",
+          "msPerTick": 0.596,
+          "share": 0.02
+        },
+        {
+          "name": "x$2",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:57",
+          "msPerTick": 0.565,
+          "share": 0.019
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 0.497,
+          "share": 0.016
+        }
+      ]
+    },
+    {
+      "scenario": "force",
+      "size": 5001,
+      "ticks": 40,
+      "msPerTick": 198.186,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 112.577,
+          "share": 0.568
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 25.307,
+          "share": 0.128
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 19.42,
+          "share": 0.098
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 10.246,
+          "share": 0.052
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 8.664,
+          "share": 0.044
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 7.931,
+          "share": 0.04
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 7.791,
+          "share": 0.039
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 3.889,
+          "share": 0.02
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 1.418,
+          "share": 0.007
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.943,
+          "share": 0.005
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 58.672,
+          "share": 0.296
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 48.201,
+          "share": 0.243
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 22.71,
+          "share": 0.115
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 19.42,
+          "share": 0.098
+        },
+        {
+          "name": "(anonymous)",
+          "where": "src/motion/benchmark/run.mjs:381",
+          "msPerTick": 8.664,
+          "share": 0.044
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 7.924,
+          "share": 0.04
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 6.417,
+          "share": 0.032
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 5.704,
+          "share": 0.029
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 5.673,
+          "share": 0.029
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 3.778,
+          "share": 0.019
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 2.597,
+          "share": 0.013
+        },
+        {
+          "name": "x$1",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:279",
+          "msPerTick": 2.124,
+          "share": 0.011
+        },
+        {
+          "name": "x$2",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:57",
+          "msPerTick": 1.649,
+          "share": 0.008
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 1.22,
+          "share": 0.006
+        }
+      ]
+    },
+    {
+      "scenario": "cartesian",
+      "size": 5001,
+      "ticks": 40,
+      "msPerTick": 202.234,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 99.02,
+          "share": 0.49
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 34.626,
+          "share": 0.171
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 33.35,
+          "share": 0.165
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 12.427,
+          "share": 0.061
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 11.531,
+          "share": 0.057
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 5.404,
+          "share": 0.027
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 4.289,
+          "share": 0.021
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.986,
+          "share": 0.005
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.407,
+          "share": 0.002
+        },
+        {
+          "name": "engine: seededRandom",
+          "msPerTick": 0.171,
+          "share": 0.001
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.024,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 55.388,
+          "share": 0.274
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 39.563,
+          "share": 0.196
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 33.35,
+          "share": 0.165
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 31.61,
+          "share": 0.156
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 6.614,
+          "share": 0.033
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 5.95,
+          "share": 0.029
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 5.153,
+          "share": 0.025
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 4.309,
+          "share": 0.021
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 4.264,
+          "share": 0.021
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 4.069,
+          "share": 0.02
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 3.016,
+          "share": 0.015
+        },
+        {
+          "name": "jiggle",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:53",
+          "msPerTick": 2.072,
+          "share": 0.01
+        },
+        {
+          "name": "x$1",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:279",
+          "msPerTick": 1.634,
+          "share": 0.008
+        },
+        {
+          "name": "x$2",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:57",
+          "msPerTick": 1.36,
+          "share": 0.007
+        }
+      ]
+    },
+    {
+      "scenario": "radial",
+      "size": 5001,
+      "ticks": 40,
+      "msPerTick": 260.111,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 131.738,
+          "share": 0.506
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 44.029,
+          "share": 0.169
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 26.022,
+          "share": 0.1
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 18.94,
+          "share": 0.073
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 17.121,
+          "share": 0.066
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 10.503,
+          "share": 0.04
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 6.804,
+          "share": 0.026
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 4.302,
+          "share": 0.017
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.639,
+          "share": 0.002
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.014,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 75.146,
+          "share": 0.289
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 52.567,
+          "share": 0.202
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 40.275,
+          "share": 0.155
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 26.022,
+          "share": 0.1
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 10.503,
+          "share": 0.04
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 10.095,
+          "share": 0.039
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 8.931,
+          "share": 0.034
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 7.542,
+          "share": 0.029
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 7.198,
+          "share": 0.028
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 4.026,
+          "share": 0.015
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 3.754,
+          "share": 0.014
+        },
+        {
+          "name": "projectVelocity",
+          "where": "src/motion/motionDescriptors.js:193",
+          "msPerTick": 2.692,
+          "share": 0.01
+        },
+        {
+          "name": "x$2",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:57",
+          "msPerTick": 2.637,
+          "share": 0.01
+        },
+        {
+          "name": "stepAlongConstraint",
+          "where": "src/motion/motionDescriptors.js:315",
+          "msPerTick": 2.342,
+          "share": 0.009
+        }
+      ]
+    },
+    {
+      "scenario": "temporal",
+      "size": 5001,
+      "ticks": 40,
+      "msPerTick": 252.617,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 96.208,
+          "share": 0.381
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 75.761,
+          "share": 0.3
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 24.114,
+          "share": 0.095
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 23.358,
+          "share": 0.092
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 18.492,
+          "share": 0.073
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 12.048,
+          "share": 0.048
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 2.61,
+          "share": 0.01
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.02,
+          "share": 0
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.006,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 54.414,
+          "share": 0.215
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 38.646,
+          "share": 0.153
+        },
+        {
+          "name": "_solveEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2454",
+          "msPerTick": 24.461,
+          "share": 0.097
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 23.254,
+          "share": 0.092
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 21.416,
+          "share": 0.085
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 18.492,
+          "share": 0.073
+        },
+        {
+          "name": "articulatedEdge",
+          "where": "src/motion/constrainedMotionEngine.js:2474",
+          "msPerTick": 13.254,
+          "share": 0.052
+        },
+        {
+          "name": "_projectEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2354",
+          "msPerTick": 10.996,
+          "share": 0.044
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 9.207,
+          "share": 0.036
+        },
+        {
+          "name": "_stepEdgeChild",
+          "where": "src/motion/constrainedMotionEngine.js:2374",
+          "msPerTick": 6.935,
+          "share": 0.027
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 6.769,
+          "share": 0.027
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 6,
+          "share": 0.024
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 4.878,
+          "share": 0.019
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 3.933,
+          "share": 0.016
+        }
+      ]
+    },
+    {
+      "scenario": "locks",
+      "size": 5001,
+      "ticks": 40,
+      "msPerTick": 244.498,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 140.184,
+          "share": 0.573
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 39.023,
+          "share": 0.16
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 20.504,
+          "share": 0.084
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 20.44,
+          "share": 0.084
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 12.867,
+          "share": 0.053
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 6.573,
+          "share": 0.027
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 2.843,
+          "share": 0.012
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 1.356,
+          "share": 0.006
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.6,
+          "share": 0.002
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.109,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 82.99,
+          "share": 0.339
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 50.987,
+          "share": 0.209
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 36.815,
+          "share": 0.151
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 20.504,
+          "share": 0.084
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 12.785,
+          "share": 0.052
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 6.556,
+          "share": 0.027
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 6.208,
+          "share": 0.025
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 6.184,
+          "share": 0.025
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 6.025,
+          "share": 0.025
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 5.507,
+          "share": 0.023
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 2.208,
+          "share": 0.009
+        },
+        {
+          "name": "x$2",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:57",
+          "msPerTick": 1.544,
+          "share": 0.006
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 1.46,
+          "share": 0.006
+        },
+        {
+          "name": "tree_visit",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:296",
+          "msPerTick": 1.157,
+          "share": 0.005
+        }
+      ]
+    },
+    {
+      "scenario": "chains",
+      "size": 5001,
+      "ticks": 40,
+      "msPerTick": 337.494,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 135.127,
+          "share": 0.4
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 115.772,
+          "share": 0.343
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 33.238,
+          "share": 0.098
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 27.601,
+          "share": 0.082
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 12.582,
+          "share": 0.037
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 8.634,
+          "share": 0.026
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 3.367,
+          "share": 0.01
+        },
+        {
+          "name": "engine: chainSolver",
+          "msPerTick": 1.079,
+          "share": 0.003
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 0.079,
+          "share": 0
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.015,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 75.894,
+          "share": 0.225
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 52.441,
+          "share": 0.155
+        },
+        {
+          "name": "_solveEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2454",
+          "msPerTick": 35.772,
+          "share": 0.106
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 30.72,
+          "share": 0.091
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 27.601,
+          "share": 0.082
+        },
+        {
+          "name": "articulatedEdge",
+          "where": "src/motion/constrainedMotionEngine.js:2474",
+          "msPerTick": 20.869,
+          "share": 0.062
+        },
+        {
+          "name": "_projectEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2354",
+          "msPerTick": 20.714,
+          "share": 0.061
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 13.085,
+          "share": 0.039
+        },
+        {
+          "name": "_stepEdgeChild",
+          "where": "src/motion/constrainedMotionEngine.js:2374",
+          "msPerTick": 11.257,
+          "share": 0.033
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 9.383,
+          "share": 0.028
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 8.597,
+          "share": 0.025
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 6.913,
+          "share": 0.02
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 6.792,
+          "share": 0.02
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 4.869,
+          "share": 0.014
+        }
+      ]
+    },
+    {
+      "scenario": "mixed",
+      "size": 5001,
+      "ticks": 40,
+      "msPerTick": 195.814,
+      "categories": [
+        {
+          "name": "D3 forceManyBody",
+          "msPerTick": 80.822,
+          "share": 0.413
+        },
+        {
+          "name": "engine: constrainedMotionEngine",
+          "msPerTick": 39.389,
+          "share": 0.201
+        },
+        {
+          "name": "D3 forceCollide",
+          "msPerTick": 29.557,
+          "share": 0.151
+        },
+        {
+          "name": "garbage collection",
+          "msPerTick": 15.976,
+          "share": 0.082
+        },
+        {
+          "name": "D3 quadtree (many-body and collide)",
+          "msPerTick": 8.974,
+          "share": 0.046
+        },
+        {
+          "name": "other (runtime)",
+          "msPerTick": 8.434,
+          "share": 0.043
+        },
+        {
+          "name": "engine: motionDescriptors",
+          "msPerTick": 5.364,
+          "share": 0.027
+        },
+        {
+          "name": "D3 other",
+          "msPerTick": 3.547,
+          "share": 0.018
+        },
+        {
+          "name": "engine: solutionSelection",
+          "msPerTick": 1.998,
+          "share": 0.01
+        },
+        {
+          "name": "engine: constraintGeometry",
+          "msPerTick": 1.032,
+          "share": 0.005
+        },
+        {
+          "name": "D3 forceLink",
+          "msPerTick": 0.682,
+          "share": 0.003
+        },
+        {
+          "name": "benchmark harness",
+          "msPerTick": 0.039,
+          "share": 0
+        }
+      ],
+      "top": [
+        {
+          "name": "apply",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:481",
+          "msPerTick": 47.333,
+          "share": 0.242
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:443",
+          "msPerTick": 30.959,
+          "share": 0.158
+        },
+        {
+          "name": "force",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:74",
+          "msPerTick": 27.178,
+          "share": 0.139
+        },
+        {
+          "name": "(garbage collector)",
+          "where": ":0",
+          "msPerTick": 15.976,
+          "share": 0.082
+        },
+        {
+          "name": "_solveEdgeVelocities",
+          "where": "src/motion/constrainedMotionEngine.js:2454",
+          "msPerTick": 13.376,
+          "share": 0.068
+        },
+        {
+          "name": "post",
+          "where": "node:inspector:118",
+          "msPerTick": 8.434,
+          "share": 0.043
+        },
+        {
+          "name": "_projectVelocitiesAfterForce",
+          "where": "src/motion/constrainedMotionEngine.js:2414",
+          "msPerTick": 7.045,
+          "share": 0.036
+        },
+        {
+          "name": "tick",
+          "where": "src/motion/constrainedMotionEngine.js:442",
+          "msPerTick": 6.21,
+          "share": 0.032
+        },
+        {
+          "name": "articulatedEdge",
+          "where": "src/motion/constrainedMotionEngine.js:2474",
+          "msPerTick": 4.454,
+          "share": 0.023
+        },
+        {
+          "name": "addAll",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:51",
+          "msPerTick": 3.982,
+          "share": 0.02
+        },
+        {
+          "name": "tree_visitAfter",
+          "where": "node_modules/d3-quadtree/dist/d3-quadtree.mjs:311",
+          "msPerTick": 3.95,
+          "share": 0.02
+        },
+        {
+          "name": "measureResiduals",
+          "where": "src/motion/constrainedMotionEngine.js:807",
+          "msPerTick": 2.71,
+          "share": 0.014
+        },
+        {
+          "name": "accumulate",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:455",
+          "msPerTick": 2.53,
+          "share": 0.013
+        },
+        {
+          "name": "prepare",
+          "where": "node_modules/d3-force/dist/d3-force.mjs:117",
+          "msPerTick": 2.379,
+          "share": 0.012
+        }
+      ]
+    }
+  ],
+  "alloc": [],
+  "tree189": {
+    "nodes": 189,
+    "leaves": 95,
+    "height": 11,
+    "pxPerMa": 4
+  },
+  "tree1001": {
+    "nodes": 1001,
+    "leaves": 501,
+    "height": 18,
+    "pxPerMa": 11.163
+  },
+  "tree5001": {
+    "nodes": 5001,
+    "leaves": 2501,
+    "height": 27,
+    "pxPerMa": 55.727
+  }
+}

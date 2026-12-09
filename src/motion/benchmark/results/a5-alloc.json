@@ -1,0 +1,250 @@
+{
+  "environment": {
+    "node": "v22.23.4",
+    "v8": "12.4.254.21-node.57",
+    "platform": "Darwin 24.6.0 x64",
+    "cpu": "Intel(R) Core(TM) i5-8259U CPU @ 2.30GHz",
+    "logicalCpus": 8,
+    "memoryGiB": 8,
+    "d3Force": "3.0.1",
+    "execArgv": [
+      "--expose-gc",
+      "--min-semi-space-size=256 (189, 1001) / 512 (5001)",
+      "--max-semi-space-size=512 / 1024"
+    ],
+    "gcExposed": true,
+    "seed": 20261208,
+    "quick": false
+  },
+  "modes": [
+    "alloc"
+  ],
+  "sizes": [
+    189,
+    1001,
+    5001
+  ],
+  "scenarios": [
+    "force",
+    "cartesian",
+    "radial",
+    "temporal",
+    "locks",
+    "chains",
+    "mixed"
+  ],
+  "ticks": [],
+  "ops": {},
+  "dynamic": [],
+  "profile": [],
+  "alloc": [
+    {
+      "scenario": "force",
+      "size": 189,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 1991784,
+      "allocatedKiBPerNodeTick": 10.292,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "cartesian",
+      "size": 189,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 2042006,
+      "allocatedKiBPerNodeTick": 10.551,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "radial",
+      "size": 189,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 3245302,
+      "allocatedKiBPerNodeTick": 16.768,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "temporal",
+      "size": 189,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 2997255,
+      "allocatedKiBPerNodeTick": 15.487,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "locks",
+      "size": 189,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 2105242,
+      "allocatedKiBPerNodeTick": 10.878,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "chains",
+      "size": 189,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 3438134,
+      "allocatedKiBPerNodeTick": 17.765,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "mixed",
+      "size": 189,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 2665663,
+      "allocatedKiBPerNodeTick": 13.773,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "force",
+      "size": 1001,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 15322087,
+      "allocatedKiBPerNodeTick": 14.948,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "cartesian",
+      "size": 1001,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 16156621,
+      "allocatedKiBPerNodeTick": 15.762,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "radial",
+      "size": 1001,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 16304886,
+      "allocatedKiBPerNodeTick": 15.907,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "temporal",
+      "size": 1001,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 16495788,
+      "allocatedKiBPerNodeTick": 16.093,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "locks",
+      "size": 1001,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 16169154,
+      "allocatedKiBPerNodeTick": 15.774,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "chains",
+      "size": 1001,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 16012101,
+      "allocatedKiBPerNodeTick": 15.621,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "mixed",
+      "size": 1001,
+      "window": 10,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 18510998,
+      "allocatedKiBPerNodeTick": 18.059,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "force",
+      "size": 5001,
+      "window": 2,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 94381736,
+      "allocatedKiBPerNodeTick": 18.43,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "cartesian",
+      "size": 5001,
+      "window": 2,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 103461860,
+      "allocatedKiBPerNodeTick": 20.203,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "radial",
+      "size": 5001,
+      "window": 2,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 102091840,
+      "allocatedKiBPerNodeTick": 19.936,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "temporal",
+      "size": 5001,
+      "window": 2,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 104514780,
+      "allocatedKiBPerNodeTick": 20.409,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "locks",
+      "size": 5001,
+      "window": 2,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 101175212,
+      "allocatedKiBPerNodeTick": 19.757,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "chains",
+      "size": 5001,
+      "window": 2,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 104016928,
+      "allocatedKiBPerNodeTick": 20.312,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    },
+    {
+      "scenario": "mixed",
+      "size": 5001,
+      "window": 2,
+      "gcDuringWindow": 0,
+      "allocatedBytesPerTick": 111938704,
+      "allocatedKiBPerNodeTick": 21.859,
+      "note": "no collection ran in the window, so heap growth is bytes allocated"
+    }
+  ],
+  "stability": [],
+  "tree189": {
+    "nodes": 189,
+    "leaves": 95,
+    "height": 11,
+    "pxPerMa": 4
+  },
+  "tree1001": {
+    "nodes": 1001,
+    "leaves": 501,
+    "height": 18,
+    "pxPerMa": 11.163
+  },
+  "tree5001": {
+    "nodes": 5001,
+    "leaves": 2501,
+    "height": 27,
+    "pxPerMa": 55.727
+  }
+}
